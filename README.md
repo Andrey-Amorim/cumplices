@@ -1,6 +1,6 @@
 # Cúmplices
 
-Jogos para casal, cada um no seu celular. Os celulares não se conectam: o casal conversa, faz mímica e troca códigos curtos. Funciona offline depois da primeira vez que é aberto.
+Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz mímica e troca códigos curtos. Funciona offline depois da primeira vez que é aberto. Com o modo online, que é opcional, os convites e as jogadas passam sozinhos de um celular para o outro.
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
@@ -15,6 +15,14 @@ Jogos para casal, cada um no seu celular. Os celulares não se conectam: o casal
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.
 
 Sem spoiler: o texto e as respostas do Voo 404 ficam embaralhados dentro do app (`js/games/escape/voo404.js`). Não dá para ler o caso abrindo o código.
+
+## Modo online (opcional)
+
+Precisa de um Firebase gratuito, criado uma vez só. O passo a passo, as regras do banco e o que fica guardado estão em [docs/ONLINE.md](docs/ONLINE.md). Depois de colar o endereço em Ajustes (ou em `js/online/config.js`), os dois celulares se conectam com um código. Daí em diante:
+
+- **Convites:** o convite de cada partida chega sozinho no celular do par.
+- **Quanto Você Me Conhece, Arquipélago e Mente Gêmea:** as jogadas passam sozinhas entre os celulares.
+- **Desarme a Bomba:** o manual abre sozinho no celular de quem vai ler.
 
 ## Como instalar no celular
 
@@ -53,6 +61,7 @@ js/games/mente/                           Mente Gêmea
 js/games/qvmc/                            Quanto Você Me Conhece
 js/games/escape/                          motor do escape room, cenas interativas e o caso Voo 404 (embaralhado)
 js/games/arq/                             Arquipélago (regras sem tela e telas)
+js/online/                                modo online: Firebase por REST e EventSource, convites e canal das partidas
 ```
 
 Ao publicar uma versão nova, o `sw.js` precisa mudar (a constante `VERSAO`) para os celulares baixarem a atualização.

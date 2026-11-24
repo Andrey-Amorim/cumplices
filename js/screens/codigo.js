@@ -1,5 +1,6 @@
 import { h, ico } from '../core/util.js';
-import { header, codeField } from '../core/ui.js';
+import { header, codeField, dialog, goHome } from '../core/ui.js';
+import { conectarComCodigo } from './online.js';
 import { readCode, GAME } from '../core/code.js';
 import { par } from '../core/store.js';
 import { openManual } from '../games/bomba/bomba.js';
@@ -21,6 +22,11 @@ export function codigoScreen(esperado) {
       if (!p) { err.textContent = 'Código inválido. Confiram letra por letra.'; return; }
       const opts = { replace: true };
       if (p.kind === 'bomba') return openManual(p, opts);
+      if (p.kind === 'parear') {
+        try { const d = await conectarComCodigo(p.code); await dialog({ title: 'Conectados!', text: `Este celular está conectado com ${d.nome || par()}. Os convites agora chegam sozinhos.` }); goHome(); }
+        catch (e) { err.textContent = e.message; }
+        return;
+      }
       if (p.game === GAME.MENTE) return joinMente(p, opts);
       if (p.game === GAME.QVMC2) return joinQvmc(p, opts);
       if (p.game === GAME.ARQ) return joinArq(p, opts);
@@ -32,7 +38,7 @@ export function codigoScreen(esperado) {
     setTimeout(() => field.focus(), 60);
     return h('div', { class: 'screen' },
       header(esperado ? NOMES[esperado] : 'Tenho um código'),
-      h('p', null, `Digite o código que aparece no celular de ${par()}. Serve para entrar numa partida ou abrir o manual de uma bomba.`),
+      h('p', null, `Digite o código que aparece no celular de ${par()}. Serve para entrar numa partida, abrir o manual de uma bomba ou conectar os celulares no modo online.`),
       h('div', { class: 'field' }, h('label', { for: 'codigo' }, 'Código'), field),
       err,
       h('p', { class: 'hint' }, 'Letras parecidas com números (O e 0, I e 1) são aceitas dos dois jeitos.'),

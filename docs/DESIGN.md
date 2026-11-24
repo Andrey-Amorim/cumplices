@@ -73,8 +73,21 @@ Como ficou no Voo 404 (mecânica, sem história):
 
 1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
 2. Voo 404. **(pronta)**
-3. Quanto Você Me Conhece 2.0 e Arquipélago. **(esta versão)**
+3. Quanto Você Me Conhece 2.0 e Arquipélago. **(pronta)**
+3½. Modo online. **(esta versão)**
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos.
 5. O Grande Golpe e os módulos novos da bomba.
 
-Modo online: combinado para depois da fase 3, como opção. Usaria o Firebase (plano gratuito) para os celulares trocarem as jogadas pela internet, sem precisar falar códigos e respostas. O jogo por voz continua funcionando sem internet.
+## Modo online (como ficou)
+
+- **Base:** é opcional e usa o Firebase Realtime Database no plano gratuito, por REST e EventSource, sem biblioteca. O passo a passo está em docs/ONLINE.md.
+- **Conexão:** os celulares se conectam uma vez com um código de 7 caracteres. Os dois guardam um identificador secreto do casal.
+- **Convites:** criar uma partida manda um convite, que aparece como pergunta no outro celular. O código da partida carrega um bit "online", para os dois saberem o modo.
+- **Partida:** cada celular manda as próprias jogadas para uma lista de eventos. O outro aplica na ordem do servidor, uma vez só, mesmo depois de reabrir o app. Se a internet cair, as jogadas esperam numa fila.
+- **Quanto Você Me Conhece:** a revelação e o resultado saem automáticos, assim como o placar final.
+- **Arquipélago:** o celular de quem recebe calcula tiro, radar, farol e recado e devolve. A vez é contada igual nos dois.
+- **Mente Gêmea:** as palavras aparecem juntas.
+- **Bomba:** o manual abre sozinho, e no Modo Caos as séries vão sozinhas.
+- **Voo 404:** continua por voz.
+- **Escolha:** na hora de criar, dá para escolher "Por voz". Em Ajustes, "Só por voz" desliga o online.
+- **Plano B:** sempre há um caminho por voz quando uma resposta não chega.

@@ -7,6 +7,7 @@ import { placar } from './screens/placar.js';
 import { valesScreen } from './screens/vales.js';
 import { ajustes } from './screens/ajustes.js';
 import { codigoScreen } from './screens/codigo.js';
+import { iniciarOnline } from './online/convites.js';
 
 routes.home = home;
 routes.placar = placar;
@@ -24,6 +25,7 @@ window.addEventListener('unhandledrejection', e => toast('Algo deu errado: ' + (
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
 
 go(S.profile.me && S.profile.partner ? home : onboarding, { root: true });
+iniciarOnline();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').then(reg => {

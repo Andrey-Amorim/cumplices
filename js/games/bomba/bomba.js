@@ -9,6 +9,20 @@ import { award, valeCard } from '../../core/vales.js';
 import { buildBomb, starsFor } from './gen.js';
 import { CAMPANHA, MODS, DIFF, cfgFor, trainingValue } from './levels.js';
 import { MODULES, RULES } from './mods/index.js';
+import * as online from '../../online/rede.js';
+
+// Online: a série vai sozinha para o celular do par.
+let avisada = null;
+let caosAberto = null;
+let caosParceiro = null;
+export function conviteBomba(cv) {
+  if (cv.jogo !== 'caos' || !caosAberto) return false;
+  const r = readCode(cv.code);
+  if (!r || r.kind !== 'bomba' || r.code === caosAberto) return false;
+  caosParceiro = r.code;
+  repaint();
+  return true;
+}
 
 const T = { theme: 'bomba' };
 let spiceChoice = null;
@@ -122,6 +136,7 @@ function treinoTab() {
 }
 
 function startHold(pp, opts = {}) {
+  caosParceiro = null;
   const p = { type: pp.type, value: pp.value, spice: pp.spice ?? spiceNow(), variant: pp.variant || 0, seed: randomSeed(14) };
   const cfg = cfgFor(p);
   if (cfg.caos) go(caosSetup(p, null), { ...opts, ...T });
@@ -132,11 +147,14 @@ function startHold(pp, opts = {}) {
 function preArm(p) {
   return () => {
     const b = buildBomb(p);
+    const emRede = online.ativo();
+    if (emRede && avisada !== b.serial) { avisada = b.serial; online.convidar('bomba', b.serial); }
     return h('div', { class: 'screen' },
       header('Segure a bomba'),
       h('span', { class: 'pill' }, ico('bomb'), b.label),
       h('div', { class: 'codebox' }, h('small', null, 'Número de série'), fmtCode(b.serial)),
       h('p', { class: 'center muted' }, `${plural(b.mods.length, 'módulo', 'módulos')} · ${fmtTime(b.cfg.t)}${b.cfg.apagao ? ' · Apagão' : ''} · castigos ${NIVEIS[p.spice] === 'Desligado' ? 'leves' : NIVEIS[p.spice].toLowerCase() + 's'}`),
+      emRede && h('div', { class: 'panel center' }, h('b', null, `O manual vai abrir no celular de ${par()}`), h('span', { class: 'small muted' }, 'Pelo modo online. Se não abrir, use a série.'), online.selo()),
       h('ol', { class: 'howto' },
         h('li', null, h('p', null, `${par()} abre o Desarme a Bomba, toca em "Ler o manual" e digita esta série.`)),
         h('li', null, h('p', null, `Quando o manual abrir no celular de ${par()}, toque em ARMAR. O tempo começa depois da contagem.`))),
@@ -478,7 +496,10 @@ function afterManual(b, ok, vale) {
 function caosSetup(myP, partnerCode) {
   return () => {
     const mine = buildBomb(myP);
-    let pc = partnerCode || '';
+    caosAberto = mine.serial;
+    onCleanup(() => { caosAberto = null; });
+    if (online.ativo() && avisada !== mine.serial) { avisada = mine.serial; online.convidar('caos', mine.serial); }
+    let pc = partnerCode || caosParceiro || '';
     const err = h('p', { class: 'err', 'aria-live': 'polite' });
     const btn = h('button', { class: 'btn big' }, 'ARMAR juntos');
     const check = () => {

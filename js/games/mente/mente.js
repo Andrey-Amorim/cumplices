@@ -1,15 +1,18 @@
 import { h, ico } from '../../core/util.js';
-import { go, header, dialog, stars, howTo, repaint, confirmDlg, routes } from '../../core/ui.js';
+import { go, header, dialog, stars, howTo, repaint, confirmDlg, routes, toast } from '../../core/ui.js';
 import { S, save, par } from '../../core/store.js';
 import { sfx, vibrate } from '../../core/sfx.js';
 import { sessionCode, fmtCode, GAME } from '../../core/code.js';
 import { randomSeed, hash } from '../../core/rng.js';
 import { NIVEIS, temasMente, ensureConsent, refuseText } from '../../core/spice.js';
 import { award, valeCard } from '../../core/vales.js';
+import { norm } from '../../core/util.js';
+import * as online from '../../online/rede.js';
 
 const T = { theme: 'mente' };
 const MAX = 8;
 let nivel = null;
+let redeSel = true;
 
 const nivelNow = () => {
   const m = S.settings.spiceMax;
@@ -57,28 +60,66 @@ function criar() {
         h('div', { class: 'chips' }, nomes.slice(0, max + 1).map((t, i) =>
           h('button', { class: 'chip', 'aria-pressed': String(i === n), onclick: () => { nivel = i; repaint(); } }, t))))
       : h('p', { class: 'small muted' }, 'Temas leves. Para temas picantes, ligue o Modo Apimentado em Ajustes.'),
+    online.pareado() && h('div', { class: 'field' }, h('span', { class: 'lab' }, 'Como jogar'),
+      h('div', { class: 'chips' },
+        h('button', { class: 'chip', 'aria-pressed': String(redeSel && online.ativo()), disabled: !online.ligado(), onclick: () => { redeSel = true; repaint(); } }, 'Online'),
+        h('button', { class: 'chip', 'aria-pressed': String(!(redeSel && online.ativo())), onclick: () => { redeSel = false; repaint(); } }, 'Por voz')),
+      h('span', { class: 'hint' }, redeSel && online.ativo() ? 'As palavras aparecem sozinhas nos dois celulares quando os dois travarem.' : 'Vocês falam as palavras juntos, em voz alta.')),
     h('div', { class: 'grow' }),
     h('button', { class: 'btn big', onclick: () => {
       const seed = randomSeed(14);
-      const code = sessionCode({ game: GAME.MENTE, spice: n, opts: 0, seed });
-      comecar(code, n, 'host');
+      const emRede = redeSel && online.ativo();
+      const code = sessionCode({ game: GAME.MENTE, spice: n, opts: emRede ? 256 : 0, seed });
+      comecar(code, n, 'host', {}, emRede);
     } }, 'Gerar código'));
 }
 
 export async function joinMente(p, opts = {}) {
+  const emRede = !!(p.opts & 256);
+  if (emRede && !online.ativo()) {
+    await dialog({ title: 'Partida online', text: `Esta partida foi criada no modo online. Conectem os celulares em Ajustes > Modo online, ou peçam para ${par()} criar uma partida por voz.` });
+    return;
+  }
   if (!(await ensureConsent(p.spice))) { await dialog({ title: 'Tudo bem', text: refuseText(p.spice) }); return; }
-  comecar(p.code, p.spice, 'guest', opts);
+  comecar(p.code, p.spice, 'guest', opts, emRede);
 }
 
-function comecar(code, spice, role, opts = {}) {
-  S.current = { game: 'mente', code, spice, role, round: 1, phase: 'lobby', mine: [], theirs: [], word: '', done: false, won: false };
+function comecar(code, spice, role, opts = {}, emRede = false) {
+  S.current = { game: 'mente', code, spice, role, round: 1, phase: emRede && role === 'guest' ? 'write' : 'lobby', mine: [], theirs: [], word: '', done: false, won: false, online: emRede, parPalavras: {} };
   save();
+  if (emRede) {
+    online.sintonizar(code, 'mente');
+    if (role === 'host') online.convidar('mente', code);
+    else online.enviar(code, 'entrei');
+  }
   go(jogo, { ...T, replace: true, ...opts });
 }
+
+/* ---------- Online: o que chega do celular do par ---------- */
+const iguais = (a, b) => norm(a).replace(/ /g, '') === norm(b).replace(/ /g, '');
+function aoEvento(ev) {
+  const c = cur();
+  if (!c || !c.online || c.done) return;
+  c.parPalavras ||= {};
+  let mudou = false;
+  if (ev.t === 'entrei') { if (c.phase === 'lobby') { c.phase = 'write'; mudou = true; } }
+  else if (ev.t === 'palavra') {
+    c.parPalavras[ev.r] = ev.w;
+    if (c.round === ev.r && c.phase === 'locked') { c.phase = 'reveal'; mudou = true; }
+  } else if (ev.t === 'tema') {
+    if (c.round === 1 && (c.pulos || 0) < ev.pulos) { c.pulos = ev.pulos; c.word = ''; mudou = true; toast(`${par()} trocou o tema.`, 1500); }
+  } else if (ev.t === 'igual') {
+    if (c.round === ev.r) { acertou(c); return; }
+  }
+  save();
+  if (mudou) repaint();
+}
+online.registrar('mente', aoEvento);
 
 function jogo() {
   const c = cur();
   if (!c) return menteHome();
+  if (c.online) online.sintonizar(c.code, 'mente');
   if (c.phase === 'lobby') return lobby(c);
   if (c.phase === 'end') return fim(c);
   const tentativas = h('div', { class: 'attempts', 'aria-label': `Tentativa ${c.round} de ${MAX}` },
@@ -97,15 +138,49 @@ function jogo() {
       if (!inp.value.trim()) return;
       c.mine[c.round - 1] = inp.value.trim();
       c.phase = 'locked'; c.word = '';
+      if (c.online) {
+        online.enviar(c.code, 'palavra', { r: c.round, w: c.mine[c.round - 1] });
+        if (c.parPalavras && c.parPalavras[c.round] != null) c.phase = 'reveal';
+      }
       save(); sfx.click(); repaint();
     };
     btn.addEventListener('click', travar);
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') travar(); });
     setTimeout(() => inp.focus(), 80);
-    const trocar = c.round === 1 && h('button', { class: 'link-btn', onclick: () => { c.pulos = (c.pulos || 0) + 1; c.word = ''; save(); repaint(); } }, 'Trocar tema (os dois tocam aqui)');
+    const trocar = c.round === 1 && h('button', { class: 'link-btn', onclick: () => {
+      c.pulos = (c.pulos || 0) + 1; c.word = '';
+      if (c.online) online.enviar(c.code, 'tema', { pulos: c.pulos });
+      save(); repaint();
+    } }, c.online ? 'Trocar tema (troca para os dois)' : 'Trocar tema (os dois tocam aqui)');
     return h('div', { class: 'screen' }, header('Mente Gêmea'), tentativas, alvo, trocar,
       h('div', { class: 'field' }, h('label', { for: 'palavra' }, 'Sua palavra, em segredo'), inp),
       h('div', { class: 'grow' }), btn);
+  }
+  if (c.phase === 'locked' && c.online) {
+    return h('div', { class: 'screen' }, header('Mente Gêmea'), tentativas, alvo,
+      h('div', { class: 'panel center' }, h('h3', null, 'Palavra travada'),
+        h('p', { class: 'muted' }, `Esperando ${par()} travar. As duas palavras aparecem juntas.`), online.selo()),
+      h('div', { class: 'grow' }),
+      h('button', { class: 'link-btn', onclick: () => { c.phase = 'reveal'; c.porVoz = c.round; save(); repaint(); } }, 'Está demorando? Revelar por voz'));
+  }
+  if (c.phase === 'reveal' && c.online && c.porVoz !== c.round && c.parPalavras && c.parPalavras[c.round] != null) {
+    const a = c.mine[c.round - 1], b = c.parPalavras[c.round];
+    const igual = iguais(a, b);
+    return h('div', { class: 'screen' }, header('Mente Gêmea'), tentativas,
+      h('div', { class: 'duas-palavras' },
+        h('div', null, h('small', null, 'Você'), h('b', null, a)),
+        h('div', null, h('small', null, par()), h('b', null, b))),
+      h('h2', { class: 'center' }, igual ? 'Pensaram igual!' : 'Foram diferentes'),
+      h('div', { class: 'grow' }),
+      igual
+        ? h('button', { class: 'btn big good', onclick: () => acertou(c) }, 'Ver o resultado')
+        : h('button', { class: 'btn big', onclick: () => {
+          c.theirs[c.round - 1] = b;
+          if (c.round >= MAX) { c.phase = 'end'; c.done = true; c.won = false; registrar(c); }
+          else { c.round++; c.phase = 'write'; }
+          save(); repaint();
+        } }, c.round >= MAX ? 'Ver resultado' : `Próxima tentativa (${c.round + 1} de ${MAX})`),
+      !igual && h('button', { class: 'link-btn', onclick: () => { online.enviar(c.code, 'igual', { r: c.round }); acertou(c); } }, 'É a mesma coisa? Contar como igual'));
   }
   if (c.phase === 'locked') {
     return h('div', { class: 'screen' }, header('Mente Gêmea'), tentativas, alvo,
@@ -141,6 +216,17 @@ function jogo() {
 }
 
 function lobby(c) {
+  if (c.online) {
+    return h('div', { class: 'screen' },
+      header('Mente Gêmea'),
+      h('span', { class: 'pill' }, 'Partida online'),
+      h('div', { class: 'panel center' },
+        h('h3', null, `Convite enviado para ${par()}`),
+        h('p', { class: 'muted' }, `A partida começa sozinha quando ${par()} entrar.`), online.selo()),
+      h('div', { class: 'codebox' }, h('small', null, 'Se o convite não chegar, passe o código'), fmtCode(c.code)),
+      h('div', { class: 'grow' }),
+      h('button', { class: 'btn ghost', onclick: () => { c.phase = 'write'; save(); repaint(); } }, 'Começar sem esperar'));
+  }
   return h('div', { class: 'screen' },
     header('Mente Gêmea'),
     h('span', { class: 'pill' }, c.role === 'host' ? 'Você criou a partida' : 'Código conferido'),

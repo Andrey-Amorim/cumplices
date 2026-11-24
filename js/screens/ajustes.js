@@ -3,6 +3,7 @@ import { tabbar, repaint, confirmDlg, dialog, go, routes, toast } from '../core/
 import { S, save, resetAll } from '../core/store.js';
 import { NIVEIS, NIVEL_INFO } from '../core/spice.js';
 import { VERSAO } from '../versao.js';
+import { secaoOnline } from './online.js';
 
 const toggle = (on, label, icon, fn) => h('button', { class: 'chip', 'aria-pressed': String(on), onclick: () => { fn(); save(); repaint(); } }, ico(icon), label);
 
@@ -20,6 +21,7 @@ export function ajustes() {
       h('div', { class: 'chips' },
         ['ambar', 'turquesa'].map(k => h('button', { class: 'chip', 'aria-pressed': String(p.color === k), onclick: () => { p.color = k; document.body.dataset.color = k; save(); repaint(); } },
           h('span', { class: 'dot', style: `background:var(--${k === 'ambar' ? 'amber' : 'teal'})` }), k === 'ambar' ? 'Âmbar' : 'Turquesa')))),
+    secaoOnline(),
     h('section', { class: 'panel' },
       h('h3', null, 'Modo Apimentado: até onde você topa'),
       h('div', { class: 'stack' }, NIVEIS.map((n, i) => h('button', { class: 'opt', 'aria-pressed': String(s.spiceMax === i), onclick: () => { s.spiceMax = i; save(); repaint(); } },

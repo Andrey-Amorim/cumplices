@@ -7,13 +7,17 @@ import { randomSeed } from '../../core/rng.js';
 import { NIVEIS, ensureConsent, refuseText, castigoFor } from '../../core/spice.js';
 import { award, valeCard } from '../../core/vales.js';
 import * as R from './regras.js';
+import * as online from '../../online/rede.js';
 
 const T = { theme: 'mar' };
 let nivel = null;
 let classicoSel = false;
+let redeSel = true;
+// No modo online não há o que falar: o texto vira só aviso.
+const fala = (c, t) => (c.online ? t : `Diga: "${t}"`);
 let ui = novoUi();
 function novoUi() {
-  return { modo: null, aba: null, sel: null, peca: 'g', vert: false, navio: null, passos: [], mare: false, sonar: false, eixo: null, valor: null, resp: null, anotar: null };
+  return { modo: null, aba: null, sel: null, peca: 'g', vert: false, navio: null, passos: [], mare: false, sonar: false, eixo: null, valor: null, resp: null, anotar: null, voz: false };
 }
 const cur = () => (S.current && S.current.game === 'arq' ? S.current : null);
 let terraCache = { seed: -1, l: [] };
@@ -83,16 +87,25 @@ function criar() {
         h('div', { class: 'chips' }, ['Leve', 'Picante', 'Quente'].slice(0, max + 1).map((t, i) =>
           h('button', { class: 'chip', 'aria-pressed': String(i === n), onclick: () => { nivel = i; repaint(); } }, t))))
       : h('p', { class: 'small muted' }, 'Quem perder paga um castigo leve. Para castigos picantes, ligue o Modo Apimentado em Ajustes.'),
+    online.pareado() && h('div', { class: 'field' }, h('span', { class: 'lab' }, 'Como jogar'),
+      h('div', { class: 'chips' },
+        h('button', { class: 'chip', 'aria-pressed': String(redeSel && online.ativo()), disabled: !online.ligado(), onclick: () => { redeSel = true; repaint(); } }, 'Online'),
+        h('button', { class: 'chip', 'aria-pressed': String(!(redeSel && online.ativo())), onclick: () => { redeSel = false; repaint(); } }, 'Por voz')),
+      h('span', { class: 'hint' }, redeSel && online.ativo() ? `O convite vai direto para ${par()}. Os tiros e as respostas passam sozinhos.` : 'Sem internet: vocês falam os tiros e as respostas.')),
     h('div', { class: 'grow' }),
     h('button', { class: 'btn big', onclick: () => {
       const seed = randomSeed(14);
-      const opts = classicoSel ? 1 : 0;
+      const opts = (classicoSel ? 1 : 0) | (redeSel && online.ativo() ? 256 : 0);
       const code = sessionCode({ game: GAME.ARQ, spice: n, opts, seed });
       comecar({ code, seed, spice: n, opts }, 'host');
     } }, 'Gerar código'));
 }
 
 export async function joinArq(p, opts = {}) {
+  if ((p.opts & 256) && !online.ativo()) {
+    await dialog({ title: 'Partida online', text: `Esta batalha foi criada no modo online. Conectem os celulares em Ajustes > Modo online, ou peçam para ${par()} criar uma partida por voz.` });
+    return;
+  }
   if (!(await ensureConsent(p.spice))) { await dialog({ title: 'Tudo bem', text: refuseText(p.spice) }); return; }
   comecar(p, 'guest', opts);
 }
@@ -104,12 +117,63 @@ function comecar(p, role, opts = {}) {
     vez: null, turno: 0, radarEm: 3, espiaoEm: 4, pulaEu: 0, pulaPar: 0, extra: 0, parExtra: 0,
     mao: [], compras: 0, escudo: false, espiaoPego: false, pegueiEspiao: false,
     achados: { tesouro: false, arm1: false, arm2: false },
-    afundei: 0, perdi: 0, tiros: 0, acertos: 0, aviso: '', log: [], fim: null, frase: null, vale: null, castigo: null, contado: false, undo: []
+    afundei: 0, perdi: 0, tiros: 0, acertos: 0, aviso: '', log: [], fim: null, frase: null, vale: null, castigo: null, contado: false, undo: [],
+    online: !!(p.opts & 256) && online.ativo(), parEntrou: false, euPronto: false, parPronto: false, esperando: null
   };
+  const c = S.current;
   ui = novoUi();
+  if (c.online) {
+    c.phase = 'montar';
+    online.sintonizar(c.code, 'arq');
+    if (role === 'host') online.convidar('arq', c.code);
+    else { c.parEntrou = true; online.enviar(c.code, 'entrei'); }
+  }
   save();
   go(jogo, { ...T, replace: true, ...opts });
 }
+
+/* ---------- Online: o que chega do celular do par ---------- */
+function aoEvento(ev) {
+  const c = cur();
+  if (!c || !c.online) return;
+  const t = ev.t;
+  const esp = c.esperando;
+  if (t === 'entrei') { c.parEntrou = true; if (c.phase === 'lobby') { c.phase = 'montar'; ui = novoUi(); } }
+  else if (t === 'pronto') { c.parPronto = true; if (c.euPronto && c.phase === 'pronto') { iniciar(c); return; } }
+  else if (t === 'desistiu') { if (c.phase !== 'fim') terminar(c, true, `${par()} desistiu da batalha.`); }
+  else if (c.phase !== 'jogo') return;
+  // defesa: o seu celular calcula e responde
+  else if (t === 'tiro') { const r = receberTiro(c, ev.i); online.enviar(c.code, 'res', { i: ev.i, res: r.res, pista: r.pista || null }); return; }
+  else if (t === 'radar') {
+    if (ev.sonar) anotar(c, `${par()} usou Sonar.`);
+    const n = receberRadar(c, ev.i);
+    online.enviar(c.code, 'radarRes', { i: ev.i, n });
+    return;
+  } else if (t === 'farol') {
+    const n = R.farol(c.frota, ev.e, ev.v);
+    anotar(c, `${par()} usou Farol na ${R.eixoTexto(ev.e, ev.v)}: ${n}.`);
+    ui.resp = { t: 'Farol', frase: `${par()} viu ${n} ${n === 1 ? 'parte' : 'partes'} de navio na ${R.eixoTexto(ev.e, ev.v)}.` };
+    fimVezPar(c);
+    online.enviar(c.code, 'farolRes', { e: ev.e, v: ev.v, n });
+  } else if (t === 'moveu') { anotar(c, `${par()} moveu um navio.`); fimVezPar(c); }
+  else if (t === 'reparo') { anotar(c, `${par()} consertou uma parte de navio.`); fimVezPar(c); }
+  else if (t === 'carta') {
+    anotar(c, `${par()} usou ${R.CARTAS[ev.k].nome}.`);
+    if (ev.k === 'duplo') c.parExtra++;
+    toast(`${par()} usou ${R.CARTAS[ev.k].nome}`, 1600);
+  } else if (t === 'recado') {
+    const p = c.pegueiEspiao ? null : R.pista(c.frota);
+    anotar(c, `${par()} recebeu um recado do espião.`);
+    online.enviar(c.code, 'recadoRes', { p });
+  }
+  // ataque: a resposta do par chegou
+  else if (t === 'res' && esp && esp.t === 'tiro' && esp.i === ev.i) { c.esperando = null; registrarTiro(c, ev.i, ev.res, ev.pista); return; }
+  else if (t === 'radarRes' && esp && esp.t === 'radar') { c.esperando = null; gravarRadar(c, ev.i, ev.n, esp.sonar); return; }
+  else if (t === 'farolRes' && esp && esp.t === 'farol') { c.esperando = null; gravarFarol(c, ev.e, ev.v, ev.n); return; }
+  else if (t === 'recadoRes' && esp && esp.t === 'recado') { c.esperando = null; gravarRecado(c, ev.p); return; }
+  save(); repaint();
+}
+online.registrar('arq', aoEvento);
 
 /* ---------- Ajudantes de estado ---------- */
 function foto(c) {
@@ -166,6 +230,7 @@ function terminar(c, ganhei, frase) {
 function jogo() {
   const c = cur();
   if (!c) return arqHome();
+  if (c.online) online.sintonizar(c.code, 'arq');
   if (c.phase === 'lobby') return lobby(c);
   if (c.phase === 'montar') return montar(c);
   if (c.phase === 'pronto') return pronto(c);
@@ -292,6 +357,8 @@ function montar(c) {
   const pronta = R.completa(f, c.classico);
   return h('div', { class: 'screen arq' },
     header('Arrume seu mar'),
+    c.online && !c.parEntrou && h('div', { class: 'panel center' }, h('b', null, `Convite enviado para ${par()}`),
+      h('span', { class: 'small muted' }, `Se não chegar, ${par()} entra com o código ${fmtCode(c.code)}.`), online.selo()),
     h('p', { class: 'small muted' }, `Esconda tudo do jeito que quiser. ${par()} não vê o seu mar.`),
     grade(i => celMeu(c, i, tocar), 'meu'),
     h('div', { class: 'chips compact pecas' }, pecas(c).map(p => h('button', {
@@ -312,24 +379,35 @@ function montar(c) {
     h('button', { class: 'btn big', disabled: !pronta, onclick: () => { c.phase = 'pronto'; ui = novoUi(); save(); repaint(); } }, 'Pronto'));
 }
 
+function iniciar(c) {
+  c.phase = 'jogo';
+  if (!c.classico && !c.mao.length && !c.compras) comprar(c, 1);
+  if (R.quemComeca(c.seed) === c.role) inicioMinhaVez(c, 'Você começa. Boa caçada!');
+  else { c.vez = 'par'; c.aviso = `${par()} começa.`; ui = { ...novoUi(), modo: 'tiro', aba: 'meu' }; }
+  save(); sfx.go(); repaint();
+}
+
 function pronto(c) {
   const eu = R.quemComeca(c.seed) === c.role;
+  const texto = !c.online ? 'Quando os dois estiverem prontos, toquem juntos em Começar a batalha.'
+    : c.euPronto ? `Esperando ${par()} terminar de arrumar o mar. A batalha começa sozinha.`
+    : c.parPronto ? `${par()} já terminou de arrumar. Toque em Estou pronto.` : 'Quando os dois tocarem em Estou pronto, a batalha começa sozinha.';
   return h('div', { class: 'screen arq' },
     header('Arquipélago'),
     h('span', { class: 'pill' }, 'Seu mar está pronto'),
     grade(i => celMeu(c, i, null), 'meu'),
     h('div', { class: 'panel center' },
       h('h3', null, eu ? 'Você começa atirando' : `${par()} começa atirando`),
-      h('p', { class: 'small muted' }, 'Quando os dois estiverem prontos, toquem juntos em Começar a batalha.')),
+      h('p', { class: 'small muted' }, texto),
+      c.online && online.selo()),
     h('div', { class: 'grow' }),
-    h('button', { class: 'btn ghost', onclick: () => { c.phase = 'montar'; save(); repaint(); } }, 'Mudar posições'),
-    h('button', { class: 'btn big', onclick: () => {
-      c.phase = 'jogo';
-      if (!c.classico && !c.mao.length && !c.compras) comprar(c, 1);
-      if (eu) inicioMinhaVez(c, 'Você começa. Boa caçada!');
-      else { c.vez = 'par'; c.aviso = `${par()} começa.`; ui = { ...novoUi(), modo: 'tiro', aba: 'meu' }; }
-      save(); sfx.go(); repaint();
-    } }, 'Começar a batalha'));
+    !c.euPronto && h('button', { class: 'btn ghost', onclick: () => { c.phase = 'montar'; save(); repaint(); } }, 'Mudar posições'),
+    h('button', { class: 'btn big', disabled: c.online && c.euPronto, onclick: () => {
+      if (!c.online) return iniciar(c);
+      c.euPronto = true;
+      online.enviar(c.code, 'pronto');
+      if (c.parPronto) iniciar(c); else { save(); repaint(); }
+    } }, !c.online ? 'Começar a batalha' : c.euPronto ? 'Esperando…' : 'Estou pronto'));
 }
 
 /* ---------- Batalha ---------- */
@@ -346,6 +424,7 @@ function batalha(c) {
     header('Arquipélago', { right: h('button', { class: 'icon-btn', 'aria-label': 'Regras e correções', onclick: () => go(mais, T) }, ico('book')) }),
     h('div', { class: 'arq-placar' },
       h('span', { class: 'eu' }, `Você afundou ${c.afundei}/3`),
+      c.online && online.selo(),
       h('span', { class: 'par' }, `${par()} afundou ${c.perdi}/3`)),
     h('div', { class: 'vez ' + (minha ? 'eu' : 'par'), role: 'status' },
       h('b', null, minha ? 'Sua vez' : `Vez de ${par()}`),
@@ -360,8 +439,17 @@ function batalha(c) {
 }
 
 function gradeAlvo(c, minha) {
-  const ativo = minha && !ui.resp && !ui.anotar && (ui.modo === 'tiro' || ui.modo === 'radar');
-  return grade(i => celAlvo(c, i, ativo ? j => { ui.sel = j; sfx.click(); repaint(); } : null), 'alvo');
+  const ativo = minha && !ui.resp && !ui.anotar && !c.esperando && (ui.modo === 'tiro' || ui.modo === 'radar');
+  const tocar = j => {
+    ui.sel = j; sfx.click();
+    if (c.online && !ui.voz) {
+      if (ui.modo === 'tiro') { c.esperando = { t: 'tiro', i: j }; online.enviar(c.code, 'tiro', { i: j }); }
+      else { c.esperando = { t: 'radar', i: j, sonar: ui.sonar }; online.enviar(c.code, 'radar', { i: j, sonar: ui.sonar }); }
+      save();
+    }
+    repaint();
+  };
+  return grade(i => celAlvo(c, i, ativo ? tocar : null), 'alvo');
 }
 
 function gradeMeu(c, minha) {
@@ -384,7 +472,8 @@ function gradeMeu(c, minha) {
         navio.hits = navio.hits.filter(x => x !== i);
         gastar(c, 'reparo');
         anotar(c, `Você consertou ${nv.art} ${nv.nome}.`);
-        ui.resp = { t: 'Reparo feito', frase: 'Diga: "Consertei um navio."' };
+        ui.resp = { t: 'Reparo feito', frase: fala(c, 'Consertei um navio.') };
+        if (c.online) online.enviar(c.code, 'reparo');
         fimMinhaVez(c);
         save(); sfx.good(); repaint();
       };
@@ -406,7 +495,11 @@ function legenda(c) {
   const itens = [];
   if (c.escudo) itens.push('Escudo ativo');
   if (!c.classico) itens.push(c.espiaoPego ? 'Seu espião foi pego' : 'Seu espião está livre');
-  if (!c.classico && c.mao.length) itens.push(`Cartas: ${c.mao.map(k => R.CARTAS[k].nome).join(', ')}`);
+  if (!c.classico && c.mao.length) {
+    const cont = {};
+    c.mao.forEach(k => { cont[k] = (cont[k] || 0) + 1; });
+    itens.push(`Cartas: ${Object.entries(cont).map(([k, n]) => R.CARTAS[k].nome + (n > 1 ? ` ×${n}` : '')).join(', ')}`);
+  }
   return itens.length ? h('p', { class: 'small muted legenda' }, itens.join(' · ')) : null;
 }
 
@@ -444,7 +537,27 @@ function painelMeu(c) {
     !c.classico && chip('radar', radarOk ? 'Radar' : `Radar em ${c.radarEm - c.turno}`, !radarOk),
     !c.classico && chip('mover', 'Mover'),
     !c.classico && chip('cartas', `Cartas (${c.mao.length})`, !c.mao.length),
-    !c.classico && chip('recado', espOk ? 'Espião' : c.espiaoPego ? 'Espião pego' : `Espião em ${c.espiaoEm - c.turno}`, !espOk));
+    !c.classico && (c.online && !ui.voz
+      ? h('button', { class: 'chip', disabled: !espOk || !!c.esperando, onclick: () => { c.esperando = { t: 'recado' }; online.enviar(c.code, 'recado'); save(); repaint(); } }, espOk ? 'Espião' : c.espiaoPego ? 'Espião pego' : `Espião em ${c.espiaoEm - c.turno}`)
+      : chip('recado', espOk ? 'Espião' : c.espiaoPego ? 'Espião pego' : `Espião em ${c.espiaoEm - c.turno}`, !espOk)));
+  if (c.esperando) {
+    const e = c.esperando;
+    const oQue = e.t === 'tiro' ? `Tiro em ${R.nome(e.i)}` : e.t === 'radar' ? `Radar em ${R.nome(e.i)}` : e.t === 'farol' ? `Farol na ${R.eixoTexto(e.e, e.v)}` : 'Recado do espião';
+    return h('div', { class: 'panel acao' },
+      h('h3', null, oQue),
+      h('p', { class: 'muted' }, `Esperando o celular de ${par()} responder…`),
+      online.selo(),
+      h('button', { class: 'link-btn', onclick: () => {
+        // sem resposta: continua por voz esta jogada
+        const ee = c.esperando;
+        c.esperando = null; ui.voz = true;
+        if (ee.t === 'tiro') { ui.modo = 'tiro'; ui.sel = ee.i; }
+        else if (ee.t === 'radar') { ui.modo = 'radar'; ui.sel = ee.i; ui.sonar = ee.sonar; }
+        else if (ee.t === 'farol') { ui.modo = 'farol'; ui.eixo = ee.e; ui.valor = ee.v; }
+        else ui.modo = 'recado';
+        save(); repaint();
+      } }, 'Está demorando? Continuar por voz'));
+  }
   const corpo = corpoMeu(c);
   return h('div', { class: 'panel acao' }, acoes, corpo);
 }
@@ -453,7 +566,7 @@ function corpoMeu(c) {
   const m = ui.modo;
   const cancelar = h('button', { class: 'link-btn', onclick: () => setModo('tiro') }, 'Cancelar');
   if (m === 'tiro') {
-    if (ui.sel == null) return h('p', { class: 'hint' }, c.extra ? 'Tiro duplo ativo. ' : '', `Toque na casa do mar de ${par()} onde vai atirar.`);
+    if (ui.sel == null || (c.online && !ui.voz)) return h('p', { class: 'hint' }, c.extra ? 'Tiro duplo ativo. ' : '', `Toque na casa do mar de ${par()} onde vai atirar.`);
     const res = c.classico ? ['agua', 'hit', 'afundou'] : ['agua', 'hit', 'afundou', 'tesouro', 'arm', 'espiao', 'escudo'];
     return h('div', { class: 'stack' },
       h('h3', null, `Diga: "Tiro em ${R.nome(ui.sel)}!"`),
@@ -462,17 +575,11 @@ function corpoMeu(c) {
       h('button', { class: 'link-btn', onclick: () => { ui.sel = null; repaint(); } }, 'Escolher outra casa'));
   }
   if (m === 'radar') {
-    if (ui.sel == null) return h('div', { class: 'stack' }, h('p', { class: 'hint' }, ui.sonar ? 'Sonar: ' : '', 'Toque no centro da área do radar (3×3).'), cancelar);
+    if (ui.sel == null || (c.online && !ui.voz)) return h('div', { class: 'stack' }, h('p', { class: 'hint' }, ui.sonar ? 'Sonar: ' : '', 'Toque no centro da área do radar (3×3).'), cancelar);
     return h('div', { class: 'stack' },
       h('h3', null, `Diga: "Radar em ${R.nome(ui.sel)}!"`),
       h('p', { class: 'small muted' }, `Quantas partes de navio ${par()} disse que tem na área?`),
-      numeros(9, n => {
-        foto(c);
-        c.radares.push({ c: ui.sel, n });
-        if (ui.sonar) gastar(c, 'sonar'); else c.radarEm = c.turno + 3;
-        anotar(c, `Radar em ${R.nome(ui.sel)}: ${n}.`);
-        fimMinhaVez(c); save(); sfx.click(); repaint();
-      }),
+      numeros(9, n => { foto(c); gravarRadar(c, ui.sel, n, ui.sonar); }),
       cancelar);
   }
   if (m === 'mover') {
@@ -491,11 +598,13 @@ function corpoMeu(c) {
           if (ui.mare) {
             gastar(c, 'mare');
             anotar(c, 'Você usou Maré alta.');
-            c.aviso = 'Diga: "Maré alta!" e atire.';
+            c.aviso = c.online ? 'Maré alta: agora atire.' : 'Diga: "Maré alta!" e atire.';
+            if (c.online) online.enviar(c.code, 'carta', { k: 'mare' });
             save(); setModo('tiro');
           } else {
             anotar(c, 'Você moveu um navio.');
-            ui.resp = { t: 'Navio movido', frase: 'Diga: "Movi um navio."' };
+            ui.resp = { t: 'Navio movido', frase: fala(c, 'Movi um navio.') };
+            if (c.online) online.enviar(c.code, 'moveu');
             fimMinhaVez(c); save(); repaint();
           }
         } }, 'Confirmar')),
@@ -511,31 +620,21 @@ function corpoMeu(c) {
   }
   if (m === 'reparo') return h('div', { class: 'stack' }, h('p', { class: 'hint' }, 'Toque numa parte atingida de um navio seu que ainda não afundou.'), cancelar);
   if (m === 'farol') {
-    if (ui.valor == null) return h('div', { class: 'stack' }, eixoEscolha((t, v) => { ui.eixo = t; ui.valor = v; repaint(); }, 'Farol: escolha uma linha ou uma coluna do mar do seu par.'), cancelar);
+    if (ui.valor == null) return h('div', { class: 'stack' }, eixoEscolha((t, v) => {
+      if (c.online && !ui.voz) { c.esperando = { t: 'farol', e: t, v }; online.enviar(c.code, 'farol', { e: t, v }); save(); repaint(); return; }
+      ui.eixo = t; ui.valor = v; repaint();
+    }, 'Farol: escolha uma linha ou uma coluna do mar do seu par.'), cancelar);
     return h('div', { class: 'stack' },
       h('h3', null, `Diga: "Farol na ${R.eixoTexto(ui.eixo, ui.valor)}!"`),
       h('p', { class: 'small muted' }, `Quantas partes de navio inteiras ${par()} disse?`),
-      numeros(8, n => {
-        foto(c);
-        c.pistas.push({ t: ui.eixo, v: ui.valor, n });
-        gastar(c, 'farol');
-        anotar(c, `Farol na ${R.eixoTexto(ui.eixo, ui.valor)}: ${n}.`);
-        fimMinhaVez(c); save(); sfx.click(); repaint();
-      }),
+      numeros(8, n => { foto(c); gravarFarol(c, ui.eixo, ui.valor, n); }),
       cancelar);
   }
   if (m === 'recado') {
     return h('div', { class: 'stack' },
       h('h3', null, 'Diga: "Recado do espião!"'),
       h('p', { class: 'small muted' }, `${par()} lê a pista no celular. Anote aqui:`),
-      eixoEscolha((t, v) => {
-        foto(c);
-        c.pistas.push({ t, v });
-        c.espiaoEm = c.turno + 4;
-        anotar(c, `Recado do espião: ${R.pistaTexto({ t, v })}.`);
-        c.aviso = 'Pista anotada. Continue a sua vez.';
-        save(); setModo('tiro');
-      }, 'A pista é de linha ou de coluna?'),
+      eixoEscolha((t, v) => { foto(c); gravarRecado(c, { t, v }); }, 'A pista é de linha ou de coluna?'),
       cancelar);
   }
   return null;
@@ -559,17 +658,42 @@ function podePasso(c, dr, dc) {
   return !!R.moverCelulas(f, terra(c), ui.navio, dr, dc);
 }
 
+function gravarRadar(c, i, n, sonar) {
+  c.radares.push({ c: i, n });
+  if (sonar) gastar(c, 'sonar'); else c.radarEm = c.turno + 3;
+  anotar(c, `Radar em ${R.nome(i)}: ${n}.`);
+  ui.voz = false;
+  fimMinhaVez(c); save(); sfx.click(); repaint();
+}
+function gravarFarol(c, e, v, n) {
+  c.pistas.push({ t: e, v, n });
+  gastar(c, 'farol');
+  anotar(c, `Farol na ${R.eixoTexto(e, v)}: ${n}.`);
+  ui.voz = false;
+  fimMinhaVez(c); save(); sfx.click(); repaint();
+}
+function gravarRecado(c, p) {
+  if (p) c.pistas.push({ t: p.t, v: p.v });
+  c.espiaoEm = c.turno + 4;
+  anotar(c, p ? `Recado do espião: ${R.pistaTexto(p)}.` : 'O espião não mandou recado.');
+  c.aviso = p ? `Pista nova: ${R.pistaTexto(p)}. Continue a sua vez.` : 'Sem recado. Continue a sua vez.';
+  ui.voz = false;
+  save(); setModo('tiro');
+}
+
 function usarCarta(c, k) {
   if (k === 'duplo') {
     foto(c); gastar(c, 'duplo'); c.extra++;
     anotar(c, 'Você usou Tiro duplo.');
-    c.aviso = 'Diga: "Tiro duplo!" e atire.';
+    c.aviso = c.online ? 'Tiro duplo ativo: atire.' : 'Diga: "Tiro duplo!" e atire.';
+    if (c.online) online.enviar(c.code, 'carta', { k: 'duplo' });
     save(); setModo('tiro'); return;
   }
   if (k === 'escudo') {
     foto(c); gastar(c, 'escudo'); c.escudo = true;
     anotar(c, 'Você ativou um escudo.');
-    c.aviso = 'Diga: "Ativei um escudo." e continue a sua vez.';
+    c.aviso = c.online ? 'Escudo ativo. Continue a sua vez.' : 'Diga: "Ativei um escudo." e continue a sua vez.';
+    if (c.online) online.enviar(c.code, 'carta', { k: 'escudo' });
     save(); setModo('tiro'); return;
   }
   if (k === 'sonar') return setModo('radar', { sonar: true });
@@ -582,8 +706,9 @@ function usarCarta(c, k) {
   }
 }
 
-function registrarTiro(c, i, r) {
+function registrarTiro(c, i, r, pistaOnline) {
   foto(c);
+  ui.voz = false;
   c.tiros++;
   const casa = R.nome(i);
   ui.sel = null;
@@ -618,7 +743,11 @@ function registrarTiro(c, i, r) {
     c.alvo[i] = r; c.pegueiEspiao = true;
     anotar(c, `Tiro em ${casa}: pegou o espião de ${par()}!`);
     sfx.good();
-    ui.anotar = { origem: 'espiao' };
+    if (pistaOnline) {
+      c.pistas.push({ t: pistaOnline.t, v: pistaOnline.v });
+      anotar(c, `Espião capturado contou: ${R.pistaTexto(pistaOnline)}.`);
+      ui.resp = { t: 'Espião capturado', frase: `Ele contou: ${R.pistaTexto(pistaOnline)}.` };
+    } else if (!c.online) ui.anotar = { origem: 'espiao' };
     fimMinhaVez(c);
   }
   save(); repaint();
@@ -647,6 +776,12 @@ function painelResp(c) {
 
 /* ---------- Vez do par: o seu celular responde ---------- */
 function painelPar(c) {
+  if (c.online && !ui.voz) {
+    return h('div', { class: 'panel acao' },
+      h('p', { class: 'muted' }, `${par()} está escolhendo a jogada. O seu celular responde sozinho.`),
+      online.selo(),
+      h('button', { class: 'link-btn', onclick: () => { ui.voz = true; repaint(); } }, `${par()} está jogando por voz? Responder por voz`));
+  }
   const acoes = h('div', { class: 'chips compact acoes' },
     chip('tiro', 'Tiro'),
     !c.classico && chip('radar', 'Radar'),
@@ -698,49 +833,53 @@ function receberTiro(c, i) {
   foto(c);
   const f = c.frota;
   const nv = R.navioEm(f, i);
-  let res, frase, continua = false, cls = '';
+  let res, frase, continua = false, cls = '', pista = null;
   if (nv && !f.navios[nv.id].hits.includes(i)) {
     const navio = f.navios[nv.id];
-    if (c.escudo) { c.escudo = false; res = 'escudo'; frase = 'Diga: "Escudo! O tiro não pegou."'; }
+    if (c.escudo) { c.escudo = false; res = 'escudo'; frase = fala(c, 'Escudo! O tiro não pegou.'); }
     else {
       navio.hits.push(i);
       continua = true;
       if (R.afundado(navio)) {
         res = 'afundou'; c.perdi++; cls = 'ruim';
-        frase = `Diga: "Afundou ${nv.meu} ${nv.nome}!"`;
+        frase = fala(c, `Afundou ${nv.meu} ${nv.nome}!`);
         if (!c.classico && c.perdi < 3) comprar(c, 1);
-      } else { res = 'hit'; frase = 'Diga: "Acertou!"'; cls = 'ruim'; }
+      } else { res = 'hit'; frase = fala(c, 'Acertou!'); cls = 'ruim'; }
     }
   } else if (!c.classico && i === f.tesouro && !c.achados.tesouro) {
-    c.achados.tesouro = true; res = 'tesouro'; frase = 'Diga: "Achou meu tesouro! Pegue 2 cartas."';
+    c.achados.tesouro = true; res = 'tesouro'; frase = fala(c, 'Achou meu tesouro! Pegue 2 cartas.');
   } else if (!c.classico && ((i === f.arm1 && !c.achados.arm1) || (i === f.arm2 && !c.achados.arm2))) {
     c.achados[i === f.arm1 ? 'arm1' : 'arm2'] = true; res = 'arm'; c.pulaPar++; cls = 'bom';
-    frase = 'Diga: "Caiu na minha armadilha! Você perde a próxima vez."';
+    frase = fala(c, 'Caiu na minha armadilha! Você perde a próxima vez.');
   } else if (!c.classico && i === f.espiao && !c.espiaoPego) {
     c.espiaoPego = true; res = 'espiao';
-    const p = R.pista(f);
-    frase = `Diga: "Pegou meu espião! Ele contou: ${p ? R.pistaTexto(p) : 'nada'}."`;
+    pista = R.pista(f);
+    frase = fala(c, `Pegou meu espião! Ele contou: ${pista ? R.pistaTexto(pista) : 'nada'}.`);
   } else {
-    res = 'agua'; frase = 'Diga: "Água."'; cls = 'bom';
+    res = 'agua'; frase = fala(c, 'Água.'); cls = 'bom';
   }
   if ((res === 'agua' || res === 'escudo') && c.parExtra > 0) { c.parExtra--; continua = true; }
   c.rec[i] = res;
   anotar(c, `${par()} atirou em ${R.nome(i)}: ${RES[res].toLowerCase()}.`);
   if (res === 'hit' || res === 'afundou') { sfx.strike(); vibrate(res === 'afundou' ? [120, 60, 240] : 120); } else sfx.click();
-  if (c.perdi >= 3) { terminar(c, false, `Diga: "Afundou ${nv.meu} ${nv.nome}! Você venceu."`); save(); repaint(); return; }
+  if (c.perdi >= 3) { terminar(c, false, fala(c, `Afundou ${nv.meu} ${nv.nome}! Você venceu.`)); save(); repaint(); return { res, pista }; }
   const sub = res === 'afundou' && !c.classico ? `Você ganhou 1 carta de consolo: ${R.CARTAS[c.mao[c.mao.length - 1]].nome}.` : continua ? `${par()} atira de novo.` : null;
-  ui.resp = { t: `${R.nome(i)} · ${RES[res]}`, frase, sub, cls };
+  ui.resp = { t: `${c.online ? `${par()} atirou em ` : ''}${R.nome(i)} · ${RES[res]}`, frase, sub, cls };
   if (!continua) fimVezPar(c);
   save(); repaint();
+  return { res, pista };
 }
 
 function receberRadar(c, i) {
   foto(c);
   const n = R.radar(c.frota, i);
   anotar(c, `${par()} usou o radar em ${R.nome(i)}.`);
-  ui.resp = { t: `Radar em ${R.nome(i)}`, frase: `Diga: "${n}"`, sub: 'partes de navio inteiras na área 3×3' };
+  ui.resp = c.online
+    ? { t: `${par()} usou o radar em ${R.nome(i)}`, frase: `${n} ${n === 1 ? 'parte' : 'partes'} de navio na área.` }
+    : { t: `Radar em ${R.nome(i)}`, frase: `Diga: "${n}"`, sub: 'partes de navio inteiras na área 3×3' };
   fimVezPar(c);
   save(); sfx.click(); repaint();
+  return n;
 }
 
 /* ---------- Regras e correções ---------- */
@@ -756,7 +895,16 @@ function mais() {
       'Recado do espião: de 4 em 4 vezes, enquanto o seu espião estiver livre. Não gasta a vez.'
     ].map(s => h('li', null, h('p', null, s)))),
     h('div', { class: 'stack' }, R.TIPOS_CARTA.map(k => h('div', { class: 'carta' }, h('b', null, R.CARTAS[k].nome), h('p', null, R.CARTAS[k].txt)))),
-    c && c.phase === 'jogo' && h('section', { class: 'panel' },
+    c && c.phase === 'jogo' && c.online && h('section', { class: 'panel' },
+      h('h3', null, 'Partida online'),
+      h('p', { class: 'small muted' }, 'Os dois celulares contam os tiros e a vez sozinhos.'),
+      h('button', { class: 'btn ghost', onclick: async () => {
+        if (!(await confirmDlg('Desistir da batalha?', `${par()} vence esta partida.`, 'Desistir'))) return;
+        const cc = cur();
+        online.enviar(cc.code, 'desistiu');
+        terminar(cc, false, null); save(); history.back();
+      } }, 'Desistir')),
+    c && c.phase === 'jogo' && !c.online && h('section', { class: 'panel' },
       h('h3', null, 'Algo saiu errado?'),
       h('p', { class: 'small muted' }, 'Use se alguém tocou na resposta errada. Combinem antes em voz alta.'),
       h('button', { class: 'btn soft', disabled: !(c.undo && c.undo.length), onclick: async () => {

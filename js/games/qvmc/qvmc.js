@@ -1,5 +1,5 @@
 import { h, ico } from '../../core/util.js';
-import { go, header, dialog, howTo, repaint, routes, confirmDlg } from '../../core/ui.js';
+import { go, header, dialog, howTo, repaint, routes, confirmDlg, toast } from '../../core/ui.js';
 import { S, save, me, par } from '../../core/store.js';
 import { sfx } from '../../core/sfx.js';
 import { sessionCode, fmtCode, GAME } from '../../core/code.js';
@@ -7,11 +7,12 @@ import { Rand, randomSeed, hash } from '../../core/rng.js';
 import { NIVEIS, ensureConsent, refuseText, qvmcQuente } from '../../core/spice.js';
 import { award, valeCard } from '../../core/vales.js';
 import { CATS, BASICOS, TIPO_NOME, Q, DESAFIOS, IDEIAS } from './qvmc-data.js';
+import * as online from '../../online/rede.js';
 
 const T = { theme: 'qvmc' };
 const SIZES = [6, 10, 15];
 const LET = ['A', 'B', 'C', 'D'];
-const sel = { temas: ['L', 'R', 'D'], apimentado: false, nivel: 1, n: 10, apostas: true };
+const sel = { temas: ['L', 'R', 'D'], apimentado: false, nivel: 1, n: 10, apostas: true, online: true };
 
 /* ---------- Banco, códigos e estado ---------- */
 const banco = c => (c === 'Q' ? qvmcQuente() : Q[c] || []);
@@ -23,17 +24,17 @@ const QS = () => {
   return q;
 };
 
-// Opções no código: 5 temas, tamanho e apostas. Os temas apimentados vêm do nível da partida.
-function encOpts(temas, n, apostas) {
+// Opções no código: 5 temas, tamanho, apostas e se é online. Os temas apimentados vêm do nível da partida.
+function encOpts(temas, n, apostas, emRede) {
   let m = 0;
   BASICOS.forEach((c, i) => { if (temas.includes(c)) m |= 1 << i; });
-  return m | (Math.max(0, SIZES.indexOf(n)) << 5) | (apostas ? 1 << 7 : 0);
+  return m | (Math.max(0, SIZES.indexOf(n)) << 5) | (apostas ? 1 << 7 : 0) | (emRede ? 1 << 8 : 0);
 }
 function decOpts(o, spice) {
   const temas = BASICOS.filter((c, i) => o & (1 << i));
   if (spice >= 1) temas.push('P');
   if (spice >= 2) temas.push('Q');
-  return { temas, n: SIZES[(o >> 5) & 3] || 10, apostas: !!(o & (1 << 7)) };
+  return { temas, n: SIZES[(o >> 5) & 3] || 10, apostas: !!(o & (1 << 7)), online: !!(o & (1 << 8)) };
 }
 function makeIds(seed, temas, n) {
   const pool = [];
@@ -118,31 +119,82 @@ function criar() {
         h('button', { class: 'chip', 'aria-pressed': String(sel.apostas), onclick: () => { sel.apostas = true; repaint(); } }, 'Com apostas'),
         h('button', { class: 'chip', 'aria-pressed': String(!sel.apostas), onclick: () => { sel.apostas = false; repaint(); } }, 'Sem apostas')),
       h('span', { class: 'hint' }, sel.apostas ? 'A cada chute, você aposta 1, 2 ou 3 vezes os pontos.' : 'Cada acerto vale os pontos normais.')),
+    escolhaRede(),
     h('div', { class: 'grow' }),
     h('button', { class: 'btn big', onclick: () => {
       const seed = randomSeed(14);
       const spice = sel.apimentado ? Math.min(sel.nivel, max) : 0;
-      const opts = encOpts(sel.temas, sel.n, sel.apostas);
+      const opts = encOpts(sel.temas, sel.n, sel.apostas, sel.online && online.ativo());
       const code = sessionCode({ game: GAME.QVMC2, spice, opts, seed });
       comecar({ code, seed, spice, opts }, 'host');
     } }, 'Gerar código'));
 }
 
+// Online ou por voz, na hora de criar (só aparece se os celulares estiverem conectados).
+function escolhaRede() {
+  if (!online.pareado()) return null;
+  const on = sel.online && online.ativo();
+  return h('div', { class: 'field' }, h('span', { class: 'lab' }, 'Como jogar'),
+    h('div', { class: 'chips' },
+      h('button', { class: 'chip', 'aria-pressed': String(on), disabled: !online.ligado(), onclick: () => { sel.online = true; repaint(); } }, 'Online'),
+      h('button', { class: 'chip', 'aria-pressed': String(!on), onclick: () => { sel.online = false; repaint(); } }, 'Por voz')),
+    h('span', { class: 'hint' }, on ? `O convite vai direto para o celular de ${par()}, e as respostas passam sozinhas.` : 'Sem internet: vocês passam o código e comparam as respostas em voz alta.'));
+}
+
 export async function joinQvmc(p, opts = {}) {
+  const o = decOpts(p.opts, p.spice);
+  if (o.online && !online.ativo()) {
+    await dialog({ title: 'Partida online', text: `Esta partida foi criada no modo online. Conectem os celulares em Ajustes > Modo online, ou peçam para ${par()} criar uma partida por voz.` });
+    return;
+  }
   if (!(await ensureConsent(p.spice))) { await dialog({ title: 'Tudo bem', text: refuseText(p.spice) }); return; }
   comecar(p, 'guest', opts);
 }
 
 function comecar(p, role, opts = {}) {
   const o = decOpts(p.opts, p.spice);
+  const emRede = o.online && online.ativo();
   S.current = {
     game: 'qvmc2', code: p.code, seed: p.seed, spice: p.spice, role, temas: o.temas, apostas: o.apostas,
-    ids: makeIds(p.seed, o.temas, o.n), i: 0, phase: 'lobby',
+    ids: makeIds(p.seed, o.temas, o.n), i: 0, phase: role === 'guest' && emRede ? 'answer' : 'lobby',
     sel: null, mine: null, guess: null, bet: 1,
-    pts: 0, base: 0, max: 0, qOk: 0, qN: 0, porTema: {}, parPts: null, result: null
+    pts: 0, base: 0, max: 0, qOk: 0, qN: 0, porTema: {}, parPts: null, result: null,
+    online: emRede, parResp: {}, parPulou: {}
   };
   save();
+  if (emRede) {
+    online.sintonizar(p.code, 'qvmc2');
+    if (role === 'host') online.convidar('qvmc', p.code);
+    else online.enviar(p.code, 'entrei');
+  }
   go(jogo, { ...T, replace: true, ...opts });
+}
+
+/* ---------- Online: o que chega do celular do par ---------- */
+function aoEvento(ev) {
+  const c = cur();
+  if (!c || !c.online) return;
+  c.parResp ||= {}; c.parPulou ||= {};
+  if (ev.t === 'entrei') { if (c.phase === 'lobby') c.phase = 'answer'; }
+  else if (ev.t === 'resp') { c.parResp[ev.i] = { mine: ev.mine, guess: ev.guess }; if (c.i === ev.i && c.phase === 'wait') c.phase = 'reveal'; }
+  else if (ev.t === 'pular') {
+    c.parPulou[ev.i] = true;
+    if (c.i === ev.i && c.phase !== 'end' && c.phase !== 'reveal') { toast(`${par()} pulou esta pergunta.`, 1600); proxima(c); return; }
+  } else if (ev.t === 'fim') {
+    c.parPts = ev.pts;
+    if (c.phase === 'end' && !c.result) { decidir(c, ev.pts); return; }
+  }
+  save(); repaint();
+}
+online.registrar('qvmc2', aoEvento);
+
+// Resultado calculado com a resposta de verdade do par.
+function baseAuto(q, mine, guess, parMine) {
+  if (q.t === 'q') return (mine === 'eu' && parMine === 'par') || (mine === 'par' && parMine === 'eu') ? 1 : 0;
+  if (q.t === 'e') return guess === parMine ? 2 : 0;
+  if (q.t === 'n') { const d = Math.abs(guess - parMine); return d === 0 ? 2 : d === 1 ? 1 : 0; }
+  const certas = (guess || []).filter((x, k) => (parMine || [])[k] === x).length;
+  return certas === 4 ? 2 : certas >= 2 ? 1 : 0;
 }
 
 /* ---------- Partida ---------- */
@@ -222,6 +274,7 @@ function mostrar(q, v) {
 function jogo() {
   const c = cur();
   if (!c) return qvmcHome();
+  if (c.online) online.sintonizar(c.code, 'qvmc2');
   if (c.phase === 'lobby') return lobby(c);
   if (c.phase === 'end') return fim(c);
   const id = c.ids[c.i];
@@ -241,14 +294,30 @@ function jogo() {
         c.mine = c.sel;
         c.phase = q.t === 'q' ? 'wait' : 'guess';
       } else { c.guess = c.sel; c.phase = 'wait'; }
-      c.sel = null; save(); sfx.click(); repaint();
+      c.sel = null;
+      if (c.online && c.phase === 'wait') {
+        online.enviar(c.code, 'resp', { i: c.i, mine: c.mine, guess: c.guess });
+        if (c.parPulou && c.parPulou[c.i]) { proxima(c); return; }
+        if (c.parResp && c.parResp[c.i]) c.phase = 'reveal';
+      }
+      save(); sfx.click(); repaint();
     } }, !chute ? (q.t === 'q' ? 'Travar' : 'Travar minha resposta') : 'Travar meu chute');
-    const pular = !chute && h('button', { class: 'link-btn', onclick: () => proxima(c) }, 'Pular esta pergunta (os dois tocam aqui)');
+    const pular = !chute && h('button', { class: 'link-btn', onclick: () => {
+      if (c.online) online.enviar(c.code, 'pular', { i: c.i });
+      proxima(c);
+    } }, c.online ? 'Pular esta pergunta (pula para os dois)' : 'Pular esta pergunta (os dois tocam aqui)');
     return h('div', { class: 'screen' }, voltar, topo(c),
       h('span', { class: 'pill' + (chute ? ' par' : '') }, pill),
       card, entrada(c, q),
       chute && c.apostas && apostaBox(c, q),
       pular, h('div', { class: 'grow' }), travar);
+  }
+  if (c.phase === 'wait' && c.online) {
+    return h('div', { class: 'screen' }, voltar, topo(c), card,
+      h('div', { class: 'panel center' }, h('h3', null, 'Resposta enviada'),
+        h('p', { class: 'muted' }, `Esperando ${par()} responder. A revelação aparece sozinha.`), online.selo()),
+      h('div', { class: 'grow' }),
+      h('button', { class: 'link-btn', onclick: () => { c.phase = 'reveal'; c.porVoz = c.i; save(); repaint(); } }, 'Está demorando? Revelar por voz'));
   }
   if (c.phase === 'wait') {
     return h('div', { class: 'screen' }, voltar, topo(c), card,
@@ -257,6 +326,7 @@ function jogo() {
       h('div', { class: 'grow' }),
       h('button', { class: 'btn big', onclick: () => { c.phase = 'reveal'; save(); sfx.go(); repaint(); } }, 'Revelar'));
   }
+  if (c.online && c.porVoz !== c.i && c.parResp && c.parResp[c.i]) return revelarOnline(c, q, card, voltar);
   // Revelar e marcar o resultado.
   const b = c.apostas && q.t !== 'q' ? c.bet : 1;
   const botoes = q.t === 'e' ? [['Errei', 0, 'bad'], ['Acertei', 2, 'good']]
@@ -274,6 +344,28 @@ function jogo() {
     q.p && h('div', { class: 'papo' }, h('b', null, 'Papo rápido'), q.p),
     h('div', { class: 'grow' }),
     h('div', { class: 'row julgar' }, botoes.map(([l, v, cls]) => h('button', { class: `btn ${cls}`, onclick: () => julgar(c, q, v) }, l))));
+}
+
+function revelarOnline(c, q, card, voltar) {
+  const pr = c.parResp[c.i];
+  const base = baseAuto(q, c.mine, c.guess, pr.mine);
+  const b = c.apostas && q.t !== 'q' ? c.bet : 1;
+  const ganho = q.t === 'q' ? base : base > 0 ? base * b : -(b - 1);
+  const parAcertou = q.t !== 'q' && pr.guess != null ? baseAuto(q, pr.mine, pr.guess, c.mine) : null;
+  const marca = v => (v === 2 ? ' ✓' : v === 1 ? ' (perto)' : ' ✗');
+  const resultado = q.t === 'q'
+    ? (base ? 'Apontaram para a mesma pessoa: +1 para cada um.' : 'Apontaram pessoas diferentes.')
+    : `${base === 2 ? 'Você acertou' : base === 1 ? 'Você chegou perto' : 'Você errou'}: ${ganho ? `${sinal(ganho)} ${Math.abs(ganho) === 1 ? 'ponto' : 'pontos'}` : 'nenhum ponto'}${b > 1 ? ` (aposta ${b}×)` : ''}.`;
+  return h('div', { class: 'screen' }, voltar, topo(c), card,
+    h('div', { class: 'panel mine' }, h('small', { class: 'muted' }, q.t === 'q' ? 'Você apontou' : 'Você respondeu'), h('span', { class: 'big' }, mostrar(q, c.mine))),
+    h('div', { class: 'panel guess' }, h('small', { class: 'muted' }, q.t === 'q' ? `${par()} apontou` : `${par()} respondeu`),
+      h('span', { class: 'big' }, q.t === 'q' ? (pr.mine === 'eu' ? par() : me()) : mostrar(q, pr.mine))),
+    q.t !== 'q' && h('p', { class: 'small' }, `Seu chute: `, h('b', null, q.t === 'o' ? c.guess.map(i => q.o[i]).join(', ') : q.t === 'e' ? q.o[c.guess] : String(c.guess)), marca(base),
+      parAcertou != null ? ` · ${par()} chutou sobre você: ` : '', parAcertou != null ? h('b', null, q.t === 'o' ? pr.guess.map(i => q.o[i]).join(', ') : q.t === 'e' ? q.o[pr.guess] : String(pr.guess)) : '', parAcertou != null ? marca(parAcertou) : ''),
+    h('div', { class: 'panel center resultado ' + (base ? 'bom' : 'ruim') }, h('b', null, resultado)),
+    q.p && h('div', { class: 'papo' }, h('b', null, 'Papo rápido'), q.p),
+    h('div', { class: 'grow' }),
+    h('button', { class: 'btn big', onclick: () => julgar(c, q, base) }, c.i + 1 >= c.ids.length ? 'Ver o resultado' : 'Próxima pergunta'));
 }
 
 function julgar(c, q, base) {
@@ -299,11 +391,29 @@ function julgar(c, q, base) {
 function proxima(c, manterDelta = false) {
   if (!manterDelta) c.ultimo = null;
   c.i++; c.mine = null; c.guess = null; c.sel = null; c.bet = 1;
+  while (c.online && c.parPulou && c.parPulou[c.i] && c.i < c.ids.length) c.i++;
   c.phase = c.i >= c.ids.length ? 'end' : 'answer';
+  if (c.phase === 'end' && c.online && !c.fimEnviado) {
+    c.fimEnviado = true;
+    online.enviar(c.code, 'fim', { pts: c.pts });
+    if (c.parPts != null && !c.result) { decidir(c, c.parPts); return; }
+  }
   save(); repaint();
 }
 
 function lobby(c) {
+  if (c.online) {
+    return h('div', { class: 'screen' },
+      header('Quanto Você Me Conhece'),
+      h('span', { class: 'pill' }, 'Partida online'),
+      h('div', { class: 'panel center' },
+        h('h3', null, `Convite enviado para ${par()}`),
+        h('p', { class: 'muted' }, `A partida começa sozinha quando ${par()} entrar.`), online.selo()),
+      h('div', { class: 'codebox' }, h('small', null, 'Se o convite não chegar, passe o código'), fmtCode(c.code)),
+      h('p', { class: 'small muted center' }, `${c.ids.length} perguntas · ${c.temas.map(x => CATS[x].nome).join(', ')}${c.apostas ? ' · com apostas' : ''}`),
+      h('div', { class: 'grow' }),
+      h('button', { class: 'btn ghost', onclick: () => { c.phase = 'answer'; save(); repaint(); } }, 'Começar sem esperar'));
+  }
   return h('div', { class: 'screen' },
     header('Quanto Você Me Conhece'),
     h('span', { class: 'pill' }, c.role === 'host' ? 'Você criou a partida' : 'Código conferido'),
@@ -320,6 +430,23 @@ function lobby(c) {
     h('button', { class: 'btn big', onclick: () => { c.phase = 'answer'; save(); repaint(); } }, 'Começar'));
 }
 
+function decidir(c, valor) {
+  if (c.result) return;
+  const q = QS();
+  const s = sintonia(c);
+  c.parPts = valor;
+  c.result = c.pts > valor ? 'eu' : c.pts < valor ? 'par' : 'empate';
+  q.played++;
+  if (c.result === 'eu') { q.won++; c.vale = award('personal', 'qvmc-' + c.code, c.spice, 'qvmc-' + c.code + S.profile.me); }
+  if (c.result === 'empate') q.tied++;
+  q.hist = [{ d: new Date().toISOString().slice(0, 10), s, p: c.pts, pp: valor, n: c.ids.length }, ...q.hist].slice(0, 20);
+  for (const [t, v] of Object.entries(c.porTema)) {
+    const acc = q.temas[t] || (q.temas[t] = { g: 0, m: 0 });
+    acc.g += v.g; acc.m += v.m;
+  }
+  save(); sfx.win(); repaint();
+}
+
 function fim(c) {
   const acerto = pct(c.base, c.max);
   const s = sintonia(c);
@@ -328,20 +455,7 @@ function fim(c) {
   const campo = h('input', { class: 'num-input', type: 'number', inputmode: 'numeric', value: String(valor), 'aria-label': `Pontos de ${par()}` });
   campo.addEventListener('input', () => { valor = parseInt(campo.value, 10) || 0; });
   const passo = d => { valor = (parseInt(campo.value, 10) || 0) + d; campo.value = String(valor); };
-  const decidir = () => {
-    const q = QS();
-    c.parPts = valor;
-    c.result = c.pts > valor ? 'eu' : c.pts < valor ? 'par' : 'empate';
-    q.played++;
-    if (c.result === 'eu') { q.won++; c.vale = award('personal', 'qvmc-' + c.code, c.spice, 'qvmc-' + c.code + S.profile.me); }
-    if (c.result === 'empate') q.tied++;
-    q.hist = [{ d: new Date().toISOString().slice(0, 10), s, p: c.pts, pp: valor, n: c.ids.length }, ...q.hist].slice(0, 20);
-    for (const [t, v] of Object.entries(c.porTema)) {
-      const acc = q.temas[t] || (q.temas[t] = { g: 0, m: 0 });
-      acc.g += v.g; acc.m += v.m;
-    }
-    save(); sfx.win(); repaint();
-  };
+  const digitar = !c.online || c.digitarPts;
   return h('div', { class: 'screen' },
     header('Fim de jogo', { back: false }),
     h('div', { class: 'stack center' },
@@ -352,14 +466,17 @@ function fim(c) {
         c.max ? `Você acertou ${acerto}% sobre ${par()}.` : '',
         c.qN ? ` Apontaram para a mesma pessoa em ${c.qOk} de ${c.qN}.` : '',
         ` Sintonia desta partida: ${s}%.`].join(''))),
-    !c.result && h('div', { class: 'panel' },
+    !c.result && !digitar && h('div', { class: 'panel center' },
+      h('h3', null, `Esperando os pontos de ${par()}`), online.selo(),
+      h('button', { class: 'link-btn', onclick: () => { c.digitarPts = true; save(); repaint(); } }, 'Está demorando? Digitar os pontos')),
+    !c.result && digitar && h('div', { class: 'panel' },
       h('h3', null, `Quantos pontos ${par()} fez?`),
       h('p', { class: 'small muted' }, 'Cada um diz os próprios pontos em voz alta.'),
       h('div', { class: 'stepper' },
         h('button', { class: 'btn soft small', 'aria-label': 'Menos 1', onclick: () => passo(-1) }, '−'),
         campo,
         h('button', { class: 'btn soft small', 'aria-label': 'Mais 1', onclick: () => passo(1) }, '+')),
-      h('button', { class: 'btn', onclick: decidir }, 'Confirmar')),
+      h('button', { class: 'btn', onclick: () => decidir(c, valor) }, 'Confirmar')),
     c.result && h('div', { class: 'panel center' },
       h('h3', null, c.result === 'eu' ? 'Você venceu!' : c.result === 'par' ? `${par()} venceu!` : 'Empate!'),
       h('p', { class: 'muted' }, `${me()} ${c.pts} × ${c.parPts} ${par()}`)),
