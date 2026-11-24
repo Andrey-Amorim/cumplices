@@ -69,13 +69,22 @@ Como ficou no Voo 404 (mecânica, sem história):
 - Quanto Você Me Conhece 2.0: escala de 0 a 10, ordenar 4 itens, quem é mais provável, cerca de 200 perguntas, temas Sonhos e Futuro e Nossa História, perguntas próprias do casal, apostas e histórico de sintonia.
 - Mente Gêmea, Mesma Onda, Duelo de Palavras (5 letras, 6 chances), Leilão do Blefe (100 moedas, 7 lotes, 2 caixas misteriosas) e Caça ao Tesouro em Casa (charadas em folha de caderno).
 
+## Fase 4 (como ficou)
+
+- **Mesma Onda:** 60 réguas leves, 15 picantes e as quentes embaralhadas. O alvo sai da semente, então os dois celulares têm a mesma régua e o mesmo alvo. Centro vale 4, perto vale 3 ou 2. São 8 rodadas, alternando quem dá a pista. Com 22 pontos de 32, Vale do casal.
+- **Duelo de Palavras:** 477 palavras de 5 letras (sem repetição quando se tira o acento). O código guarda a posição da palavra na lista, o nível do Vale e, no último bit da semente, se é online. Por isso a lista só pode crescer no fim e não pode passar de 512. Palavras fora da lista são aceitas como chute depois de um "existe mesmo?". As cores seguem a regra do Wordle para letras repetidas.
+- **Leilão do Blefe:** 5 lotes abertos e 2 caixas (valores 0, 3, 6, 10, 15, 20 ou 25) saem da semente. Quem cria sabe o valor da caixa 1, quem entra o da caixa 2. Uma caixa nunca abre o leilão. Empate no lance tira o lote. Pontos = lotes + moedas ÷ 5; empate nos pontos vai para quem guardou mais moedas.
+- **Caça ao Tesouro:** 34 lugares da casa em 6 cômodos, cada um com 2 charadas e uma dica fácil. O papel k leva a charada do lugar k e fica escondido no lugar k−1. O código do tesouro é uma família nova de código (a 0) com o nível e a posição do Vale nas listas originais do app, para o outro celular achar o mesmo Vale mesmo que alguém tenha editado as listas.
+- **Noite de Jogos:** usa o número de jogo 0 nos códigos (o último livre). Duelo sorteia 3 entre Duelo de Palavras, Leilão, Arquipélago e QVMC; Parceria sorteia 3 entre Bomba, Mente Gêmea, Mesma Onda e QVMC, cada um com uma meta. O resultado é marcado à mão na própria noite, que fica guardada à parte da partida em andamento.
+- **Voltar:** quando não há tela anterior (depois de "Menu do jogo"), o Voltar leva ao início.
+
 ## Fases
 
 1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
 2. Voo 404. **(pronta)**
 3. Quanto Você Me Conhece 2.0 e Arquipélago. **(pronta)**
-3½. Modo online. **(esta versão)**
-4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos.
+3½. Modo online. **(pronta)**
+4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(esta versão)**
 5. O Grande Golpe e os módulos novos da bomba.
 
 ## Modo online (como ficou)
@@ -87,6 +96,10 @@ Como ficou no Voo 404 (mecânica, sem história):
 - **Quanto Você Me Conhece:** a revelação e o resultado saem automáticos, assim como o placar final.
 - **Arquipélago:** o celular de quem recebe calcula tiro, radar, farol e recado e devolve. A vez é contada igual nos dois.
 - **Mente Gêmea:** as palavras aparecem juntas.
+- **Mesma Onda:** o chute aparece sozinho no celular de quem deu a pista.
+- **Duelo de Palavras:** quem entra pelo convite manda a própria palavra e o duelo começa nos dois. Cada um vê as cores das tentativas do outro (sem as letras).
+- **Leilão do Blefe:** o lance do outro só aparece depois que você trava o seu.
+- **Noite de Jogos:** o que um marca aparece no outro. A noite tem uma vaga própria no servidor, então jogar uma partida no meio dela não apaga o placar.
 - **Bomba:** o manual abre sozinho, e no Modo Caos as séries vão sozinhas.
 - **Voo 404:** continua por voz.
 - **Escolha:** na hora de criar, dá para escolher "Por voz". Em Ajustes, "Só por voz" desliga o online.

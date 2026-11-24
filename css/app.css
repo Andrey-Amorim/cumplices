@@ -147,6 +147,8 @@ p{text-wrap:pretty}
 .list-edit li{list-style:none;display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:12px;padding:6px 6px 6px 12px}
 .list-edit li span{flex:1}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-grid.tres{grid-template-columns:repeat(3,1fr)}
+.stat-grid.tres .stat b{font-size:1.35rem}
 .stat{background:var(--bg3);border-radius:14px;padding:12px}
 .stat b{display:block;font:800 1.6rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}
 .stat span{font-size:.8rem;color:var(--muted)}
@@ -594,6 +596,162 @@ body[data-theme="mar"]{--bg:#04121c;--bg2:#0a2232;--bg3:#123248;--line:#1c4560;-
 details summary{cursor:pointer;padding:6px 0}
 details[open]{display:flex;flex-direction:column;gap:8px}
 
+/* Mesma Onda */
+body[data-theme="onda"]{--bg:#0c0f24;--bg2:#161a3a;--bg3:#20264f;--line:#2e3566;--muted:#a2a9d8;--accent:#7ee0d0}
+.onda-capa{background:linear-gradient(135deg,#3b2a8a,#0e6e78);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.onda-capa p{color:#dfe6ff}
+.onda-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.onda-topo b{color:var(--accent)}
+.regua-box{display:flex;flex-direction:column;gap:8px}
+.regua{position:relative;height:84px;border-radius:20px;background:linear-gradient(90deg,#4a33b0,#2361a8 50%,#0e9a8c);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.regua.mexe{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.regua .faixa{position:absolute;top:0;bottom:0;display:grid;place-items:center;font:800 1rem var(--font-display);color:#14182a}
+.faixa.f2{background:rgba(255,225,140,.55)}
+.faixa.f3{background:rgba(255,170,100,.85)}
+.faixa.f4{background:#ff6b6b}
+.regua .marcador{position:absolute;top:6px;bottom:6px;width:8px;margin-left:-4px;background:var(--partner);border-radius:4px;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.4);pointer-events:none}
+.regua-pontas{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.regua-pontas span:last-child{text-align:right}
+.row.ajuste{justify-content:center}
+.row.ajuste .btn{flex:0 0 72px}
+.onda-hist{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.onda-hist i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--bg3)}
+.onda-hist i.p4{background:#ff6b6b;color:#14182a}
+.onda-hist i.p3{background:#ffaa64;color:#14182a}
+.onda-hist i.p2{background:#ffe18c;color:#14182a}
+
+/* Duelo de Palavras */
+body[data-theme="duelo"]{--bg:#12110f;--bg2:#1d1b17;--bg3:#29261f;--line:#3a352b;--muted:#b3a993;--accent:#ff9b71}
+.duelo-capa{background:linear-gradient(135deg,#6b3a22,#2e5a3c);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.duelo-capa p{color:#f1e9d8}
+.duelo-sug .chip{font:800 1.05rem var(--font-display);letter-spacing:.08em}
+#secreta{text-transform:uppercase;letter-spacing:.2em;font-weight:800;text-align:center;font-size:1.3rem}
+.duelo-tela{gap:10px}
+.duelo-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.duelo-relogio{font-family:var(--font-mono);color:var(--accent);font-size:1.1rem}
+.duelo-grade{display:grid;gap:6px;justify-content:center}
+.duelo-linha{display:grid;grid-template-columns:repeat(5,min(15vw,7.4vh,58px));gap:6px}
+.letra{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font:800 1.55rem var(--font-display)}
+.letra.cheia{border-color:var(--muted);animation:tecla .12s ease}
+.letra.v{background:var(--good);border-color:var(--good);color:#10140f}
+.letra.a{background:var(--warn);border-color:var(--warn);color:#1a1405}
+.letra.c{background:#3a3631;border-color:#3a3631;color:#d8d0c2}
+.duelo-par{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-height:22px}
+.duelo-par .mini{display:inline-grid;grid-template-columns:repeat(5,7px);gap:2px}
+.duelo-par .mini i{width:7px;height:7px;border-radius:2px;background:#4a453c}
+.duelo-par .mini i.v{background:var(--good)}
+.duelo-par .mini i.a{background:var(--warn)}
+.duelo-par .pronto{color:var(--accent);font-weight:700}
+.teclado{display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none}
+.tec-linha{display:flex;gap:5px;justify-content:center}
+.tec{appearance:none;border:0;flex:1;min-width:0;height:52px;border-radius:9px;background:#4a453c;color:var(--ink);font-weight:800;font-size:1rem;padding:0;touch-action:manipulation}
+.tec.larga{flex:1.6;font-size:.82rem}
+.tec.v{background:var(--good);color:#10140f}
+.tec.a{background:var(--warn);color:#1a1405}
+.tec.c{background:#211e19;color:#6f6858}
+.tec:active{transform:scale(.94)}
+.duelo-revela{font:800 2.6rem var(--font-display);letter-spacing:.14em;color:var(--accent)}
+@media (max-height:700px){.tec{height:44px}.letra{font-size:1.3rem}.duelo-tela .bar{min-height:40px}}
+@keyframes tecla{50%{transform:scale(1.08)}}
+
+/* Leilão do Blefe */
+body[data-theme="leilao"]{--bg:#140e0a;--bg2:#21170f;--bg3:#2e2015;--line:#47331f;--muted:#c2ab8c;--accent:#f2c14e}
+.leilao-capa{background:linear-gradient(135deg,#7a2a2a,#8a6418);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.leilao-capa p{color:#f8ead2}
+.leilao-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.carteiras,.lances{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cart{background:var(--bg2);border-radius:14px;padding:10px 12px;border:2px solid transparent}
+.cart small{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cart b{font:800 1.25rem var(--font-display);font-variant-numeric:tabular-nums}
+.cart.eu b{color:var(--me)}
+.cart.par b{color:var(--partner)}
+.lances .cart b{font-size:2.2rem}
+.cart.venceu{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg2))}
+.lote{background:linear-gradient(160deg,#3a2817,#24180e);border:2px solid #5c4326;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.lote h2{font-size:1.45rem}
+.lote-val{display:inline-block;background:var(--accent);color:#22180a;font-weight:800;border-radius:99px;padding:4px 12px;font-size:.92rem}
+.lote.caixa{background:repeating-linear-gradient(135deg,#2a1d3d 0 14px,#251933 14px 28px);border-color:#5a3f80}
+.caixa-ico{width:58px;height:58px;border-radius:14px;background:#5a3f80;color:#fff;display:grid;place-items:center;font:800 2rem var(--font-display)}
+.lote.caixa.aberta{flex:1;min-width:0}
+.lote.caixa.aberta b{font:800 1.6rem var(--font-display);color:var(--accent)}
+.caixas-fim{display:flex;gap:10px}
+.lance-num{font:800 3.4rem/1 var(--font-display);text-align:center;font-variant-numeric:tabular-nums;color:var(--me)}
+.lance-num.par{color:var(--partner)}
+.lance-faixa{width:100%;accent-color:var(--accent);height:34px}
+.row.lance-passos .btn.small{min-height:48px;font-size:1.05rem}
+.teclado-num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.teclado-num .btn{min-height:52px;font-size:1.3rem}
+.panel.mostra .lance-num{font-size:4.2rem}
+.leilao-placar{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.leilao-placar th,.leilao-placar td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.leilao-placar tbody th{text-align:left;color:var(--muted);font-weight:600}
+.leilao-placar tr:last-child td{font:800 1.4rem var(--font-display);color:var(--accent)}
+.meus-lotes{list-style:none;display:flex;flex-direction:column;gap:6px}
+.meus-lotes li{display:flex;justify-content:space-between;gap:10px;background:var(--bg2);border-radius:12px;padding:9px 12px}
+
+/* Caça ao Tesouro em Casa */
+body[data-theme="caca"]{--bg:#0f1410;--bg2:#18201a;--bg3:#222d24;--line:#33432f;--muted:#a9b8a0;--accent:#e8c15a}
+.caca-capa{background:linear-gradient(135deg,#2f5233,#7a5a1c);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.caca-capa p{color:#efeadb}
+.caca-lugar .ordem{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--accent);color:#1d1606;font-size:.8rem}
+.chip.caca-lugar[aria-pressed="true"]{border-color:var(--accent)}
+.barra-fixa{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding-top:18px;display:flex;flex-direction:column;gap:8px;margin:0 -2px}
+.caderno{display:flex;flex-direction:column;gap:14px}
+.papel{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 27px,#c9d7ea 27px 28px);color:var(--paper-ink);border-radius:6px;padding:12px 14px 12px 40px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.papel::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:#e59a9a}
+.papel-topo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.papel-topo span{font-size:.76rem;color:var(--paper-mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.papel-txt{font-size:1.08rem;line-height:28px;margin-top:4px}
+.papel.tesouro{background-color:#fbf0c9}
+.papel .code-ink{font-family:var(--font-mono);font-size:1.2rem;letter-spacing:.08em;white-space:nowrap}
+.papel-acoes{display:flex;gap:16px;margin-top:4px}
+.papel .link-btn{color:#7a5310}
+.caca-relogio{font:800 4rem/1 var(--font-mono);text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
+.caca-trilha{list-style:none;display:flex;flex-direction:column;gap:8px}
+.caca-trilha li{background:var(--bg2);border-radius:14px;padding:10px 12px;border:2px solid transparent}
+.caca-trilha li.agora{border-color:var(--accent)}
+.caca-trilha li.achou{opacity:.6}
+.trilha-linha{display:flex;align-items:center;gap:12px}
+.trilha-linha>span{flex:1;display:flex;flex-direction:column}
+.trilha-linha small{color:var(--muted);font-size:.78rem}
+.trilha-linha .btn.small{width:auto;min-height:40px;padding:6px 14px;font-size:.92rem}
+.trilha-check{appearance:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg3);font-weight:800;display:grid;place-items:center;flex:none}
+.trilha-check[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#0f1a10}
+.trilha-dica{margin-top:8px;color:var(--accent);font-weight:600}
+.caca-trilha .btn.soft{background:var(--bg3)}
+.caca-bau{display:grid;place-items:center;width:110px;height:110px;margin:10px auto 0;border-radius:30px;background:radial-gradient(circle at 50% 35%,#f6d77a,#b07d16);color:#2a1c04;animation:pop .5s ease}
+.caca-bau .ico{width:54px;height:54px}
+
+/* Noite de Jogos */
+body[data-theme="noite"]{--bg:#0d0b1a;--bg2:#17142b;--bg3:#221d3d;--line:#322a57;--muted:#a9a1cf;--accent:#a78bfa}
+.noite-capa{background:radial-gradient(circle at calc(100% - 34px) 34px,#f6e7a8 0 15px,transparent 16px),linear-gradient(135deg,#2b1f63,#5a2a6e);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.noite-capa p{color:#e9e4ff}
+.noite-tags{align-items:center;justify-content:space-between}
+.noite-tags>*{flex:none}
+.noite-placar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--bg2);border-radius:18px;padding:14px;text-align:center}
+.noite-placar b{font:800 2.4rem var(--font-display);font-variant-numeric:tabular-nums}
+.noite-placar span{color:var(--muted)}
+.noite-placar.duelo{flex-direction:row;align-items:center;gap:18px}
+.noite-placar .lado{display:flex;flex-direction:column;align-items:center}
+.noite-placar .lado small{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.noite-placar .lado.eu b{color:var(--me)}
+.noite-placar .lado.par b{color:var(--partner)}
+.noite-placar i{font-style:normal;color:var(--muted);font-size:1.4rem}
+.noite-rodadas{list-style:none;display:flex;flex-direction:column;gap:10px}
+.rodada{background:var(--bg2);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.rodada.agora{border-color:var(--accent)}
+.rodada-topo{display:flex;align-items:center;gap:12px}
+.rodada-topo .gi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);color:var(--accent);flex:none}
+.rodada-nome{flex:1;display:flex;flex-direction:column}
+.rodada-nome small{color:var(--muted);font-size:.76rem}
+.rodada-res{font-size:.8rem;font-weight:800;border-radius:99px;padding:4px 10px;background:var(--bg3)}
+.rodada.feita.eu .rodada-res,.rodada.feita.ok .rodada-res{background:var(--good);color:#0f1a10}
+.rodada.feita.par .rodada-res,.rodada.feita.nao .rodada-res{background:color-mix(in srgb,var(--bad) 30%,var(--bg3))}
+.rodada-acoes{display:flex;flex-direction:column;gap:8px}
+.rodada-acoes>.btn.small{align-self:flex-start;width:auto;min-height:44px;padding:8px 16px}
+.rodada-mudar{align-self:flex-start;font-size:.88rem}
+.code-cta.noite{border-style:solid;border-color:#5b4aa0;background:color-mix(in srgb,#a78bfa 10%,transparent)}
+
 /* Kit para imprimir: o layout vale também na medição fora da tela (classe .medir). */
 #kit-print{display:none;color:#000}
 #kit-print.medir{display:block;position:fixed;left:-10000px;top:0;visibility:hidden}
@@ -610,6 +768,15 @@ details[open]{display:flex;flex-direction:column;gap:8px}
 #kit-print .pulse-table tbody{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:12mm}
 #kit-print .pulse-table tr{display:flex;align-items:center;border-bottom:1px solid var(--paper-line)}
 #kit-print .pulse-table td{border-bottom:0}
+#kit-print .caderno-kp{padding:8mm 10mm;display:flex;flex-direction:column}
+#kit-print .tira{height:46mm;border-bottom:1px dashed #888;display:grid;grid-template-columns:16mm 1fr;grid-template-rows:1fr auto;column-gap:6mm;padding:4mm 4mm 3mm 0;background:repeating-linear-gradient(transparent 0 7.4mm,#bcd0ea 7.4mm 7.7mm) 0 4mm;position:relative;overflow:hidden}
+#kit-print .tira::before{content:"";position:absolute;left:17mm;top:0;bottom:0;width:.5mm;background:#e8a0a0}
+#kit-print .tira-n{grid-row:1/3;font:700 15pt Arial,sans-serif;text-align:center;padding-top:2mm}
+#kit-print .tira.tesouro .tira-n{font-size:9pt;writing-mode:vertical-rl;transform:rotate(180deg);padding:0;align-self:center}
+#kit-print .tira-txt{font:14pt/7.7mm Georgia,serif;padding-left:2mm}
+#kit-print .tira-txt p{margin:0}
+#kit-print .tira-txt b{font-family:monospace;font-size:15pt;letter-spacing:1pt}
+#kit-print .tira-onde{grid-column:2;font:8pt Arial,sans-serif;color:#666;text-align:right}
 @media print{
   body>*:not(#kit-print){display:none!important}
   :root{color-scheme:light}

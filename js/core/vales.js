@@ -27,6 +27,15 @@ export function award(kind, id, level = 0, key = id) {
   return v;
 }
 
+// Prêmio com texto definido pelo jogo (ex.: o lote arrematado no Leilão).
+export function awardText(kind, id, text) {
+  if (!text || S.vales.wallet.some(v => v.id === id)) return null;
+  const v = { id, kind, text, date: todayISO(), used: null };
+  S.vales.wallet.unshift(v);
+  save();
+  return v;
+}
+
 export function valeCard(v) {
   return h('div', { class: 'vale-won' }, ico('ticket'),
     h('div', null,

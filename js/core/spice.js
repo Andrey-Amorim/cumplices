@@ -23,7 +23,7 @@ function quente() {
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i) ^ kb[i % kb.length];
     cache = JSON.parse(new TextDecoder().decode(u));
   } catch (e) {
-    cache = { castigos: [], temas: [], valesPessoais: [], valesCasal: [], qvmc: [] };
+    cache = { castigos: [], temas: [], valesPessoais: [], valesCasal: [], qvmc: [], onda: [], leilao: [] };
   }
   return cache;
 }
@@ -45,8 +45,10 @@ export function temasMente(level) {
   return C.temasLeves;
 }
 
-// Perguntas do tema Quente do Quanto Você Me Conhece.
+// Perguntas do tema Quente do Quanto Você Me Conhece e cartas Quentes da Mesma Onda.
 export const qvmcQuente = () => quente().qvmc || [];
+export const ondaQuente = () => quente().onda || [];
+export const leilaoQuente = () => quente().leilao || [];
 
 export function valesQuentes(kind) {
   return kind === 'couple' ? quente().valesCasal : quente().valesPessoais;

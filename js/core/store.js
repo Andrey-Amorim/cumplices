@@ -10,6 +10,11 @@ function fresh() {
     mente: { played: 0, matched: 0, best: 0 },
     qvmc: { played: 0, won: 0, tied: 0, last: [], hist: [], temas: {}, minhas: [] },
     arq: { played: 0, won: 0 },
+    onda: { played: 0, best: 0 },
+    duelo: { played: 0, won: 0, tied: 0 },
+    leilao: { played: 0, won: 0 },
+    caca: { feitas: 0, melhor: 0, achados: 0 },
+    noite: { feitas: 0, vencidas: 0, atual: null },
     vales: { personal: null, couple: null, wallet: [] },
     escape: {},
     links: [

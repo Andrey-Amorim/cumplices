@@ -1,4 +1,4 @@
-import { h } from '../core/util.js';
+import { h, fmtTime } from '../core/util.js';
 import { tabbar, stars } from '../core/ui.js';
 import { S, par } from '../core/store.js';
 import { caso } from '../games/escape/escape.js';
@@ -7,6 +7,7 @@ const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', nu
 
 export function placar() {
   const B = S.bomba, M = S.mente, Q = S.qvmc, A = S.arq;
+  const O = S.onda, D = S.duelo, L = S.leilao, K = S.caca, NT = S.noite;
   const hist = Q.hist || [];
   const estrelas = Object.values(B.stars).reduce((a, b) => a + b, 0);
   const niveis = Object.keys(B.stars).length;
@@ -37,6 +38,22 @@ export function placar() {
       h('h3', null, 'Arquipélago'),
       h('div', { class: 'stat-grid' },
         stat(A.played, 'batalhas'), stat(`${A.won} / ${A.played - A.won}`, 'vitórias / derrotas'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Mesma Onda'),
+      h('div', { class: 'stat-grid' }, stat(O.played, 'partidas'), stat(O.best ? `${O.best}/32` : '—', 'recorde de pontos'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Duelo de Palavras'),
+      h('div', { class: 'stat-grid' }, stat(D.played, 'duelos'), stat(`${D.won} / ${D.tied}`, 'vitórias / empates'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Leilão do Blefe'),
+      h('div', { class: 'stat-grid' }, stat(L.played, 'leilões'), stat(L.won, 'vitórias'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Caça ao Tesouro'),
+      h('div', { class: 'stat-grid tres' },
+        stat(K.feitas, 'caças preparadas'), stat(K.melhor ? fmtTime(K.melhor / 1000) : '—', 'caça mais rápida'), stat(K.achados || 0, 'tesouros achados'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Noite de Jogos'),
+      h('div', { class: 'stat-grid' }, stat(NT.feitas, 'noites'), stat(NT.vencidas || 0, 'vitórias e metas batidas'))),
     h('section', { class: 'panel' },
       h('h3', null, 'Voo 404'),
       (S.escape && S.escape.historico && S.escape.historico.length)

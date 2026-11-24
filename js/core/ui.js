@@ -51,7 +51,7 @@ export function goHome() { go(routes.home, { root: true }); }
 if (typeof window !== 'undefined') {
   window.addEventListener('popstate', async () => {
     if (skip) { skip--; return; }
-    if (!stack.length) return;
+    if (!stack.length) { semPilha(); return; }
     const guard = current && current.opts.guard;
     if (guard) {
       try { history.pushState({ d: stack.length }, ''); } catch (e) { /* ignora */ }
@@ -65,7 +65,15 @@ if (typeof window !== 'undefined') {
   });
 }
 
-export function back() { history.back(); }
+// Sem tela anterior (ex.: depois de "Menu do jogo"), Voltar leva ao início em vez de não fazer nada.
+function semPilha() {
+  if (!current || !routes.home || current.render === routes.home || current.render === routes.onboarding) return;
+  leave();
+  current = { render: routes.home, opts: { root: true } };
+  paint();
+}
+
+export function back() { if (stack.length) history.back(); else semPilha(); }
 
 export function header(title, { back: showBack = true, right = null } = {}) {
   return h('header', { class: 'bar' },

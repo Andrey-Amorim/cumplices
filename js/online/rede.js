@@ -156,8 +156,10 @@ export async function convidar(jogo, code) {
   const o = O();
   try {
     await pedir('PUT', `casais/${o.casal}/convite`, { id: aleatorio(8), jogo, code, de: eu(), nome: me(), em: AGORA });
-    if (o.ultimoJogo && o.ultimoJogo !== code) pedir('DELETE', `casais/${o.casal}/jogos/${o.ultimoJogo}`).catch(() => {});
-    o.ultimoJogo = code;
+    // A Noite de Jogos tem a própria vaga: uma partida dentro da noite não apaga o placar dela.
+    const vaga = jogo === 'noite' ? 'ultimaNoite' : 'ultimoJogo';
+    if (o[vaga] && o[vaga] !== code) pedir('DELETE', `casais/${o.casal}/jogos/${o[vaga]}`).catch(() => {});
+    o[vaga] = code;
     save();
     return true;
   } catch (e) { return false; }

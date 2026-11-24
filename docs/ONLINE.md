@@ -59,6 +59,11 @@ Pronto: o app mostra "Conectado com …" e a bolinha verde de **Online**.
 | Quanto Você Me Conhece | Convite. A revelação aparece sozinha quando os dois respondem, e o resultado é calculado com a resposta de verdade. No fim, o placar é trocado sozinho. "Pular" vale para os dois. |
 | Arquipélago | Convite. Quem atira só toca na casa, e o celular do outro calcula e devolve a resposta. Radar, farol, recado do espião e cartas também vão sozinhos. A batalha começa quando os dois tocam em **Estou pronto**. |
 | Mente Gêmea | Convite. As duas palavras aparecem juntas quando os dois travam, e o app compara sem acento nem maiúscula. "Contar como igual" serve para os quase iguais. |
+| Mesma Onda | Convite. O chute de quem adivinha aparece sozinho no celular de quem deu a pista, com os pontos. |
+| Duelo de Palavras | Convite. Quem entra esconde a própria palavra e o duelo começa nos dois. Cada um vê as cores das tentativas do outro, sem as letras. Empate em tentativas é decidido pelo tempo. |
+| Leilão do Blefe | Convite. O lance do outro só aparece depois que você trava o seu, e o lote se resolve sozinho. |
+| Noite de Jogos | Convite. O resultado que um marca aparece no outro celular, e o Vale sai no celular de quem venceu. |
+| Caça ao Tesouro | Não precisa: o tesouro vai num código no último papel, que funciona sem internet. |
 | Desarme a Bomba | O manual abre sozinho no celular do par. No Modo Caos, as duas séries vão de um celular para o outro. |
 | Voo 404 | Continua por voz, de propósito: conversar faz parte do caso. |
 
@@ -73,6 +78,6 @@ Se a internet cair no meio:
 
 - **`parear/<código>`:** nome e um identificador aleatório. Fica lá só durante a conexão dos celulares e é apagado logo depois.
 - **`casais/<identificador>/convite`:** o último convite (jogo, código da partida e nome de quem chamou).
-- **`casais/<identificador>/jogos/<código>/ev`:** as jogadas da partida (índices de respostas, casas, números). O texto das perguntas não vai para o servidor. Quando uma partida nova começa, a anterior é apagada.
+- **`casais/<identificador>/jogos/<código>/ev`:** as jogadas da partida (índices de respostas, casas, números, lances). O texto das perguntas não vai para o servidor. Quando uma partida nova começa, a anterior é apagada. A Noite de Jogos tem uma vaga própria: só uma noite nova apaga a anterior.
 
 O identificador do casal tem 24 letras aleatórias e só existe nos dois celulares. As regras não deixam ninguém listar o banco: só lê quem sabe o identificador.

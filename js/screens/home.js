@@ -6,37 +6,47 @@ import { menteHome } from '../games/mente/mente.js';
 import { qvmcHome } from '../games/qvmc/qvmc.js';
 import { vooHome, vooJogo } from '../games/escape/escape.js';
 import { arqHome } from '../games/arq/arq.js';
+import { ondaHome, ondaJogo } from '../games/onda/onda.js';
+import { dueloHome, dueloJogo } from '../games/duelo/duelo.js';
+import { leilaoHome, leilaoJogo } from '../games/leilao/leilao.js';
+import { cacaHome, abrirCaca } from '../games/caca/caca.js';
+import { noiteHome, noiteAndamento, rodadaAtual, RODADAS as NOITE_RODADAS } from '../games/noite/noite.js';
 
 const JOGOS = [
   { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
   { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '15 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
   { id: 'mente', nome: 'Mente Gêmea', desc: 'Pensem a mesma palavra antes das 8 tentativas.', tags: ['Cooperativo', '5 min'], icon: 'mind', cor: '#c7a4ff', tela: menteHome, tema: 'mente' },
   { id: 'arq', nome: 'Arquipélago', desc: 'Batalha naval entre ilhas, com tesouro, armadilhas, espião e cartas.', tags: ['Competitivo', '15 a 30 min'], icon: 'ship', cor: '#3fc1ff', tela: arqHome, tema: 'mar' },
-  { id: 'qvmc2', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você, adivinhe o seu par e acompanhe a sintonia.', tags: ['Casal', '200 perguntas', 'Apostas'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' }
+  { id: 'qvmc2', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você, adivinhe o seu par e acompanhe a sintonia.', tags: ['Casal', '200 perguntas', 'Apostas'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' },
+  { id: 'onda', nome: 'Mesma Onda', desc: 'Uma pista, uma régua e um alvo escondido entre duas ideias.', tags: ['Cooperativo', '10 min'], icon: 'wave', cor: '#7ee0d0', tela: ondaHome, retomar: ondaJogo, tema: 'onda' },
+  { id: 'duelo', nome: 'Duelo de Palavras', desc: 'Cada um esconde uma palavra de 5 letras para o outro adivinhar.', tags: ['Competitivo', '5 min'], icon: 'words', cor: '#ff9b71', tela: dueloHome, retomar: dueloJogo, tema: 'duelo' },
+  { id: 'leilao', nome: 'Leilão do Blefe', desc: '100 moedas, lances secretos e duas caixas misteriosas.', tags: ['Competitivo', 'Blefe', '10 min'], icon: 'coins', cor: '#f2c14e', tela: leilaoHome, retomar: leilaoJogo, tema: 'leilao' },
+  { id: 'caca', nome: 'Caça ao Tesouro em Casa', desc: 'Charadas em folha de caderno pela casa, com um tesouro no fim.', tags: ['Pela casa', 'Para imprimir', '30 min'], icon: 'map', cor: '#e8c15a', tela: cacaHome, abrir: abrirCaca, tema: 'caca' },
+  { id: 'noite', nome: 'Noite de Jogos', desc: 'Três jogos sorteados numa noite só, com placar e Vale no fim.', tags: ['Duelo ou Parceria', '3 jogos'], icon: 'night', cor: '#a78bfa', tela: noiteHome, tema: 'noite' }
 ];
 
 const EM_BREVE = [
-  ['Mesma Onda', 'Uma pista, uma régua e um alvo escondido.', 'wave'],
-  ['Duelo de Palavras', 'Cada um esconde uma palavra de 5 letras para o outro.', 'words'],
-  ['Leilão do Blefe', '100 moedas, lances secretos e caixas misteriosas.', 'coins'],
-  ['Caça ao Tesouro em Casa', 'Charadas em folha de caderno pela casa.', 'map'],
-  ['Noite de Jogos', 'Três jogos curtos sorteados, valendo Vale.', 'night'],
   ['O Grande Golpe', 'O segundo escape room: um assalto, um cofre e alarmes.', 'lock']
 ];
 
 export function home() {
   const c = S.current;
   const esc = S.escape && S.escape.voo404;
-  const atual = c && !c.done && c.phase !== 'end' && c.phase !== 'fim' ? JOGOS.find(j => j.id === c.game)
+  const emCurso = c && !c.done && c.phase !== 'end' && c.phase !== 'fim' && c.fase !== 'fim';
+  const atual = emCurso ? JOGOS.find(j => j.id === c.game)
     : esc && esc.role && !esc.fim ? JOGOS.find(j => j.id === 'voo') : null;
+  const noite = noiteAndamento();
   return h('div', { class: 'screen tabs-pad' },
     h('div', { class: 'brand' },
       h('div', { class: 'wordmark' }, h('span', null, 'Cúm'), 'pli', h('em', null, 'ces')),
       h('div', { class: 'hello' }, `Olá, ${me()}`)),
-    atual && h('button', { class: 'code-cta resume', onclick: () => go(atual.retomar || atual.tela, { theme: atual.tema }) },
+    atual && h('button', { class: 'code-cta resume', onclick: () => (atual.abrir ? atual.abrir() : go(atual.retomar || atual.tela, { theme: atual.tema })) },
       ico('play'), h('span', null, h('b', null, `Continuar: ${atual.nome}`), h('small', null, 'Vocês pararam no meio da partida'))),
+    noite && h('button', { class: 'code-cta resume noite', onclick: () => go(noiteHome, { theme: 'noite' }) },
+      ico('night'), h('span', null, h('b', null, 'Noite de Jogos em andamento'),
+        h('small', null, rodadaAtual(noite) === -1 ? 'Falta o desempate' : `Rodada ${rodadaAtual(noite) + 1} de ${NOITE_RODADAS}: marquem o resultado aqui`))),
     h('button', { class: 'code-cta', onclick: () => go(routes.codigo(null)) },
-      ico('hash'), h('span', null, h('b', null, 'Tenho um código'), h('small', null, 'Série da bomba ou código de partida que seu par passou'))),
+      ico('hash'), h('span', null, h('b', null, 'Tenho um código'), h('small', null, 'Série da bomba, código de partida ou do tesouro'))),
     h('div', { class: 'game-list' }, JOGOS.map(j => h('button', { class: 'game', style: `--gc:${j.cor}`, onclick: () => go(j.tela, { theme: j.tema }) },
       h('span', { class: 'gi' }, ico(j.icon)),
       h('span', null, h('h3', null, j.nome), h('p', null, j.desc), h('span', { class: 'tags' }, j.tags.map(t => h('span', null, t))))))),
