@@ -1,0 +1,37 @@
+import { h } from '../core/util.js';
+import { tabbar, stars } from '../core/ui.js';
+import { S, par } from '../core/store.js';
+
+const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', null, l));
+
+export function placar() {
+  const B = S.bomba, M = S.mente, Q = S.qvmc;
+  const estrelas = Object.values(B.stars).reduce((a, b) => a + b, 0);
+  const niveis = Object.keys(B.stars).length;
+  const vales = S.vales.wallet;
+  return h('div', { class: 'screen tabs-pad' },
+    h('header', { class: 'bar' }, h('h1', null, 'Placar do casal')),
+    h('p', { class: 'small muted' }, `Cada celular guarda o próprio placar. O de ${par()} pode estar um pouco diferente.`),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Desarme a Bomba'),
+      h('div', { class: 'stat-grid' },
+        stat(`${niveis}/15`, 'níveis da campanha'), stat(estrelas + '★', 'estrelas de 45'),
+        stat(B.infBest, 'recorde no Infinito'), stat(`${B.defused} / ${B.exploded}`, 'desarmadas / explodidas')),
+      niveis > 0 && h('div', { class: 'chips', style: 'margin-top:8px' }, Object.entries(B.stars).map(([l, s]) =>
+        h('span', { class: 'chip', style: 'min-height:34px' }, `Nível ${l}`, stars(s))))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Mente Gêmea'),
+      h('div', { class: 'stat-grid' },
+        stat(M.played, 'partidas'), stat(M.matched, 'vezes que pensaram igual'),
+        stat(M.best || '—', 'menos tentativas'), stat(M.played ? Math.round(M.matched / M.played * 100) + '%' : '—', 'de acerto'))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Quanto Você Me Conhece'),
+      h('div', { class: 'stat-grid' },
+        stat(Q.played, 'partidas'), stat(`${Q.won} / ${Q.tied}`, 'vitórias / empates')),
+      Q.last.length > 0 && h('p', { class: 'small muted' }, 'Últimos placares: ' + Q.last.map(x => `${x.score}/${x.n}`).join(' · '))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Vales'),
+      h('div', { class: 'stat-grid' },
+        stat(vales.filter(v => !v.used).length, 'para usar'), stat(vales.filter(v => v.used).length, 'já usados'))),
+    tabbar('placar'));
+}

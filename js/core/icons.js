@@ -1,0 +1,45 @@
+// Ícones de traço, 24×24, desenhados para o Cúmplices.
+const P = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  games: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 10M16 6h2.5A2.5 2.5 0 0 1 16 10M12 13v3.5M8.5 20h7M10 16.5h4"/>',
+  ticket: '<path d="M3 7.5h18v3a1.8 1.8 0 0 0 0 3.6v3H3v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 8v8" stroke-dasharray="1.5 2"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/>',
+  bomb: '<circle cx="10.5" cy="14" r="6.5"/><path d="M15 9.5l2-2"/><path d="M17.5 6.5c.5-1.5 1.8-2.3 3.3-2"/><path d="M8 11.5a3 3 0 0 1 2.5-1.5"/>',
+  mind: '<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/>',
+  speak: '<path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/>',
+  hand: '<path d="M8.5 12.5V6a1.4 1.4 0 0 1 2.8 0v5"/><path d="M11.3 10.5V4.8a1.4 1.4 0 0 1 2.8 0v5.7"/><path d="M14.1 10.5V6.2a1.4 1.4 0 0 1 2.8 0v7.3c0 4-2.6 6.5-5.6 6.5-2.4 0-4-1.3-5.1-3.4l-1.9-3.7a1.4 1.4 0 0 1 2.4-1.4l1.8 2.5"/>',
+  pencil: '<path d="M4.5 19.5l3.8-.9L19 7.9 16.1 5 5.4 15.7z"/><path d="M14.3 6.8l2.9 2.9"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  book: '<path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5"/>',
+  hash: '<path d="M5 9.5h14M5 14.5h14M10 4.5l-2 15M16 4.5l-2 15"/>',
+  flame: '<path d="M12 21c-3.9 0-6.5-2.7-6.5-6.4 0-3.6 3.3-5.5 3.6-9.6 2.6 1.6 3.7 3.7 3.7 5.6.9-.8 1.7-1.9 1.9-3.6 2.1 1.9 3.8 4.6 3.8 7.6 0 3.7-2.6 6.4-6.5 6.4z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  play: '<path d="M8 5.5v13l10-6.5z"/>',
+  swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+  ext: '<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>',
+  infinity: '<path d="M7.5 9a3 3 0 1 0 0 6c2.5 0 6.5-6 9-6a3 3 0 1 1 0 6c-2.5 0-6.5-6-9-6z"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
+  plane: '<path d="M3 13.5l7-1.5 3-7.5h2l-1 7 6-1 1 2-7 2-3 6h-2l1-5.5-6 1z"/>',
+  ship: '<path d="M4 15.5h16l-2.2 4H6.2zM12 4v11M12 5l6 8h-6"/>',
+  wave: '<path d="M3 12c2.2-4 4.4-4 6.6 0s4.4 4 6.6 0 3.6-3 4.8-1.5"/><path d="M3 17h18" opacity=".5"/>',
+  words: '<path d="M4 7h7M4 12h11M4 17h6M15 7h5M18 17h2"/>',
+  coins: '<ellipse cx="12" cy="7" rx="6.5" ry="2.8"/><path d="M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5"/>',
+  map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  night: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+  arrowU: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  arrowD: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  arrowL: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  sound: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  vibrate: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8v8M19.5 8v8"/>',
+  download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>'
+};
+
+export function icon(name, cls = '') {
+  return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
+}
