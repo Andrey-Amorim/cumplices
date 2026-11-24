@@ -4,31 +4,35 @@ import { S, me } from '../core/store.js';
 import { bombaHome } from '../games/bomba/bomba.js';
 import { menteHome } from '../games/mente/mente.js';
 import { qvmcHome } from '../games/qvmc/qvmc.js';
+import { vooHome, vooJogo } from '../games/escape/escape.js';
 
 const JOGOS = [
+  { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
   { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '15 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
   { id: 'mente', nome: 'Mente Gêmea', desc: 'Pensem a mesma palavra antes das 8 tentativas.', tags: ['Cooperativo', '5 min'], icon: 'mind', cor: '#c7a4ff', tela: menteHome, tema: 'mente' },
   { id: 'qvmc', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você e adivinhe o que seu par respondeu.', tags: ['Casal', '10 a 15 min'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' }
 ];
 
 const EM_BREVE = [
-  ['Voo 404', 'Escape room: vocês acordam num avião sem tripulação.', 'plane'],
   ['Arquipélago', 'Batalha naval com tesouro, armadilhas e espião.', 'ship'],
   ['Mesma Onda', 'Uma pista, uma régua e um alvo escondido.', 'wave'],
   ['Duelo de Palavras', 'Cada um esconde uma palavra de 5 letras para o outro.', 'words'],
   ['Leilão do Blefe', '100 moedas, lances secretos e caixas misteriosas.', 'coins'],
   ['Caça ao Tesouro em Casa', 'Charadas em folha de caderno pela casa.', 'map'],
-  ['Noite de Jogos', 'Três jogos curtos sorteados, valendo Vale.', 'night']
+  ['Noite de Jogos', 'Três jogos curtos sorteados, valendo Vale.', 'night'],
+  ['O Grande Golpe', 'O segundo escape room: um assalto, um cofre e alarmes.', 'lock']
 ];
 
 export function home() {
   const c = S.current;
-  const atual = c && !c.done && c.phase !== 'end' ? JOGOS.find(j => j.id === c.game) : null;
+  const esc = S.escape && S.escape.voo404;
+  const atual = c && !c.done && c.phase !== 'end' ? JOGOS.find(j => j.id === c.game)
+    : esc && esc.role && !esc.fim ? JOGOS.find(j => j.id === 'voo') : null;
   return h('div', { class: 'screen tabs-pad' },
     h('div', { class: 'brand' },
       h('div', { class: 'wordmark' }, h('span', null, 'Cúm'), 'pli', h('em', null, 'ces')),
       h('div', { class: 'hello' }, `Olá, ${me()}`)),
-    atual && h('button', { class: 'code-cta resume', onclick: () => go(atual.tela, { theme: atual.tema }) },
+    atual && h('button', { class: 'code-cta resume', onclick: () => go(atual.retomar || atual.tela, { theme: atual.tema }) },
       ico('play'), h('span', null, h('b', null, `Continuar: ${atual.nome}`), h('small', null, 'Vocês pararam no meio da partida'))),
     h('button', { class: 'code-cta', onclick: () => go(routes.codigo(null)) },
       ico('hash'), h('span', null, h('b', null, 'Tenho um código'), h('small', null, 'Série da bomba ou código de partida que seu par passou'))),

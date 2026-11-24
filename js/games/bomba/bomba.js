@@ -1,5 +1,5 @@
 import { h, ico, fmtTime } from '../../core/util.js';
-import { go, goHome, header, dialog, confirmDlg, toast, countdown, stars, codeField, howTo, onCleanup, repaint, back } from '../../core/ui.js';
+import { go, goHome, header, dialog, confirmDlg, toast, countdown, stars, codeField, howTo, onCleanup, repaint, back, limparAvisos } from '../../core/ui.js';
 import { S, save, me, par } from '../../core/store.js';
 import { sfx, vibrate, keepAwake, unlockAudio } from '../../core/sfx.js';
 import { readCode, fmtCode } from '../../core/code.js';
@@ -264,7 +264,6 @@ function activeScreen(b) {
   };
 }
 
-const limparAvisos = () => document.querySelectorAll('.toast').forEach(t => t.remove());
 
 function finish(b, r) {
   limparAvisos();

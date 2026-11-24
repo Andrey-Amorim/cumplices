@@ -4,13 +4,16 @@ Jogos para casal, cada um no seu celular. Os celulares não se conectam: o casal
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 1)
+## Jogos desta versão (fase 2)
 
+- **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
 - **Desarme a Bomba** (cooperativo): um segura a bomba, o outro lê o manual. São 6 minijogos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas e Pulso), mais o Apagão, 15 níveis com Modo Caos nos 3 últimos, Modo Infinito e treino.
 - **Mente Gêmea** (cooperativo): os dois tentam pensar na mesma palavra em até 8 tentativas.
 - **Quanto Você Me Conhece** (casal): cada um responde sobre si e chuta o que o outro respondeu.
 
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.
+
+Sem spoiler: o texto e as respostas do Voo 404 ficam embaralhados dentro do app (`js/games/escape/voo404.js`). Não dá para ler o caso abrindo o código.
 
 ## Como instalar no celular
 
@@ -21,6 +24,10 @@ O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Mo
 ## Como os celulares "conversam" sem internet
 
 Todo código do app tem 7 caracteres (ex.: `K7Q-4MX2`) e carrega o jogo, o nível e uma semente. Os dois celulares geram exatamente a mesma bomba, as mesmas perguntas ou o mesmo tema a partir do código. O último caractere confere a digitação, então um erro de uma letra é recusado.
+
+## Kit para imprimir do Voo 404
+
+No Voo 404, toque em **Kit para imprimir** e imprima as 4 folhas em A4 sem olhar a prévia (o conteúdo dos envelopes sai de cabeça para baixo de propósito). A impressão funciona no app aberto no navegador ou instalado.
 
 ## Rodar no computador
 
@@ -43,6 +50,7 @@ js/screens/                               menu, placar, Vales, ajustes, entrada 
 js/games/bomba/                           Desarme a Bomba (níveis, geração e um arquivo por minijogo)
 js/games/mente/                           Mente Gêmea
 js/games/qvmc/                            Quanto Você Me Conhece
+js/games/escape/                          motor do escape room, cenas interativas e o caso Voo 404 (embaralhado)
 ```
 
 Ao publicar uma versão nova, o `sw.js` precisa mudar (a constante `VERSAO`) para os celulares baixarem a atualização.

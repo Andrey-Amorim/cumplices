@@ -1,6 +1,7 @@
 import { h } from '../core/util.js';
 import { tabbar, stars } from '../core/ui.js';
 import { S, par } from '../core/store.js';
+import { caso } from '../games/escape/escape.js';
 
 const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', null, l));
 
@@ -29,6 +30,11 @@ export function placar() {
       h('div', { class: 'stat-grid' },
         stat(Q.played, 'partidas'), stat(`${Q.won} / ${Q.tied}`, 'vitórias / empates')),
       Q.last.length > 0 && h('p', { class: 'small muted' }, 'Últimos placares: ' + Q.last.map(x => `${x.score}/${x.n}`).join(' · '))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Voo 404'),
+      (S.escape && S.escape.historico && S.escape.historico.length)
+        ? h('div', { class: 'stack' }, S.escape.historico.map(x => h('p', { class: 'small' }, `${x.data.split('-').reverse().join('/')} · ${(caso().finais[x.id] || {}).titulo || 'Final'} · nota ${String(x.nota).replace('.', ',')} · ${Math.round(x.tempo / 60)} min`)))
+        : h('p', { class: 'small muted' }, 'Vocês ainda não terminaram o caso.')),
     h('section', { class: 'panel' },
       h('h3', null, 'Vales'),
       h('div', { class: 'stat-grid' },

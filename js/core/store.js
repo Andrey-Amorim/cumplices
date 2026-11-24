@@ -10,6 +10,7 @@ function fresh() {
     mente: { played: 0, matched: 0, best: 0 },
     qvmc: { played: 0, won: 0, tied: 0, last: [] },
     vales: { personal: null, couple: null, wallet: [] },
+    escape: {},
     links: [
       { name: 'Rodagem', url: '' },
       { name: 'A Cidade que Nunca Esquece', url: '' }

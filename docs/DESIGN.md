@@ -35,6 +35,16 @@ Decisões combinadas antes de começar. As histórias e as respostas do escape r
 - Kit opcional para imprimir sem ver (envelopes e disco decodificador).
 - Pode usar inclinação, vibração e luz, sempre com alternativa por toque.
 
+Como ficou no Voo 404 (mecânica, sem história):
+
+- Cada um escolhe um papel no começo, e cada papel tem a própria trilha de etapas. O que um precisa costuma estar no celular do outro.
+- Antes de cada contagem, os dois param num ponto de encontro e tocam COMEÇAR juntos, para os relógios andarem iguais.
+- Quando um lado resolve uma etapa em dupla, aparece uma palavra que o outro digita para seguir (palavra de passagem). Se o tempo acabar, o outro lado pode avisar "Não conseguimos" e os dois voltam juntos.
+- Tudo o que foi encontrado fica em Anotações. Erros graves em contagem tiram segundos.
+- A nota vai de 1 a 5, com meia estrela: dicas custam 0,5, 1 e 2 (somadas) e cada contagem estourada custa 0,5.
+- O progresso salva sozinho, inclusive o relógio de uma contagem em andamento.
+- Kit: as folhas dos envelopes são dobradas em três com o conteúdo de cabeça para baixo no meio; o app avisa a hora de abrir cada envelope. Quem escolhe jogar com o kit vê um aviso no lugar do item, com a opção de mostrar no celular mesmo assim.
+
 ## Outros jogos
 
 - Arquipélago (batalha naval turbinada): mapa 8×8, 3 navios (3, 2 e 2), tesouro, 2 armadilhas e espião; tiro, radar a cada 3 turnos, mover navio e cartas de poder. Espiões na Cidade e Duelo de Castelos são modos futuros.
@@ -43,8 +53,8 @@ Decisões combinadas antes de começar. As histórias e as respostas do escape r
 
 ## Fases
 
-1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(esta versão)**
-2. Voo 404.
+1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
+2. Voo 404. **(esta versão)**
 3. Quanto Você Me Conhece 2.0 e Arquipélago.
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos.
 5. O Grande Golpe e os módulos novos da bomba.

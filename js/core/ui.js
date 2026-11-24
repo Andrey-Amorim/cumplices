@@ -103,6 +103,9 @@ export function dialog({ title, text, buttons = [{ label: 'Ok', value: true }] }
 export const confirmDlg = (title, text, yes = 'Sim', no = 'Cancelar') =>
   dialog({ title, text, buttons: [{ label: no, value: false, cls: 'ghost' }, { label: yes, value: true }] });
 
+// Some com os avisos que ainda estão na tela (ex.: ao trocar de etapa).
+export const limparAvisos = () => document.querySelectorAll('#layer .toast').forEach(t => t.remove());
+
 export function toast(msg, ms = 2600) {
   const t = h('div', { class: 'toast', role: 'status' }, msg);
   document.getElementById('layer').append(t);
@@ -124,9 +127,11 @@ export function countdown(n = 3) {
   });
 }
 
+// Aceita meia estrela (ex.: 4.5).
 export function stars(n, max = 3, cls = '') {
-  return h('span', { class: 'stars ' + cls, 'aria-label': `${n} de ${max} estrelas` },
-    Array.from({ length: max }, (_, i) => h('i', { class: i < n ? 'on' : '' }, '★')));
+  const cheias = Math.floor(n), meia = n - cheias >= 0.5;
+  return h('span', { class: 'stars ' + cls, role: 'img', 'aria-label': `${String(n).replace('.', ',')} de ${max} estrelas` },
+    Array.from({ length: max }, (_, i) => h('i', { class: i < cheias ? 'on' : i === cheias && meia ? 'half' : '' }, '★')));
 }
 
 // Campo de código com formatação automática (XXX-XXXX).
