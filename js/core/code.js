@@ -6,7 +6,8 @@ const FAM_SESSAO = 2;
 const LAYOUT_BOMBA = [2, 2, 7, 2, 3, 14];   // família, tipo, valor, apimentado, variante, semente
 const LAYOUT_SESSAO = [2, 3, 2, 9, 14];     // família, jogo, apimentado, opções, semente
 
-export const GAME = { QVMC: 1, MENTE: 2 };
+// QVMC (1) é o código da versão 1, que não é mais gerado.
+export const GAME = { QVMC: 1, MENTE: 2, QVMC2: 3, ARQ: 4 };
 
 export function cleanCode(s) {
   return String(s || '').toUpperCase()

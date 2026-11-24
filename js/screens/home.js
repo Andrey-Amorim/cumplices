@@ -5,16 +5,17 @@ import { bombaHome } from '../games/bomba/bomba.js';
 import { menteHome } from '../games/mente/mente.js';
 import { qvmcHome } from '../games/qvmc/qvmc.js';
 import { vooHome, vooJogo } from '../games/escape/escape.js';
+import { arqHome } from '../games/arq/arq.js';
 
 const JOGOS = [
   { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
   { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '15 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
   { id: 'mente', nome: 'Mente Gêmea', desc: 'Pensem a mesma palavra antes das 8 tentativas.', tags: ['Cooperativo', '5 min'], icon: 'mind', cor: '#c7a4ff', tela: menteHome, tema: 'mente' },
-  { id: 'qvmc', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você e adivinhe o que seu par respondeu.', tags: ['Casal', '10 a 15 min'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' }
+  { id: 'arq', nome: 'Arquipélago', desc: 'Batalha naval entre ilhas, com tesouro, armadilhas, espião e cartas.', tags: ['Competitivo', '15 a 30 min'], icon: 'ship', cor: '#3fc1ff', tela: arqHome, tema: 'mar' },
+  { id: 'qvmc2', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você, adivinhe o seu par e acompanhe a sintonia.', tags: ['Casal', '200 perguntas', 'Apostas'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' }
 ];
 
 const EM_BREVE = [
-  ['Arquipélago', 'Batalha naval com tesouro, armadilhas e espião.', 'ship'],
   ['Mesma Onda', 'Uma pista, uma régua e um alvo escondido.', 'wave'],
   ['Duelo de Palavras', 'Cada um esconde uma palavra de 5 letras para o outro.', 'words'],
   ['Leilão do Blefe', '100 moedas, lances secretos e caixas misteriosas.', 'coins'],
@@ -26,7 +27,7 @@ const EM_BREVE = [
 export function home() {
   const c = S.current;
   const esc = S.escape && S.escape.voo404;
-  const atual = c && !c.done && c.phase !== 'end' ? JOGOS.find(j => j.id === c.game)
+  const atual = c && !c.done && c.phase !== 'end' && c.phase !== 'fim' ? JOGOS.find(j => j.id === c.game)
     : esc && esc.role && !esc.fim ? JOGOS.find(j => j.id === 'voo') : null;
   return h('div', { class: 'screen tabs-pad' },
     h('div', { class: 'brand' },

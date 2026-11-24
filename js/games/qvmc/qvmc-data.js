@@ -1,426 +1,235 @@
-// Banco de perguntas do Quanto Você Me Conhece (versão 1, migrada para o Cúmplices)
+// Banco de perguntas do Quanto Você Me Conhece 2.0.
+// Tipos: e = escolha (4 opções), n = escala de 0 a 10, o = ordenar 4 itens, q = quem é mais provável.
+// O tema Quente fica embaralhado em js/content/quente.js.
+
+const e = (q, o, p) => ({ t: 'e', q, o, p });
+const n = (q, a, p) => ({ t: 'n', q, a, p });
+const o = (q, o, a, p) => ({ t: 'o', q, o, a, p });
+const w = (q, p) => ({ t: 'q', q, p });
+
 export const CATS = {
-  L: { nome: "Leve", desc: "Gostos e manias do dia a dia" },
-  R: { nome: "Romântico", desc: "Sentimentos, planos e carinho" },
-  D: { nome: "Divertido", desc: "Loucuras e situações absurdas" },
-  P: { nome: "Picante", desc: "Paquera e clima a dois" }
+  L: { nome: 'Leve', desc: 'Gostos e manias do dia a dia' },
+  R: { nome: 'Romântico', desc: 'Sentimentos, carinho e cuidado' },
+  D: { nome: 'Divertido', desc: 'Loucuras e situações absurdas' },
+  S: { nome: 'Sonhos e Futuro', desc: 'Planos, desejos e o que vem pela frente' },
+  H: { nome: 'Nossa História', desc: 'Como tudo começou e o que viveram juntos' },
+  P: { nome: 'Picante', desc: 'Paquera e clima a dois' },
+  Q: { nome: 'Quente', desc: 'Desejos e provocações, sem nada explícito' }
 };
-export const ORDER = ["L", "R", "D", "P"];
+export const BASICOS = ['L', 'R', 'D', 'S', 'H'];
+export const TIPO_NOME = { e: 'Escolha', n: 'De 0 a 10', o: 'Ordem', q: 'Quem?' };
+
 export const Q = {
- "L": [
-  {
-   "q": "Que comida você escolheria para comer pelo resto da vida?",
-   "o": [
-    "Pizza",
-    "Churrasco",
-    "Lasanha",
-    "Hambúrguer"
-   ],
-   "p": "Qual foi a melhor refeição que vocês já dividiram?"
-  },
-  {
-   "q": "Num domingo livre, o que você prefere?",
-   "o": [
-    "Maratona de filme ou série",
-    "Passear na rua",
-    "Jogar videogame",
-    "Dormir até tarde"
-   ],
-   "p": "Qual foi o melhor domingo de vocês?"
-  },
-  {
-   "q": "Qual superpoder você escolheria?",
-   "o": [
-    "Voar",
-    "Ficar invisível",
-    "Voltar no tempo",
-    "Ler mentes"
-   ],
-   "p": "Qual seria a primeira coisa que fariam com esse poder?"
-  },
-  {
-   "q": "Que viagem você faria amanhã?",
-   "o": [
-    "Praia",
-    "Montanha",
-    "Cidade grande no exterior",
-    "Sítio sossegado"
-   ],
-   "p": "Quem escolhe o destino da próxima viagem?"
-  },
-  {
-   "q": "Quando bate o estresse, você costuma…",
-   "o": [
-    "Ficar quieto",
-    "Comer alguma coisa",
-    "Reclamar em voz alta",
-    "Dormir"
-   ],
-   "p": "O que o outro pode fazer para ajudar nessas horas?"
-  },
-  {
-   "q": "Em que horário você rende mais?",
-   "o": [
-    "Manhã cedo",
-    "Tarde",
-    "Noite",
-    "Madrugada"
-   ],
-   "p": "Dá para combinar um horário só de vocês dois?"
-  },
-  {
-   "q": "Qual sobremesa você nunca recusa?",
-   "o": [
-    "Sorvete",
-    "Pudim",
-    "Brigadeiro",
-    "Bolo de chocolate"
-   ],
-   "p": "Quem faz a melhor sobremesa da casa?"
-  },
-  {
-   "q": "Qual som te irrita mais?",
-   "o": [
-    "Alguém mastigando alto",
-    "Arranhar de superfície",
-    "Alarme de celular",
-    "Buzina"
-   ],
-   "p": "Que barulho de casa você já aprendeu a ignorar?"
-  },
-  {
-   "q": "Como você escolhe um filme?",
-   "o": [
-    "Pelo trailer",
-    "Pela nota",
-    "Pelo gênero",
-    "Pela indicação de alguém"
-   ],
-   "p": "Qual filme vocês poderiam rever mil vezes?"
-  },
-  {
-   "q": "Que bicho você teria de estimação?",
-   "o": [
-    "Cachorro",
-    "Gato",
-    "Papagaio",
-    "Nenhum, obrigado"
-   ],
-   "p": "Que nome daria para ele?"
-  }
- ],
- "R": [
-  {
-   "q": "Qual gesto de carinho vale mais para você?",
-   "o": [
-    "Palavras bonitas",
-    "Tempo juntos",
-    "Presente surpresa",
-    "Abraço e colo"
-   ],
-   "p": "Qual foi o último gesto que fez diferença no seu dia?"
-  },
-  {
-   "q": "Qual seria o encontro perfeito?",
-   "o": [
-    "Jantar à luz de velas",
-    "Cinema e pipoca",
-    "Piquenique na natureza",
-    "Noite de jogos em casa"
-   ],
-   "p": "Quando fazem esse encontro de novo?"
-  },
-  {
-   "q": "Qual lugar você mais quer visitar a dois?",
-   "o": [
-    "Europa",
-    "Praia paradisíaca",
-    "Cabana na montanha",
-    "Uma cidade que nunca visitamos"
-   ],
-   "p": "O que não pode faltar nessa viagem?"
-  },
-  {
-   "q": "Depois de uma briga, o que ajuda mais a fazer as pazes?",
-   "o": [
-    "Pedido de desculpa sincero",
-    "Um tempo sozinho antes",
-    "Conversar logo",
-    "Um abraço sem falar nada"
-   ],
-   "p": "Qual foi a melhor reconciliação de vocês?"
-  },
-  {
-   "q": "Como você prefere ser acordado?",
-   "o": [
-    "Com um beijo",
-    "Com cafuné",
-    "Despertador, sem drama",
-    "Com café na cama"
-   ],
-   "p": "Quem acorda de melhor humor?"
-  },
-  {
-   "q": "Qual destas qualidades você acha que é a sua melhor?",
-   "o": [
-    "Paciência",
-    "Humor",
-    "Lealdade",
-    "Criatividade"
-   ],
-   "p": "Qual qualidade do outro você escolheria?"
-  },
-  {
-   "q": "Como você imagina vocês daqui a 10 anos?",
-   "o": [
-    "Casa própria com quintal",
-    "Morando fora do país",
-    "Viajando bastante",
-    "Do jeitinho de hoje, só mais tranquilos"
-   ],
-   "p": "Qual é o primeiro passo para chegar lá?"
-  },
-  {
-   "q": "Que tipo de presente mais te conquista?",
-   "o": [
-    "Algo feito à mão",
-    "Uma experiência a dois",
-    "Algo que eu disse que queria",
-    "Uma carta bonita"
-   ],
-   "p": "Qual foi o melhor presente que já recebeu?"
-  },
-  {
-   "q": "Qual destas pequenas coisas te derrete?",
-   "o": [
-    "Mensagem do nada",
-    "Mão dada na rua",
-    "Elogio inesperado",
-    "Ser ouvido com atenção"
-   ],
-   "p": "Façam isso um pelo outro ainda hoje."
-  },
-  {
-   "q": "Num dia de chuva, o que você quer fazer com o outro?",
-   "o": [
-    "Dormir juntinhos",
-    "Cozinhar algo",
-    "Ver uma série",
-    "Jogar alguma coisa"
-   ],
-   "p": "Qual é a série ou o jogo da vez?"
-  }
- ],
- "D": [
-  {
-   "q": "Se ganhasse 1 milhão hoje, a primeira coisa seria…",
-   "o": [
-    "Quitar dívidas e organizar a vida",
-    "Viajar o mundo",
-    "Investir tudo",
-    "Gastar uma parte numa loucura"
-   ],
-   "p": "Qual seria a loucura?"
-  },
-  {
-   "q": "Num apocalipse zumbi, você seria…",
-   "o": [
-    "O líder do grupo",
-    "O que se esconde",
-    "O que faz piada",
-    "O primeiro a ser pego"
-   ],
-   "p": "E o outro, seria o quê?"
-  },
-  {
-   "q": "Qual é o seu talento inútil?",
-   "o": [
-    "Imitar vozes",
-    "Dormir em qualquer lugar",
-    "Achar coisas perdidas",
-    "Decorar propaganda e música"
-   ],
-   "p": "Façam uma demonstração agora."
-  },
-  {
-   "q": "No karaokê, você…",
-   "o": [
-    "Canta sem vergonha",
-    "Só entra no coro",
-    "Foge",
-    "Escolhe uma música impossível"
-   ],
-   "p": "Qual música cantariam em dupla?"
-  },
-  {
-   "q": "Num jogo, você é do tipo…",
-   "o": [
-    "Competitivo demais",
-    "Relaxado",
-    "Reclama do jogo",
-    "Trapaceia de leve"
-   ],
-   "p": "Quem ganharia numa revanche agora?"
-  },
-  {
-   "q": "Quando está atrasado, você diz…",
-   "o": [
-    "Já estou saindo (mentira)",
-    "Chego em 5 minutos",
-    "Aviso a verdade",
-    "Chego com um doce de desculpas"
-   ],
-   "p": "Qual foi o maior atraso da vida de vocês?"
-  },
-  {
-   "q": "Qual animal você seria?",
-   "o": [
-    "Gato preguiçoso",
-    "Cachorro festeiro",
-    "Coruja noturna",
-    "Leão"
-   ],
-   "p": "E qual animal o outro seria?"
-  },
-  {
-   "q": "Qual destas manias é mais sua?",
-   "o": [
-    "Deixar gavetas abertas",
-    "Esquecer onde pôs o celular",
-    "Rir na hora errada",
-    "Falar sozinho"
-   ],
-   "p": "Qual mania do outro vocês acham fofa?"
-  },
-  {
-   "q": "Qual desafio você toparia?",
-   "o": [
-    "Comer uma pimenta bem forte",
-    "Cantar em público",
-    "Dançar num lugar cheio",
-    "Ficar 24 horas sem celular"
-   ],
-   "p": "Que desafio fariam juntos?"
-  },
-  {
-   "q": "Se virasse chef por um dia, você faria…",
-   "o": [
-    "Uma lasanha caprichada",
-    "Algo queimado",
-    "Pediria delivery",
-    "Uma receita que viu na internet"
-   ],
-   "p": "Qual prato querem aprender juntos?"
-  }
- ],
- "P": [
-  {
-   "q": "Qual horário é o ideal para um clima a dois?",
-   "o": [
-    "Manhã",
-    "Tarde",
-    "Noite",
-    "Madrugada"
-   ],
-   "p": "Quando foi a última vez?"
-  },
-  {
-   "q": "O que mais te atrai em alguém?",
-   "o": [
-    "O sorriso",
-    "O olhar",
-    "A voz",
-    "O humor"
-   ],
-   "p": "O que atraiu você no outro no começo?"
-  },
-  {
-   "q": "Qual é o seu beijo ideal?",
-   "o": [
-    "Lento e demorado",
-    "Surpresa no meio do dia",
-    "Apaixonado de cinema",
-    "Roubado na cozinha"
-   ],
-   "p": "Que tal um agora, do jeito que o outro gosta?"
-  },
-  {
-   "q": "Qual cenário te deixa no clima?",
-   "o": [
-    "Luz baixa e música",
-    "Banho quente",
-    "Viagem romântica",
-    "Sofá com filme"
-   ],
-   "p": "Qual vocês montam esta semana?"
-  },
-  {
-   "q": "Onde você mais gosta de ser tocado?",
-   "o": [
-    "No cabelo",
-    "Nas mãos",
-    "Nas costas",
-    "No rosto"
-   ],
-   "p": "Façam um carinho de um minuto, sem pressa."
-  },
-  {
-   "q": "Como você prefere flertar?",
-   "o": [
-    "Com um elogio",
-    "Com mensagem provocante",
-    "Só com o olhar",
-    "Com brincadeira"
-   ],
-   "p": "Qual foi a melhor cantada que já ouviu?"
-  },
-  {
-   "q": "Qual surpresa você aceitaria hoje?",
-   "o": [
-    "Massagem",
-    "Jantar caprichado",
-    "Bilhete misterioso",
-    "Banho de banheira a dois"
-   ],
-   "p": "Combinem uma surpresa para o fim de semana."
-  },
-  {
-   "q": "Que visual te agrada mais no outro?",
-   "o": [
-    "Roupa elegante",
-    "Roupa casual de casa",
-    "Perfume marcante",
-    "De pijama, bem à vontade"
-   ],
-   "p": "Qual roupa do outro é a sua favorita?"
-  },
-  {
-   "q": "Qual seria o encontro dos sonhos?",
-   "o": [
-    "Hotel só para vocês",
-    "Cabana isolada",
-    "Estrada sem destino",
-    "Casa vazia, sem horário"
-   ],
-   "p": "Quanto falta para realizar?"
-  },
-  {
-   "q": "Qual frase te derrete?",
-   "o": [
-    "Senti sua falta",
-    "Você está lindo(a)",
-    "Vem cá",
-    "Um sussurro no ouvido"
-   ],
-   "p": "Digam essa frase um para o outro."
-  }
- ]
+  L: [
+    e('Que comida você escolheria para comer pelo resto da vida?', ['Pizza', 'Churrasco', 'Lasanha', 'Hambúrguer'], 'Qual foi a melhor refeição que vocês já dividiram?'),
+    e('Num domingo livre, o que você prefere?', ['Maratona de filme ou série', 'Passear na rua', 'Jogar videogame', 'Dormir até tarde'], 'Qual foi o melhor domingo de vocês?'),
+    e('Qual superpoder você escolheria?', ['Voar', 'Ficar invisível', 'Voltar no tempo', 'Ler mentes'], 'Qual seria a primeira coisa que fariam com esse poder?'),
+    e('Que viagem você faria amanhã?', ['Praia', 'Montanha', 'Cidade grande no exterior', 'Sítio sossegado'], 'Quem escolhe o destino da próxima viagem?'),
+    e('Quando bate o estresse, você costuma…', ['Ficar na sua', 'Comer alguma coisa', 'Reclamar em voz alta', 'Dormir'], 'O que seu par pode fazer para ajudar nessas horas?'),
+    e('Em que horário você rende mais?', ['Manhã cedo', 'Tarde', 'Noite', 'Madrugada'], 'Dá para combinar um horário só de vocês dois?'),
+    e('Qual sobremesa você nunca recusa?', ['Sorvete', 'Pudim', 'Brigadeiro', 'Bolo de chocolate'], 'Quem faz a melhor sobremesa da casa?'),
+    e('Qual som te irrita mais?', ['Alguém mastigando alto', 'Unha arranhando alguma coisa', 'Alarme de celular', 'Buzina'], 'Que barulho de casa você já aprendeu a ignorar?'),
+    e('Como você escolhe um filme?', ['Pelo trailer', 'Pela nota', 'Pelo gênero', 'Pela indicação de alguém'], 'Qual filme vocês poderiam rever mil vezes?'),
+    e('Que bicho você teria de estimação?', ['Cachorro', 'Gato', 'Papagaio', 'Nenhum, valeu'], 'Que nome daria para ele?'),
+    n('De 0 a 10, quanto você gosta de acordar cedo?', ['odeio', 'amo'], 'Quem desliga o despertador mais vezes?'),
+    n('De 0 a 10, quanto você aguenta de comida apimentada?', ['nada', 'tudo'], 'Qual foi a comida mais ardida que já provaram?'),
+    n('De 0 a 10, quão arrumado está o seu guarda-roupa agora?', ['caos total', 'impecável'], 'Quem arruma primeiro a bagunça da casa?'),
+    n('De 0 a 10, quanto você gosta de praia?', ['fujo', 'moraria lá'], 'Qual praia vocês querem conhecer?'),
+    n('De 0 a 10, quanto você curte cozinhar?', ['só delivery', 'chef'], 'Qual prato vocês fazem melhor juntos?'),
+    n('De 0 a 10, quanto barulho você aguenta na hora de dormir?', ['silêncio total', 'durmo até em show'], 'Ventilador ligado ou desligado?'),
+    n('De 0 a 10, quanto você gosta de frio?', ['odeio', 'amo'], 'Inverno ou verão para a próxima viagem?'),
+    n('De 0 a 10, quanto você gosta de festa cheia de gente?', ['prefiro casa', 'adoro'], 'Qual foi a melhor festa que foram juntos?'),
+    o('Ordene, da sua favorita para a que menos gosta:', ['Pizza', 'Sushi', 'Churrasco', 'Feijoada'], ['favorita', 'menos gosto'], 'Qual vai ser o jantar de sábado?'),
+    o('Ordene as estações do ano, da favorita para a menos favorita:', ['Verão', 'Outono', 'Inverno', 'Primavera'], ['favorita', 'menos gosto'], 'Qual estação combina mais com vocês?'),
+    o('Ordene, do que você mais gosta para o que menos gosta:', ['Filme', 'Série', 'Videogame', 'Livro'], ['mais gosto', 'menos gosto'], 'Qual é o próximo que vão curtir juntos?'),
+    o('Ordene as tarefas de casa, da que você faz numa boa até a que você mais odeia:', ['Lavar louça', 'Lavar roupa', 'Varrer a casa', 'Fazer mercado'], ['numa boa', 'odeio'], 'Que tal dividir as tarefas por essa lista?'),
+    o('Ordene as bebidas, da favorita para a que menos gosta:', ['Café', 'Suco', 'Refrigerante', 'Chá'], ['favorita', 'menos gosto'], 'Quem faz o melhor café da casa?'),
+    o('Ordene o que você mais quer fazer num feriado:', ['Viajar', 'Ficar em casa', 'Visitar a família', 'Sair com amigos'], ['mais quero', 'menos quero'], 'Qual é o plano do próximo feriado?'),
+    w('Quem é mais provável de esquecer onde deixou a chave?', 'Qual foi a vez mais engraçada?'),
+    w('Quem é mais provável de pedir comida às 23h?', 'Qual é o pedido campeão de vocês?'),
+    w('Quem é mais provável de dormir no meio do filme?', 'Qual filme ninguém aguentou até o fim?'),
+    w('Quem é mais provável de chorar com propaganda de TV?', 'Qual foi a última coisa que te emocionou?'),
+    w('Quem demora mais para se arrumar?', 'Quanto tempo foi o recorde?'),
+    w('Quem é mais provável de conversar com um cachorro na rua como se fosse gente?', 'Que bicho vocês já quiseram levar para casa?')
+  ],
+  R: [
+    e('Qual gesto de carinho vale mais para você?', ['Palavras bonitas', 'Tempo juntos', 'Presente surpresa', 'Abraço e colo'], 'Qual foi o último gesto que fez diferença no seu dia?'),
+    e('Qual seria o encontro perfeito?', ['Jantar à luz de velas', 'Cinema e pipoca', 'Piquenique na natureza', 'Noite de jogos em casa'], 'Quando fazem esse encontro de novo?'),
+    e('Qual lugar você mais quer visitar a dois?', ['Europa', 'Praia paradisíaca', 'Cabana na montanha', 'Uma cidade que nunca visitamos'], 'O que não pode faltar nessa viagem?'),
+    e('Depois de uma briga, o que ajuda mais a fazer as pazes?', ['Pedido de desculpa sincero', 'Um tempo só meu antes', 'Conversar logo', 'Um abraço sem falar nada'], 'Qual foi a melhor reconciliação de vocês?'),
+    e('Como você prefere que te acordem?', ['Com um beijo', 'Com cafuné', 'Despertador, sem drama', 'Com café na cama'], 'Quem acorda de melhor humor?'),
+    e('Qual destas qualidades você acha que é a sua melhor?', ['Paciência', 'Humor', 'Lealdade', 'Criatividade'], 'Qual qualidade do seu par você escolheria?'),
+    e('Como você imagina vocês daqui a 10 anos?', ['Casa própria com quintal', 'Morando fora do país', 'Viajando bastante', 'Do jeitinho de hoje, só que mais tranquilos'], 'Qual é o primeiro passo para chegar lá?'),
+    e('Que tipo de presente mais te conquista?', ['Algo feito à mão', 'Uma experiência a dois', 'Algo que eu disse que queria', 'Uma carta bonita'], 'Qual foi o melhor presente que já recebeu?'),
+    e('Qual destas pequenas coisas te derrete?', ['Mensagem do nada', 'Mão dada na rua', 'Elogio inesperado', 'Atenção total quando eu falo'], 'Façam isso um pelo outro ainda hoje.'),
+    e('Num dia de chuva, o que você quer fazer a dois?', ['Dormir de conchinha', 'Cozinhar algo', 'Ver uma série', 'Jogar alguma coisa'], 'Qual é a série ou o jogo da vez?'),
+    n('De 0 a 10, quanto você gosta de carinho em público?', ['só em casa', 'no meio da praça'], 'Qual foi o momento mais fofo em público?'),
+    n('De 0 a 10, quanto você gosta de surpresas?', ['prefiro saber antes', 'adoro'], 'Qual foi a melhor surpresa que já recebeu?'),
+    n('De 0 a 10, quanto ciúme você sente?', ['zero', 'muito'], 'O que ajuda vocês a ficarem tranquilos?'),
+    n('De 0 a 10, quanto você leva a sério datas como o Dia dos Namorados?', ['tanto faz', 'levo muito a sério'], 'Como foi a data mais marcante?'),
+    n('De 0 a 10, quanto você gosta de receber mensagens ao longo do dia?', ['só o essencial', 'quero várias'], 'Qual mensagem do seu par você guardou?'),
+    n('De 0 a 10, quanto carinho você sentiu do seu par nesta semana?', ['pouco', 'transbordando'], 'O que fez a semana valer?'),
+    o('Ordene o que mais te faz sentir amor:', ['Palavras de carinho', 'Tempo de qualidade', 'Presentes', 'Toque e abraço'], ['mais forte', 'mais fraco'], 'Que tal um de cada nesta semana?'),
+    o('Ordene o que mais importa num encontro:', ['Boa comida', 'Boa conversa', 'Lugar bonito', 'Fazer algo diferente'], ['mais importa', 'menos importa'], 'Onde vai ser o próximo encontro?'),
+    o('Ordene os jeitos de pedir desculpas, do que mais funciona com você para o que menos funciona:', ['Falar olhando nos olhos', 'Escrever uma mensagem', 'Fazer um agrado', 'Mudar a atitude'], ['funciona mais', 'funciona menos'], 'O que vocês aprenderam brigando?'),
+    o('Ordene as lembranças que você mais guarda no coração:', ['O primeiro encontro', 'O primeiro beijo', 'A primeira viagem', 'O primeiro "eu te amo"'], ['mais guardo', 'menos guardo'], 'Contem a lembrança número 1.'),
+    o('Ordene o que você mais valoriza no seu par:', ['Carinho', 'Humor', 'Inteligência', 'Parceria'], ['mais valorizo', 'menos valorizo'], 'Diga em voz alta o motivo do primeiro lugar.'),
+    o('Ordene os presentes, do que você mais gostaria de ganhar para o que menos gostaria:', ['Flores', 'Viagem', 'Algo feito à mão', 'Jantar especial'], ['mais quero', 'menos quero'], 'Quando vai ser a próxima ocasião?'),
+    w('Quem se apaixonou primeiro?', 'Em que momento caiu a ficha?'),
+    w('Quem é mais provável de planejar uma surpresa romântica?', 'Qual surpresa ainda não saiu do papel?'),
+    w('Quem pede desculpas primeiro depois de uma briga?', 'O que facilita dar o primeiro passo?'),
+    w('Quem é mais provável de chorar no casamento de alguém?', 'Qual casamento foi o mais emocionante?'),
+    w('Quem fala "eu te amo" mais vezes?', 'Digam agora, olhando nos olhos.'),
+    w('Quem é mais provável de guardar um ingresso como recordação?', 'Que lembrança vocês guardam numa gaveta?'),
+    w('Quem é mais provável de mandar mensagem só para dizer que está com saudade?', 'Mandem uma agora, mesmo estando juntos.'),
+    w('Quem é mais provável de lembrar a data exata do primeiro encontro?', 'Qual é a data?')
+  ],
+  D: [
+    e('Se ganhasse 1 milhão hoje, a primeira coisa seria…', ['Quitar dívidas e organizar a vida', 'Viajar o mundo', 'Investir tudo', 'Gastar uma parte numa loucura'], 'Qual seria a loucura?'),
+    e('Num apocalipse zumbi, seu papel seria…', ['Liderar o grupo', 'Se esconder no porão', 'Fazer piada', 'Virar a primeira vítima'], 'E seu par, faria o quê?'),
+    e('Qual é o seu talento inútil?', ['Imitar vozes', 'Dormir em qualquer lugar', 'Achar coisas perdidas', 'Decorar propaganda e música'], 'Façam uma demonstração agora.'),
+    e('No karaokê, você…', ['Canta sem vergonha', 'Só entra no coro', 'Foge', 'Escolhe uma música impossível'], 'Qual música cantariam em dupla?'),
+    e('Num jogo, você é do tipo…', ['Competitivo demais', 'Relaxado', 'Que reclama de tudo', 'Que trapaceia de leve'], 'Quem ganharia uma revanche agora?'),
+    e('Quando você se atrasa, você diz…', ['"Já estou saindo" (mentira)', '"Chego em 5 minutos"', 'A verdade', 'Nada, chego com um doce de desculpas'], 'Qual foi o maior atraso da vida de vocês?'),
+    e('Qual animal você seria?', ['Gato preguiçoso', 'Cachorro festeiro', 'Coruja da madrugada', 'Leão'], 'E qual animal seu par seria?'),
+    e('Qual destas manias é mais sua?', ['Deixar gaveta aberta', 'Esquecer onde pôs o celular', 'Rir na hora errada', 'Conversar com as paredes'], 'Qual mania do seu par vocês acham fofa?'),
+    e('Qual desafio você toparia?', ['Comer uma pimenta bem forte', 'Cantar em público', 'Dançar num lugar cheio', 'Ficar 24 horas sem celular'], 'Que desafio fariam juntos?'),
+    e('Se virasse chef por um dia, você faria…', ['Uma lasanha caprichada', 'Algo queimado', 'Um pedido no delivery', 'Uma receita que viu na internet'], 'Qual prato querem aprender juntos?'),
+    n('De 0 a 10, quanto você odeia perder um jogo?', ['nem ligo', 'viro bicho'], 'Qual foi a derrota mais doída?'),
+    n('De 0 a 10, quanto você confia no seu senso de direção?', ['me perco no shopping', 'GPS humano'], 'Qual foi a vez que mais se perderam?'),
+    n('De 0 a 10, como você dança?', ['dois pés esquerdos', 'arraso na pista'], 'Dancem 10 segundos agora para provar.'),
+    n('De 0 a 10, quanto medo você tem de barata?', ['nenhum', 'saio correndo'], 'Quem resolve quando aparece uma?'),
+    n('De 0 a 10, como fica o seu humor quando bate a fome?', ['viro monstro', 'continuo um anjo'], 'Qual lanche salva vocês nessas horas?'),
+    n('De 0 a 10, quanto você acredita em horóscopo?', ['nada', 'leio todo dia'], 'Qual é o signo de cada um? Combina?'),
+    o('Ordene os superpoderes, do que você mais quer para o que menos quer:', ['Teletransporte', 'Ler mentes', 'Parar o tempo', 'Ficar invisível'], ['mais quero', 'menos quero'], 'O que fariam com o primeiro?'),
+    o('Ordene os programas para um fim de semana sem dinheiro, do melhor para o pior:', ['Parque', 'Casa de amigos', 'Shopping só olhando', 'Sofá de casa'], ['melhor', 'pior'], 'Qual vai ser neste fim de semana?'),
+    o('Ordene os bichos, do que mais te dá medo para o que menos te dá medo:', ['Barata', 'Cobra', 'Aranha', 'Rato'], ['mais medo', 'menos medo'], 'Quem salva quem nessas horas?'),
+    o('Ordene, do seu favorito para o que menos gosta:', ['Reality show', 'Novela', 'Futebol', 'Documentário'], ['favorito', 'menos gosto'], 'Qual reality vocês ganhariam?'),
+    o('Ordene os micos, do pior para o mais tranquilo:', ['Cair em público', 'Chamar alguém pelo nome errado', 'Mandar mensagem para a pessoa errada', 'Acenar para quem não era com você'], ['pior', 'tranquilo'], 'Qual já aconteceu com cada um?'),
+    w('Quem é mais provável de rir num momento sério?', 'Qual foi o pior momento para isso?'),
+    w('Quem sobreviveria mais tempo numa ilha deserta?', 'O que cada um levaria?'),
+    w('Quem é mais provável de comprar algo inútil só porque estava em promoção?', 'Qual foi a compra mais inútil?'),
+    w('Quem canta mais alto no chuveiro?', 'Qual é a música oficial do banho?'),
+    w('Quem é mais provável de virar meme na internet?', 'Qual seria o meme?'),
+    w('Quem é mais provável de puxar conversa com estranhos na fila?', 'Qual foi a conversa mais estranha?'),
+    w('Quem perde a paciência primeiro no trânsito?', 'Qual é a reclamação campeã?'),
+    w('Quem é mais provável de esquecer o que ia dizer no meio da frase?', 'Do que vocês estavam falando mesmo?'),
+    w('Quem aguentaria mais tempo sem falar nada?', 'Testem agora: 1 minuto em silêncio.')
+  ],
+  S: [
+    e('Onde você se imagina morando daqui a 10 anos?', ['Na mesma cidade', 'Em outro país', 'Numa cidade de praia', 'No interior, com mais sossego'], 'O que precisaria acontecer para isso?'),
+    e('Se pudesse mudar de trabalho amanhã, você iria…', ['Abrir o próprio negócio', 'Viver de arte', 'Trabalhar de qualquer lugar do mundo', 'Cuidar de bichos ou da natureza'], 'O que te impede hoje?'),
+    e('Qual sonho você mais quer realizar nos próximos 5 anos?', ['Uma viagem grande', 'Casa própria', 'Mudar de carreira', 'Aprender algo novo de verdade'], 'Qual é o primeiro passo?'),
+    e('Como seria a casa dos seus sonhos?', ['Apartamento moderno na cidade', 'Casa com quintal e jardim', 'Chalé no meio do mato', 'Casa de frente para o mar'], 'O que não pode faltar nela?'),
+    e('Que idioma você mais quer aprender?', ['Inglês fluente', 'Espanhol', 'Italiano ou francês', 'Um bem diferente, como japonês'], 'Que tal estudar juntos 10 minutos por dia?'),
+    e('Se ganhasse um ano sabático pago, você…', ['Rodaria o mundo', 'Estudaria algo novo', 'Começaria um projeto próprio', 'Descansaria sem culpa'], 'Para onde iriam primeiro?'),
+    e('Qual destas aventuras você quer viver um dia?', ['Ver a aurora boreal', 'Mergulhar com tartarugas', 'Fazer um mochilão', 'Saltar de paraquedas'], 'Coloquem uma data provável.'),
+    e('Como você imagina a velhice de vocês?', ['Viajando sem parar', 'Numa casa cheia de netos ou bichos', 'Num lugar tranquilo perto da natureza', 'Ainda trabalhando no que ama'], 'O que vocês querem que nunca mude?'),
+    e('Qual é o seu maior objetivo com dinheiro?', ['Ter uma reserva tranquila', 'Comprar um imóvel', 'Viajar mais', 'Investir para parar de trabalhar cedo'], 'Qual meta poderiam ter juntos?'),
+    e('Que bicho vocês vão ter no futuro?', ['Um cachorro', 'Um gato', 'Vários, uma bicharada', 'Nenhum, só plantas'], 'Qual seria o nome?'),
+    e('Qual hobby você quer começar?', ['Tocar um instrumento', 'Um esporte novo', 'Cozinhar de verdade', 'Fotografia ou desenho'], 'Qual vocês começariam juntos?'),
+    e('Qual seria a comemoração ideal de 10 anos juntos?', ['Viagem internacional', 'Festa com todo mundo', 'Jantar só de vocês dois', 'Renovar os votos'], 'Onde seria?'),
+    n('De 0 a 10, quanta vontade você tem de morar em outro país?', ['nenhuma', 'já fazendo as malas'], 'Qual país seria?'),
+    n('De 0 a 10, quanto você quer ter filhos um dia?', ['não quero', 'muito'], 'O que vocês acham que mudaria?'),
+    n('De 0 a 10, quanto você arrisca para correr atrás de um sonho?', ['prefiro segurança', 'me jogo'], 'Qual risco valeria a pena?'),
+    n('De 0 a 10, quanto você gosta de planejar o futuro nos detalhes?', ['vivo o hoje', 'planilha pronta'], 'Quem é a pessoa da planilha?'),
+    n('De 0 a 10, quanto você quer mudar de carreira um dia?', ['estou bem assim', 'quero muito'], 'O que faria no lugar?'),
+    n('De 0 a 10, quanta importância você dá a ter casa própria?', ['aluguel é ótimo', 'prioridade total'], 'Como seria essa casa?'),
+    n('De 0 a 10, quanto você topa uma viagem longa de carro, sem roteiro?', ['nem pensar', 'partiu'], 'Para onde iria a estrada?'),
+    n('De 0 a 10, quão perto você está do seu maior sonho?', ['muito longe', 'quase lá'], 'O que falta?'),
+    o('Ordene suas prioridades para os próximos 5 anos:', ['Viajar', 'Casa própria', 'Carreira', 'Família'], ['prioridade', 'pode esperar'], 'Onde vocês concordam e onde não?'),
+    o('Ordene os destinos, do que você mais quer conhecer para o que menos quer:', ['Europa', 'Japão', 'Caribe', 'Patagônia'], ['mais quero', 'menos quero'], 'Qual entra no plano primeiro?'),
+    o('Ordene o que você mais quer ter no futuro:', ['Tempo livre', 'Dinheiro', 'Saúde', 'Tranquilidade'], ['mais quero', 'menos quero'], 'Como chegar lá juntos?'),
+    o('Ordene os lugares para morar, do que você mais quer para o que menos quer:', ['Cidade grande', 'Praia', 'Interior', 'Outro país'], ['mais quero', 'menos quero'], 'Algum deles já está nos planos?'),
+    o('Ordene o que você mais quer aprender:', ['Um idioma', 'Um instrumento', 'Cozinhar', 'Investir'], ['mais quero', 'menos quero'], 'Quem ensina o quê para quem?'),
+    o('Ordene os jeitos de comemorar uma conquista grande:', ['Viagem', 'Festa', 'Jantar a dois', 'Comprar algo especial'], ['mais quero', 'menos quero'], 'Qual é a próxima conquista?'),
+    w('Quem é mais provável de largar tudo para viver na praia?', 'Que praia seria?'),
+    w('Quem vai puxar primeiro o assunto de morar fora?', 'O que vocês fariam lá?'),
+    w('Quem é mais provável de realizar um sonho maluco primeiro?', 'Qual sonho maluco?'),
+    w('Quem vai cuidar melhor das finanças da casa no futuro?', 'Qual é a primeira meta?')
+  ],
+  H: [
+    e('O que te chamou atenção primeiro no seu par?', ['O sorriso', 'O jeito de falar', 'O olhar', 'O humor'], 'Contem como foi esse momento.'),
+    e('Como foi o primeiro encontro de vocês, para você?', ['Perfeito', 'Engraçado', 'Constrangedor', 'Inesquecível'], 'O que ninguém sabe desse dia?'),
+    e('Qual fase do relacionamento foi a mais divertida?', ['O começo, descobrindo tudo', 'A primeira viagem', 'Começar a morar juntos', 'Agora mesmo'], 'Qual história dessa fase vocês mais contam?'),
+    e('Qual foi o maior desafio que vocês já enfrentaram?', ['Distância', 'Dinheiro', 'Família', 'Rotina corrida'], 'O que vocês aprenderam com ele?'),
+    e('Qual destas palavras resume o primeiro ano de vocês?', ['Paixão', 'Descoberta', 'Bagunça', 'Parceria'], 'E qual palavra resume agora?'),
+    e('Qual foi a melhor viagem de vocês até hoje?', ['A primeira de todas', 'A mais longe', 'A mais barata e improvisada', 'A melhor ainda vai acontecer'], 'Qual foi o melhor dia dela?'),
+    n('De 0 a 10, quanto frio na barriga você sentiu no primeiro encontro?', ['nenhum', 'muito'], 'O que passou pela sua cabeça na hora?'),
+    n('De 0 a 10, quanto você lembra do primeiro encontro nos detalhes?', ['quase nada', 'tudinho'], 'Testem: o que cada um vestia?'),
+    n('De 0 a 10, quanto vocês mudaram desde que começaram?', ['nada', 'muito'], 'O que mudou para melhor?'),
+    n('De 0 a 10, quanto você acertou na primeira impressão sobre seu par?', ['errei feio', 'na mosca'], 'Qual era a primeira impressão?'),
+    n('De 0 a 10, quanto deu trabalho conquistar seu par?', ['foi fácil', 'deu muito trabalho'], 'Qual foi a jogada decisiva?'),
+    n('De 0 a 10, quanto vocês brigavam no começo?', ['nunca', 'direto'], 'Qual foi a briga mais boba?'),
+    n('De 0 a 10, quanto você gostou da primeira comida que seu par fez para você?', ['matou a fome', 'divina'], 'O que foi servido?'),
+    n('De 0 a 10, quanto a família aprovou o namoro no começo?', ['desconfiada', 'amou'], 'Quem conquistou a família primeiro?'),
+    o('Ordene os momentos, do mais marcante para o menos:', ['Primeiro beijo', 'Primeira viagem', 'Primeira briga', 'Primeiro "eu te amo"'], ['mais marcante', 'menos marcante'], 'Contem o primeiro da lista.'),
+    o('Ordene as lembranças que mais fazem vocês rirem:', ['Um mico em público', 'Uma viagem que deu errado', 'Uma receita que deu errado', 'Um mal-entendido'], ['mais rimos', 'menos rimos'], 'Contem a número 1.'),
+    o('Ordene as fases de vocês, da melhor para a menos boa:', ['O começo do namoro', 'A primeira viagem', 'O primeiro lar', 'Hoje'], ['melhor', 'menos boa'], 'Por que a primeira ficou em primeiro?'),
+    o('Ordene o que vocês mais faziam juntos no começo:', ['Sair para comer', 'Ver filme', 'Conversar até tarde', 'Passear'], ['mais faziam', 'menos faziam'], 'Qual voltariam a fazer mais?'),
+    w('Quem deu o primeiro passo?', 'Como foi?'),
+    w('Quem tomou a iniciativa do primeiro beijo?', 'Onde foi?'),
+    w('Quem disse "eu te amo" primeiro?', 'Qual foi a reação do outro lado?'),
+    w('Quem sentiu mais frio na barriga no primeiro encontro?', 'O que entregou o nervosismo?'),
+    w('Quem mandou a primeira mensagem?', 'Lembram o que dizia?'),
+    w('Quem errou mais o caminho na primeira viagem?', 'Onde foram parar?'),
+    w('Quem sentiu mais ciúme no começo?', 'Qual foi o motivo mais bobo?'),
+    w('Quem chorou primeiro na frente do outro?', 'Por que foi?'),
+    w('Quem apresentou o outro para a família primeiro?', 'Como foi o primeiro almoço de família?'),
+    w('Quem cedeu mais nas primeiras brigas?', 'Valeu a pena?'),
+    w('Quem lembra melhor das datas importantes de vocês?', 'Qual é a próxima data?'),
+    w('Quem fez a primeira surpresa?', 'Qual foi?')
+  ],
+  P: [
+    e('Qual horário é o ideal para um clima a dois?', ['Manhã', 'Tarde', 'Noite', 'Madrugada'], 'Quando foi a última vez?'),
+    e('O que mais te atrai em alguém?', ['O sorriso', 'O olhar', 'A voz', 'O humor'], 'O que te atraiu no seu par no começo?'),
+    e('Qual é o seu beijo ideal?', ['Lento e demorado', 'Surpresa no meio do dia', 'Apaixonado de cinema', 'Roubado na cozinha'], 'Que tal um agora, do jeito que seu par gosta?'),
+    e('Qual cenário te deixa no clima?', ['Luz baixa e música', 'Banho quente', 'Viagem romântica', 'Sofá com filme'], 'Qual vocês montam nesta semana?'),
+    e('Onde você mais gosta de receber carinho?', ['No cabelo', 'Nas mãos', 'Nas costas', 'No rosto'], 'Façam um carinho de um minuto, sem pressa.'),
+    e('Como você prefere flertar?', ['Com um elogio', 'Com mensagem provocante', 'Só com o olhar', 'Com brincadeira'], 'Qual foi a melhor cantada que já ouviu?'),
+    e('Qual surpresa você aceitaria hoje?', ['Massagem', 'Jantar caprichado', 'Bilhete misterioso', 'Banho de banheira a dois'], 'Combinem uma surpresa para o fim de semana.'),
+    e('Que visual mais te agrada no seu par?', ['Roupa elegante', 'Roupa de ficar em casa', 'Perfume marcante', 'De pijama, bem à vontade'], 'Qual roupa do seu par é a sua favorita?'),
+    e('Qual seria o encontro dos sonhos?', ['Hotel só para vocês', 'Cabana isolada', 'Estrada sem destino', 'Casa vazia, sem horário'], 'Quanto falta para realizar?'),
+    e('Qual frase te derrete?', ['"Senti sua falta"', '"Você está irresistível"', '"Vem cá"', 'Um sussurro no ouvido'], 'Digam essa frase um para o outro.'),
+    n('De 0 a 10, quanto você gosta de beijo demorado?', ['rapidinho', 'sem pressa nenhuma'], 'Provem agora qual nota é a certa.'),
+    n('De 0 a 10, quanto você gosta de mensagem provocante durante o dia?', ['me desconcentra', 'adoro'], 'Mandem uma hoje à tarde.'),
+    n('De 0 a 10, quanto um perfume mexe com você?', ['nada', 'demais'], 'Qual perfume do seu par é o seu favorito?'),
+    n('De 0 a 10, quanto você gosta de dançar coladinho?', ['vergonha', 'amo'], 'Coloquem uma música e testem.'),
+    n('De 0 a 10, quanto você gosta de massagem?', ['dá cócegas', 'me desmancho'], 'Quem está devendo uma massagem?'),
+    o('Ordene o que mais te deixa no clima:', ['Um elogio', 'Um beijo no pescoço', 'Um olhar demorado', 'Um abraço por trás'], ['mais', 'menos'], 'Qual vem primeiro hoje?'),
+    o('Ordene os lugares para um beijo, do mais gostoso para o menos:', ['Na chuva', 'No elevador', 'No cinema', 'Na cozinha'], ['mais gostoso', 'menos gostoso'], 'Algum ainda não foi testado?'),
+    o('Ordene o que você mais gosta no seu par:', ['O sorriso', 'A voz', 'As mãos', 'O cheiro'], ['mais gosto', 'menos gosto'], 'Digam por que o primeiro lugar ganhou.'),
+    w('Quem é mais provável de puxar um beijo do nada?', 'Quando foi o último?'),
+    w('Quem fica sem graça primeiro com um elogio?', 'Testem: um elogio agora.'),
+    w('Quem é mais provável de mandar uma mensagem provocante no grupo da família por engano?', 'Já chegou perto de acontecer?'),
+    w('Quem provoca mais?', 'Qual foi a provocação que mais funcionou?'),
+    w('Quem é mais provável de propor um banho a dois?', 'O que está esperando?'),
+    w('Quem resiste menos a um cafuné?', 'Testem por 30 segundos.'),
+    w('Quem é mais provável de preparar uma noite especial com surpresa?', 'Combinem quem prepara a próxima.')
+  ]
 };
+
 export const DESAFIOS = [
- "Quem acertou menos faz uma massagem de 5 minutos.",
- "Quem acertou menos escolhe e prepara o próximo lanche.",
- "Quem acertou menos conta uma lembrança de vocês que o outro esqueceu.",
- "Quem acertou menos faz um elogio sincero por 30 segundos.",
- "Quem acertou menos escolhe o filme da noite, sem reclamação.",
- "Quem acertou menos lava a louça de hoje."
+  'Quem fez menos pontos faz uma massagem de 5 minutos.',
+  'Quem fez menos pontos escolhe e prepara o próximo lanche.',
+  'Quem fez menos pontos conta uma lembrança de vocês que o outro lado esqueceu.',
+  'Quem fez menos pontos faz um elogio sincero por 30 segundos.',
+  'Quem fez menos pontos escolhe o filme da noite, sem reclamação.',
+  'Quem fez menos pontos lava a louça de hoje.'
+];
+
+// Ideias para as perguntas de vocês (só o começo, a resposta é de quem escreve).
+export const IDEIAS = [
+  'Qual foi meu primeiro emprego?',
+  'Qual comida eu odiava quando era criança?',
+  'Qual é o meu medo mais bobo?',
+  'Qual música me lembra a minha adolescência?',
+  'Qual foi o melhor presente que eu já ganhei?',
+  'Qual apelido eu tinha na escola?',
+  'Qual lugar eu mais quero conhecer?',
+  'Qual foi a maior bronca que levei dos meus pais?',
+  'Qual personagem eu queria ser quando era criança?',
+  'O que eu pediria na minha última refeição?',
+  'Qual foi o dia mais feliz deste ano para mim?',
+  'Qual mania minha eu acho que ninguém percebe?'
 ];

@@ -45,6 +45,24 @@ Como ficou no Voo 404 (mecânica, sem história):
 - O progresso salva sozinho, inclusive o relógio de uma contagem em andamento.
 - Kit: as folhas dos envelopes são dobradas em três com o conteúdo de cabeça para baixo no meio; o app avisa a hora de abrir cada envelope. Quem escolhe jogar com o kit vê um aviso no lugar do item, com a opção de mostrar no celular mesmo assim.
 
+## Arquipélago (como ficou)
+
+- Mapa 8×8 com 3 ilhas (6 casas de terra), iguais nos dois mares porque saem da semente do código.
+- Cada um esconde: Galeão (3 casas), Escuna e Saveiro (2 casas), 1 tesouro, 2 armadilhas e 1 espião. Dá para arrumar à mão ou sortear.
+- Na vez: tiro, radar 3×3 (de 3 em 3 vezes), mover um navio sem dano 1 casa ou usar uma carta. Acertou navio, atira de novo.
+- Quem recebe o tiro toca na casa no próprio celular, que calcula e mostra a frase para falar. Quem atirou marca a resposta. Os dois celulares contam a vez sozinhos pelas respostas.
+- Tesouro dá 2 cartas. Armadilha faz perder a próxima vez. Espião capturado conta uma pista (linha ou coluna). O seu espião livre manda um recado de 4 em 4 vezes, sem gastar a vez.
+- Cartas: Tiro duplo, Sonar, Escudo, Reparo, Farol e Maré alta. Começa com 1; navio afundado dá 1 de consolo.
+- Quem vence ganha um Vale; quem perde paga um castigo no nível escolhido. Desfazer e trocar a vez ficam em Regras e correções.
+
+## Quanto Você Me Conhece 2.0 (como ficou)
+
+- 7 temas: Leve, Romântico, Divertido, Sonhos e Futuro, Nossa História, Picante e Quente (embaralhado no código).
+- Acerto vale 2 pontos; na nota e na ordem, chegar perto vale 1. Apostas de 1×, 2× ou 3×: acertar multiplica, errar custa a aposta menos 1.
+- "Quem é mais provável": cada um aponta uma pessoa; apontar a mesma vale 1 ponto para cada um.
+- No fim, cada um diz os próprios pontos e o app decide quem venceu. A sintonia da partida e o acerto por tema ficam no histórico de cada celular.
+- Perguntas de vocês: cada um escreve perguntas sobre si com a resposta certa, lê em voz alta e o outro tenta acertar. Ficam só no celular de quem escreveu.
+
 ## Outros jogos
 
 - Arquipélago (batalha naval turbinada): mapa 8×8, 3 navios (3, 2 e 2), tesouro, 2 armadilhas e espião; tiro, radar a cada 3 turnos, mover navio e cartas de poder. Espiões na Cidade e Duelo de Castelos são modos futuros.
@@ -54,7 +72,9 @@ Como ficou no Voo 404 (mecânica, sem história):
 ## Fases
 
 1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
-2. Voo 404. **(esta versão)**
-3. Quanto Você Me Conhece 2.0 e Arquipélago.
+2. Voo 404. **(pronta)**
+3. Quanto Você Me Conhece 2.0 e Arquipélago. **(esta versão)**
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos.
 5. O Grande Golpe e os módulos novos da bomba.
+
+Modo online: combinado para depois da fase 3, como opção. Usaria o Firebase (plano gratuito) para os celulares trocarem as jogadas pela internet, sem precisar falar códigos e respostas. O jogo por voz continua funcionando sem internet.

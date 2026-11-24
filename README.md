@@ -4,12 +4,13 @@ Jogos para casal, cada um no seu celular. Os celulares não se conectam: o casal
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 2)
+## Jogos desta versão (fase 3)
 
 - **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
 - **Desarme a Bomba** (cooperativo): um segura a bomba, o outro lê o manual. São 6 minijogos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas e Pulso), mais o Apagão, 15 níveis com Modo Caos nos 3 últimos, Modo Infinito e treino.
+- **Arquipélago** (competitivo): batalha naval 8×8 entre ilhas. Cada um esconde 3 navios, um tesouro, 2 armadilhas e um espião. Tem radar, mover navio, cartas de poder e recados de espião. O modo Clássico é só navio e tiro.
 - **Mente Gêmea** (cooperativo): os dois tentam pensar na mesma palavra em até 8 tentativas.
-- **Quanto Você Me Conhece** (casal): cada um responde sobre si e chuta o que o outro respondeu.
+- **Quanto Você Me Conhece 2.0** (casal): 200 perguntas em 7 temas e 4 tipos (escolha, nota de 0 a 10, ordenar e "quem é mais provável"). Também tem apostas, histórico de sintonia e perguntas escritas por vocês.
 
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.
 
@@ -51,6 +52,7 @@ js/games/bomba/                           Desarme a Bomba (níveis, geração e 
 js/games/mente/                           Mente Gêmea
 js/games/qvmc/                            Quanto Você Me Conhece
 js/games/escape/                          motor do escape room, cenas interativas e o caso Voo 404 (embaralhado)
+js/games/arq/                             Arquipélago (regras sem tela e telas)
 ```
 
 Ao publicar uma versão nova, o `sw.js` precisa mudar (a constante `VERSAO`) para os celulares baixarem a atualização.

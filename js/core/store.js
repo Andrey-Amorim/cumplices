@@ -8,7 +8,8 @@ function fresh() {
     settings: { spiceMax: 0, sound: true, vibrate: true },
     bomba: { stars: {}, unlocked: 1, infBest: 0, defused: 0, exploded: 0, done: false },
     mente: { played: 0, matched: 0, best: 0 },
-    qvmc: { played: 0, won: 0, tied: 0, last: [] },
+    qvmc: { played: 0, won: 0, tied: 0, last: [], hist: [], temas: {}, minhas: [] },
+    arq: { played: 0, won: 0 },
     vales: { personal: null, couple: null, wallet: [] },
     escape: {},
     links: [

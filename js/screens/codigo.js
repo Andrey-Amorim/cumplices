@@ -5,8 +5,9 @@ import { par } from '../core/store.js';
 import { openManual } from '../games/bomba/bomba.js';
 import { joinMente } from '../games/mente/mente.js';
 import { joinQvmc } from '../games/qvmc/qvmc.js';
+import { joinArq } from '../games/arq/arq.js';
 
-const NOMES = { mente: 'Mente Gêmea', qvmc: 'Quanto Você Me Conhece' };
+const NOMES = { mente: 'Mente Gêmea', qvmc: 'Quanto Você Me Conhece', arq: 'Arquipélago' };
 
 // Uma porta só para qualquer código: o app descobre de qual jogo ele é.
 export function codigoScreen(esperado) {
@@ -21,8 +22,10 @@ export function codigoScreen(esperado) {
       const opts = { replace: true };
       if (p.kind === 'bomba') return openManual(p, opts);
       if (p.game === GAME.MENTE) return joinMente(p, opts);
-      if (p.game === GAME.QVMC) return joinQvmc(p, opts);
-      err.textContent = 'Esse código é de um jogo que ainda não chegou nesta versão do app.';
+      if (p.game === GAME.QVMC2) return joinQvmc(p, opts);
+      if (p.game === GAME.ARQ) return joinArq(p, opts);
+      if (p.game === GAME.QVMC) { err.textContent = 'Esse código é da versão antiga do Quanto Você Me Conhece. Atualizem o app nos dois celulares e criem uma partida nova.'; return; }
+      err.textContent = 'Esse código é de um jogo que ainda não chegou nesta versão do app. Atualizem o app nos dois celulares.';
     };
     btn.addEventListener('click', abrir);
     field.addEventListener('keydown', e => { if (e.key === 'Enter' && code.length === 7) abrir(); });

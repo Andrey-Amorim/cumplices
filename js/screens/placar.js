@@ -6,7 +6,8 @@ import { caso } from '../games/escape/escape.js';
 const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', null, l));
 
 export function placar() {
-  const B = S.bomba, M = S.mente, Q = S.qvmc;
+  const B = S.bomba, M = S.mente, Q = S.qvmc, A = S.arq;
+  const hist = Q.hist || [];
   const estrelas = Object.values(B.stars).reduce((a, b) => a + b, 0);
   const niveis = Object.keys(B.stars).length;
   const vales = S.vales.wallet;
@@ -28,8 +29,14 @@ export function placar() {
     h('section', { class: 'panel' },
       h('h3', null, 'Quanto Você Me Conhece'),
       h('div', { class: 'stat-grid' },
-        stat(Q.played, 'partidas'), stat(`${Q.won} / ${Q.tied}`, 'vitórias / empates')),
-      Q.last.length > 0 && h('p', { class: 'small muted' }, 'Últimos placares: ' + Q.last.map(x => `${x.score}/${x.n}`).join(' · '))),
+        stat(Q.played, 'partidas'), stat(`${Q.won} / ${Q.tied}`, 'vitórias / empates'),
+        stat(hist.length ? Math.round(hist.slice(0, 5).reduce((a, x) => a + x.s, 0) / Math.min(5, hist.length)) + '%' : '—', 'sintonia recente'),
+        stat(hist.length ? Math.max(...hist.map(x => x.s)) + '%' : '—', 'melhor sintonia')),
+      hist.length > 0 && h('p', { class: 'small muted' }, 'Últimas partidas: ' + hist.slice(0, 5).map(x => `${x.p} × ${x.pp}`).join(' · '))),
+    h('section', { class: 'panel' },
+      h('h3', null, 'Arquipélago'),
+      h('div', { class: 'stat-grid' },
+        stat(A.played, 'batalhas'), stat(`${A.won} / ${A.played - A.won}`, 'vitórias / derrotas'))),
     h('section', { class: 'panel' },
       h('h3', null, 'Voo 404'),
       (S.escape && S.escape.historico && S.escape.historico.length)
