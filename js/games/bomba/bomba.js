@@ -7,7 +7,7 @@ import { randomSeed } from '../../core/rng.js';
 import { NIVEIS, castigoFor, ensureConsent, refuseText } from '../../core/spice.js';
 import { award, valeCard } from '../../core/vales.js';
 import { buildBomb, starsFor } from './gen.js';
-import { CAMPANHA, MODS, DIFF, cfgFor, trainingValue } from './levels.js';
+import { CAMPANHA, MODS, DIFF, cfgFor, trainingValue, ULTIMO_NIVEL, MARCOS } from './levels.js';
 import { MODULES, RULES } from './mods/index.js';
 import * as online from '../../online/rede.js';
 
@@ -40,6 +40,7 @@ const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', nu
 /* ---------- Início do jogo ---------- */
 export function bombaHome() {
   const B = S.bomba;
+  if (B.stars[15] && B.unlocked < 16) { B.unlocked = 16; B.done = false; save(); }
   const total = Object.values(B.stars).reduce((a, b) => a + b, 0);
   const done = Object.keys(B.stars).length;
   return h('div', { class: 'screen' },
@@ -51,7 +52,7 @@ export function bombaHome() {
     h('button', { class: 'btn big', onclick: () => go(holdScreen('campanha'), T) }, ico('bomb'), 'Segurar a bomba'),
     h('button', { class: 'btn ghost big', onclick: () => go(readSerial(), T) }, ico('book'), 'Ler o manual'),
     h('div', { class: 'stat-grid' },
-      stat(`${done}/15`, 'níveis da campanha'), stat(`${total}★`, 'estrelas'),
+      stat(`${done}/${ULTIMO_NIVEL}`, 'níveis da campanha'), stat(`${total}★`, 'estrelas'),
       stat(B.infBest, 'recorde no Infinito'), stat(B.defused, 'bombas desarmadas')),
     h('button', { class: 'link-btn', onclick: () => go(howToBomba, T) }, 'Como jogar'));
 }
@@ -61,7 +62,8 @@ const howToBomba = howTo('Como jogar', [
   'Quem segura a bomba escolhe o nível e lê em voz alta o número de série. Quem lê o manual toca em "Ler o manual" e digita a série.',
   'Toquem em ARMAR. Cada módulo diz como vocês podem se comunicar: às vezes os dois falam, às vezes um só faz mímica ou só desenha.',
   'Cada erro acende uma luz vermelha e tira 15 segundos. Na terceira luz, ou se o tempo acabar, a bomba explode e quem segurava paga um castigo.',
-  'Desarmaram? Troquem de papel e sigam para o próximo nível. Nos níveis 13 a 15 (Modo Caos), os dois seguram uma bomba ao mesmo tempo.',
+  'Desarmaram? Troquem de papel e sigam para o próximo nível. Nos níveis 13 a 15 e no 20 (Modo Caos), os dois seguram uma bomba ao mesmo tempo.',
+  'Do 16 ao 20 chegam Cores Mentirosas e Coração. No Coração, quem lê o manual só pode bater palmas.',
   'No Apagão a tela fica escura: arraste o dedo para iluminar a bomba como uma lanterna.'
 ]);
 
@@ -93,7 +95,7 @@ function holdScreen(tab) {
 function campanhaTab() {
   const B = S.bomba;
   const grid = h('div', { class: 'levels' });
-  for (let L = 1; L <= 15; L++) {
+  for (let L = 1; L <= ULTIMO_NIVEL; L++) {
     const locked = L > B.unlocked;
     const st = B.stars[L] || 0;
     grid.append(h('button', {
@@ -103,7 +105,7 @@ function campanhaTab() {
     }, h('b', null, L), CAMPANHA[L].caos && h('small', null, 'CAOS'), CAMPANHA[L].apagao && !CAMPANHA[L].caos && h('small', null, 'APAGÃO'), locked ? ico('lock') : stars(st)));
   }
   return h('div', { class: 'stack' },
-    h('p', { class: 'small muted' }, 'Os níveis 1 a 6 apresentam um módulo de cada vez. Do 7 em diante eles se misturam. Do 13 ao 15 é Modo Caos: os dois seguram uma bomba.'),
+    h('p', { class: 'small muted' }, 'Os níveis 1 a 6 apresentam um módulo de cada vez. Do 7 em diante eles se misturam. Do 13 ao 15 é Modo Caos: os dois seguram uma bomba. Do 16 ao 20 entram Cores Mentirosas e Coração, e o 20 também é Caos.'),
     grid);
 }
 
@@ -299,9 +301,9 @@ function record(p, ok, st) {
   if (ok) B.defused++; else B.exploded++;
   if (p.type === 0 && ok) {
     B.stars[p.value] = Math.max(B.stars[p.value] || 0, st || 1);
-    B.unlocked = Math.max(B.unlocked, Math.min(15, p.value + 1));
-    if (p.value === 15) B.done = true;
-    if ([5, 10, 15].includes(p.value)) vale = award('couple', 'bomba-' + p.value, p.spice);
+    B.unlocked = Math.max(B.unlocked, Math.min(ULTIMO_NIVEL, p.value + 1));
+    if (p.value === ULTIMO_NIVEL) B.done = true;
+    if (MARCOS.includes(p.value)) vale = award('couple', 'bomba-' + p.value, p.spice);
   }
   if (p.type === 1) {
     const got = ok ? p.value : p.value - 1;
@@ -318,7 +320,7 @@ function winScreen(b, r, st, vale) {
   return () => {
     const p = b.p;
     const actions = [];
-    if (p.type === 0 && p.value < 15) {
+    if (p.type === 0 && p.value < ULTIMO_NIVEL) {
       actions.push(h('button', { class: 'btn big', onclick: () => go(readSerial(`Nível ${p.value + 1}`), { replace: true, ...T }) }, ico('swap'), 'Trocar: agora eu leio o manual'));
     } else if (p.type === 1) {
       actions.push(h('button', { class: 'btn big', onclick: () => go(readSerial(`Bomba ${p.value + 1}`), { replace: true, ...T }) }, ico('swap'), `Trocar: eu leio o manual da bomba ${p.value + 1}`));
@@ -332,7 +334,7 @@ function winScreen(b, r, st, vale) {
         h('h2', null, 'Desarmada!'),
         p.type !== 2 && stars(st, 3, 'big'),
         h('p', { class: 'muted' }, `Sobraram ${fmtTime(r.rem)} · ${plural(r.strikes, 'erro', 'erros')}`),
-        p.type === 0 && p.value === 15 && h('p', null, 'Campanha completa! Agora é tentar o recorde no Modo Infinito.'),
+        p.type === 0 && p.value === ULTIMO_NIVEL && h('p', null, 'Campanha completa! Agora é tentar o recorde no Modo Infinito.'),
         p.type === 1 && h('p', null, `${plural(p.value, 'bomba desarmada', 'bombas desarmadas')} nesta corrida.`)),
       vale && valeCard(vale),
       p.type !== 2 && h('p', { class: 'small muted center' }, `No celular de ${par()}, marquem ${plural(st, 'estrela', 'estrelas')} no fim do manual.`),
@@ -460,7 +462,7 @@ function afterManual(b, ok, vale) {
     let title, text;
     if (ok) {
       title = 'Desarmada!';
-      if (p.type === 0 && p.value < 15) {
+      if (p.type === 0 && p.value < ULTIMO_NIVEL) {
         text = 'Agora é sua vez de segurar a bomba.';
         actions.push(h('button', { class: 'btn big', onclick: () => startHold({ type: 0, value: p.value + 1 }, { replace: true }) }, ico('bomb'), `Segurar a bomba do nível ${p.value + 1}`));
       } else if (p.type === 0) {
@@ -580,7 +582,7 @@ function caosEnd(mine, theirs, r) {
     };
     const next = [];
     if (state === 'pass') {
-      if (p.type === 0 && p.value < 15) {
+      if (p.type === 0 && p.value < ULTIMO_NIVEL) {
         next.push(h('button', { class: 'btn big', onclick: () => startHold({ type: 0, value: p.value + 1 }, { replace: true }) }, ico('bomb'), `Nível ${p.value + 1}: eu seguro a bomba`));
         next.push(h('button', { class: 'btn soft', onclick: () => go(readSerial(`Nível ${p.value + 1}`), { replace: true, ...T }) }, ico('book'), `Nível ${p.value + 1}: eu leio o manual`));
       } else if (p.type === 1) {
@@ -601,7 +603,7 @@ function caosEnd(mine, theirs, r) {
         h('button', { class: 'btn good', onclick: () => decide(true) }, 'Também desarmou'),
         h('button', { class: 'btn bad', onclick: () => decide(false) }, 'Explodiu')),
       state === 'pass' && h('div', { class: 'result win' }, h('h2', null, 'As duas desarmadas!'), stars(st, 3, 'big'),
-        p.type === 0 && p.value === 15 && h('p', null, 'Campanha completa! Agora é tentar o recorde no Modo Infinito.')),
+        p.type === 0 && p.value === ULTIMO_NIVEL && h('p', null, 'Campanha completa! Agora é tentar o recorde no Modo Infinito.')),
       state === 'mine-boom' && h('div', { class: 'result lose' }, h('h2', null, 'Boom!'), h('p', { class: 'muted' }, r.reason + '.')),
       state === 'mine-boom' && castigoBox(me(), mine.serial, p.spice, `O mesmo castigo aparece no celular de ${par()} quando marcar que a sua explodiu.`),
       state === 'their-boom' && h('div', { class: 'result lose' }, h('h2', null, 'Boom!'), h('p', { class: 'muted' }, `A bomba de ${par()} explodiu.`)),

@@ -4,10 +4,11 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 4)
+## Jogos desta versão (fase 5)
 
 - **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
-- **Desarme a Bomba** (cooperativo): um segura a bomba, o outro lê o manual. São 6 minijogos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas e Pulso), mais o Apagão, 15 níveis com Modo Caos nos 3 últimos, Modo Infinito e treino.
+- **O Grande Golpe** (escape room cooperativo, difícil): o segundo caso, de 50 a 70 minutos em 4 atos. Um de vocês entra numa festa de gala com o uniforme do bufê; o outro comanda tudo de uma van, com as câmeras, a planta e o rádio. Tem enigmas que só se resolvem juntando os dois celulares, três contagens regressivas, três finais e um kit opcional com 4 envelopes.
+- **Desarme a Bomba** (cooperativo): um segura a bomba, o outro lê o manual. São 8 minijogos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas, Pulso, Cores Mentirosas e Coração), mais o Apagão, 20 níveis com Modo Caos do 13 ao 15 e no 20, Modo Infinito e treino. No Coração, quem lê o manual só pode bater palmas.
 - **Arquipélago** (competitivo): batalha naval 8×8 entre ilhas. Cada um esconde 3 navios, um tesouro, 2 armadilhas e um espião. Tem radar, mover navio, cartas de poder e recados de espião. O modo Clássico é só navio e tiro.
 - **Mente Gêmea** (cooperativo): os dois tentam pensar na mesma palavra em até 8 tentativas.
 - **Quanto Você Me Conhece 2.0** (casal): 200 perguntas em 7 temas e 4 tipos (escolha, nota de 0 a 10, ordenar e "quem é mais provável"). Também tem apostas, histórico de sintonia e perguntas escritas por vocês.
@@ -19,7 +20,7 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.
 
-Sem spoiler: o texto e as respostas do Voo 404 ficam embaralhados dentro do app (`js/games/escape/voo404.js`). Não dá para ler o caso abrindo o código.
+Sem spoiler: o texto e as respostas dos escape rooms ficam embaralhados dentro do app (`js/games/escape/voo404.js` e `js/games/escape/golpe.js`). Não dá para ler os casos abrindo o código.
 
 ## Modo online (opcional)
 
@@ -29,6 +30,7 @@ Precisa de um Firebase gratuito, criado uma vez só. O passo a passo, as regras 
 - **Quanto Você Me Conhece, Arquipélago, Mente Gêmea, Mesma Onda, Duelo de Palavras e Leilão do Blefe:** as jogadas passam sozinhas entre os celulares.
 - **Noite de Jogos:** o placar da noite fica igual nos dois celulares.
 - **Desarme a Bomba:** o manual abre sozinho no celular de quem vai ler.
+- **Escape rooms:** continuam por voz, de propósito: conversar faz parte do caso.
 
 ## Como instalar no celular
 
@@ -47,6 +49,10 @@ Todo código do app tem 7 caracteres (ex.: `K7Q-4MX2`) e carrega o jogo, o níve
 ### Kit do Voo 404
 
 No Voo 404, toque em **Kit para imprimir** e imprima as 4 folhas em A4 sem olhar a prévia (o conteúdo dos envelopes sai de cabeça para baixo de propósito). A impressão funciona no app aberto no navegador ou instalado.
+
+### Kit de O Grande Golpe
+
+Em O Grande Golpe, toque em **Kit para imprimir** e imprima as 4 folhas em A4 em **tamanho real (100%)**, também sem olhar a prévia. O tamanho importa: uma das peças precisa encaixar em cima de outra.
 
 ## Rodar no computador
 
@@ -69,7 +75,7 @@ js/screens/                               menu, placar, Vales, ajustes, entrada 
 js/games/bomba/                           Desarme a Bomba (níveis, geração e um arquivo por minijogo)
 js/games/mente/                           Mente Gêmea
 js/games/qvmc/                            Quanto Você Me Conhece
-js/games/escape/                          motor do escape room, cenas interativas e o caso Voo 404 (embaralhado)
+js/games/escape/                          motor dos escape rooms (motor.js), os dois casos (escape.js), cenas interativas e os dados embaralhados
 js/games/arq/                             Arquipélago (regras sem tela e telas)
 js/games/onda/                            Mesma Onda
 js/games/duelo/                           Duelo de Palavras (a lista de palavras só cresce no fim: o código guarda a posição)

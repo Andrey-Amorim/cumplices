@@ -19,8 +19,11 @@ Decisões combinadas antes de começar. As histórias e as respostas do escape r
 ## Desarme a Bomba
 
 - Bomba de módulos. Cada módulo tem uma regra de comunicação: os dois falam, só mímica ou só desenho.
-- Primeira versão com 6 módulos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas e Pulso) e o Apagão. Cores Mentirosas e Coração vêm depois.
-- 15 níveis: do 1 ao 6, um módulo novo por vez; do 7 ao 12, misturados; do 13 ao 15, Modo Caos (duas bombas ao mesmo tempo).
+- Primeira versão com 6 módulos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas e Pulso) e o Apagão. Cores Mentirosas e Coração chegaram na fase 5.
+- 20 níveis: do 1 ao 6, um módulo novo por vez; do 7 ao 12, misturados; do 13 ao 15, Modo Caos (duas bombas ao mesmo tempo); 16 e 17 apresentam Cores Mentirosas e Coração; 18 e 19 misturam; 20 é Caos com os dois.
+- Cores Mentirosas: a tela mostra o nome de uma cor pintado com outra tinta, e 4 botões com fundo e palavra que não combinam. Uma regra para quando a tela fala a verdade e uma tabela pela tinta quando ela mente (no médio e no difícil, uma tabela para etapa ímpar e outra para par; no difícil, a série pode trocar PINTADO por ESCRITO). Os dois falam: o difícil é descrever sem se confundir.
+- Coração: quem lê o manual só bate palmas. O ritmo é a sequência de pausas curtas e longas entre as batidas; o andamento não importa (pausa longa = pelo menos 1,6 vez a menor e 180 ms a mais). Batidas a menos ou a mais custam 5 segundos; ritmo errado acende uma luz.
+- Os módulos sorteados de um nível não repetem um módulo que o nível já escolheu.
 - Modo Infinito: bombas em sequência, cada vez mais difíceis, até a primeira explosão; o recorde fica salvo. Treino de um minijogo só.
 - Erros: cada erro acende uma luz e tira 15 segundos; na terceira luz, explode. Quem segurava paga um castigo. Estrelas de 1 a 3 pelo tempo e pelos erros. Quem segura a bomba troca a cada nível.
 - A série da bomba gera a bomba inteira, então os dois celulares têm a mesma bomba sem conexão.
@@ -28,6 +31,7 @@ Decisões combinadas antes de começar. As histórias e as respostas do escape r
 ## Escape Room
 
 - Voo 404 primeiro e O Grande Golpe depois. Tom de suspense e ação, sem terror.
+- Os dois casos rodam no mesmo motor (`motor.js`): cada caso traz os dados embaralhados e só o que é dele (cenas, travas, itens desenhados e kit).
 - Difícil, para quem já é experiente: enigmas de várias etapas, sem dizer o que serve para quê, com algumas pistas falsas e contagens mais curtas. Dicas em 3 níveis, que liberam depois de 5 minutos no mesmo enigma e custam estrelas. Se a contagem estourar, volta ao começo do trecho.
 - Caso de 45 a 60 minutos, em 3 ou 4 atos, salvando sozinho. Mais de um final.
 - Sem spoiler para o criador: conteúdo direto nos arquivos, com as respostas embaralhadas.
@@ -78,14 +82,21 @@ Como ficou no Voo 404 (mecânica, sem história):
 - **Noite de Jogos:** usa o número de jogo 0 nos códigos (o último livre). Duelo sorteia 3 entre Duelo de Palavras, Leilão, Arquipélago e QVMC; Parceria sorteia 3 entre Bomba, Mente Gêmea, Mesma Onda e QVMC, cada um com uma meta. O resultado é marcado à mão na própria noite, que fica guardada à parte da partida em andamento.
 - **Voltar:** quando não há tela anterior (depois de "Menu do jogo"), o Voltar leva ao início.
 
+## O Grande Golpe (como ficou, sem história)
+
+- Papéis: um lá dentro, outro na van. Mesmo esquema do Voo 404: trilhas paralelas, 3 contagens com ponto de encontro, palavras de passagem, Anotações, dicas em 3 níveis, nota com meia estrela e 3 finais (acusação certa ou errada e quantas vezes a última contagem estourou).
+- Peças novas do motor: cena de objetos para examinar, câmeras com filtro, planta em dois andares (o segundo só aparece no meio do caso), mapa de sensores, molde de furos que gira e grade que marca e gira, corredor de sensores com lâmpada que troca de cor a cada passo, estante e painel de circuitos (sequências), disco de cofre com sentido de giro e fuga por passagens.
+- Kit: 4 envelopes em tamanho real. Duas peças têm escala fixa (casas de 11 mm) para encaixar uma sobre a outra; por isso o kit precisa sair a 100%.
+- Teste automático com dois celulares passa pelo caso inteiro e pelos três finais.
+
 ## Fases
 
 1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
 2. Voo 404. **(pronta)**
 3. Quanto Você Me Conhece 2.0 e Arquipélago. **(pronta)**
 3½. Modo online. **(pronta)**
-4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(esta versão)**
-5. O Grande Golpe e os módulos novos da bomba.
+4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(pronta)**
+5. O Grande Golpe e os módulos novos da bomba. **(esta versão)**
 
 ## Modo online (como ficou)
 
@@ -101,6 +112,6 @@ Como ficou no Voo 404 (mecânica, sem história):
 - **Leilão do Blefe:** o lance do outro só aparece depois que você trava o seu.
 - **Noite de Jogos:** o que um marca aparece no outro. A noite tem uma vaga própria no servidor, então jogar uma partida no meio dela não apaga o placar.
 - **Bomba:** o manual abre sozinho, e no Modo Caos as séries vão sozinhas.
-- **Voo 404:** continua por voz.
+- **Escape rooms:** continuam por voz, de propósito.
 - **Escolha:** na hora de criar, dá para escolher "Por voz". Em Ajustes, "Só por voz" desliga o online.
 - **Plano B:** sempre há um caminho por voz quando uma resposta não chega.

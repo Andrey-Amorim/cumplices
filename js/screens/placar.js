@@ -1,7 +1,7 @@
 import { h, fmtTime } from '../core/util.js';
 import { tabbar, stars } from '../core/ui.js';
 import { S, par } from '../core/store.js';
-import { caso } from '../games/escape/escape.js';
+import { CASOS } from '../games/escape/escape.js';
 
 const stat = (v, l) => h('div', { class: 'stat' }, h('b', null, v), h('span', null, l));
 
@@ -55,10 +55,13 @@ export function placar() {
       h('h3', null, 'Noite de Jogos'),
       h('div', { class: 'stat-grid' }, stat(NT.feitas, 'noites'), stat(NT.vencidas || 0, 'vitórias e metas batidas'))),
     h('section', { class: 'panel' },
-      h('h3', null, 'Voo 404'),
+      h('h3', null, 'Escape rooms'),
       (S.escape && S.escape.historico && S.escape.historico.length)
-        ? h('div', { class: 'stack' }, S.escape.historico.map(x => h('p', { class: 'small' }, `${x.data.split('-').reverse().join('/')} · ${(caso().finais[x.id] || {}).titulo || 'Final'} · nota ${String(x.nota).replace('.', ',')} · ${Math.round(x.tempo / 60)} min`)))
-        : h('p', { class: 'small muted' }, 'Vocês ainda não terminaram o caso.')),
+        ? h('div', { class: 'stack' }, S.escape.historico.map(x => {
+          const K = CASOS[x.caso || 'voo404'];
+          return h('p', { class: 'small' }, `${x.data.split('-').reverse().join('/')} · ${K ? (x.caso === 'golpe' ? 'O Grande Golpe' : 'Voo 404') : ''} · ${(K && K.caso().finais[x.id] || {}).titulo || 'Final'} · nota ${String(x.nota).replace('.', ',')} · ${Math.round(x.tempo / 60)} min`);
+        }))
+        : h('p', { class: 'small muted' }, 'Vocês ainda não terminaram nenhum caso.')),
     h('section', { class: 'panel' },
       h('h3', null, 'Vales'),
       h('div', { class: 'stat-grid' },

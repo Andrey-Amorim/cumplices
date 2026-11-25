@@ -9,7 +9,9 @@ export function buildBomb(p) {
   const cfg = cfgFor(p);
   if (!cfg) throw new Error('Nível inexistente');
   const R = new Rand(hash('bomba', serial));
-  const pool = R.shuffle(MODS);
+  // os sorteados ('?') não repetem um módulo que o nível já escolheu
+  const fixos = cfg.mods.map(m => m[0]).filter(t => t !== '?');
+  const pool = R.shuffle(MODS).filter(t => !fixos.includes(t));
   let k = 0;
   const mods = cfg.mods.map(([type, diff, variant]) => {
     const t = type === '?' ? pool[k++ % pool.length] : type;

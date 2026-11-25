@@ -65,7 +65,7 @@ Pronto: o app mostra "Conectado com …" e a bolinha verde de **Online**.
 | Noite de Jogos | Convite. O resultado que um marca aparece no outro celular, e o Vale sai no celular de quem venceu. |
 | Caça ao Tesouro | Não precisa: o tesouro vai num código no último papel, que funciona sem internet. |
 | Desarme a Bomba | O manual abre sozinho no celular do par. No Modo Caos, as duas séries vão de um celular para o outro. |
-| Voo 404 | Continua por voz, de propósito: conversar faz parte do caso. |
+| Voo 404 e O Grande Golpe | Continuam por voz, de propósito: conversar faz parte do caso. |
 
 Na hora de criar uma partida, dá para escolher **Por voz** mesmo com o online ligado. Em Ajustes, **Só por voz** desliga o online de vez.
 

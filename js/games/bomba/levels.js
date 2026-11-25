@@ -1,5 +1,5 @@
 // Módulos e níveis do Desarme a Bomba.
-export const MODS = ['fios', 'simbolos', 'senha', 'labirinto', 'gemeas', 'pulso'];
+export const MODS = ['fios', 'simbolos', 'senha', 'labirinto', 'gemeas', 'pulso', 'cores', 'coracao'];
 export const DIFF = ['', 'Fácil', 'Médio', 'Difícil'];
 
 // [módulo, dificuldade, variante]. '?' = sorteado pela série.
@@ -19,8 +19,16 @@ export const CAMPANHA = [
   { mods: [['fios', 3], ['simbolos', 3], ['senha', 3, 'desenho'], ['labirinto', 3]], t: 480 },
   { caos: true, mods: [['?', 2], ['?', 2]], t: 300 },
   { caos: true, mods: [['?', 2], ['?', 2]], t: 330, apagao: true },
-  { caos: true, mods: [['?', 3], ['?', 3], ['?', 3]], t: 420 }
+  { caos: true, mods: [['?', 3], ['?', 3], ['?', 3]], t: 420 },
+  { mods: [['cores', 1]], t: 180 },
+  { mods: [['coracao', 1]], t: 180 },
+  { mods: [['cores', 2], ['coracao', 2], ['fios', 2]], t: 420 },
+  { mods: [['coracao', 3], ['simbolos', 3], ['cores', 3]], t: 480, apagao: true },
+  { caos: true, mods: [['cores', 3], ['coracao', 2], ['?', 3]], t: 450 }
 ];
+export const ULTIMO_NIVEL = CAMPANHA.length - 1;
+// Marcos da campanha que dão Vale do casal.
+export const MARCOS = [5, 10, 15, 20];
 
 // Modo Infinito: cada bomba um pouco mais difícil.
 export function infiniteCfg(n) {

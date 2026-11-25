@@ -37,6 +37,9 @@ const P = {
   arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   sound: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   vibrate: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8v8M19.5 8v8"/>',
+  eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/>',
+  gem: '<path d="M6 4.5h12l3.5 5L12 20.5 2.5 9.5z"/><path d="M2.5 9.5h19M9 4.5l-1.5 5L12 20.5l4.5-11-1.5-5"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>'
 };
 

@@ -4,7 +4,7 @@ import { S, me } from '../core/store.js';
 import { bombaHome } from '../games/bomba/bomba.js';
 import { menteHome } from '../games/mente/mente.js';
 import { qvmcHome } from '../games/qvmc/qvmc.js';
-import { vooHome, vooJogo } from '../games/escape/escape.js';
+import { vooHome, vooJogo, golpeHome, golpeJogo } from '../games/escape/escape.js';
 import { arqHome } from '../games/arq/arq.js';
 import { ondaHome, ondaJogo } from '../games/onda/onda.js';
 import { dueloHome, dueloJogo } from '../games/duelo/duelo.js';
@@ -14,7 +14,8 @@ import { noiteHome, noiteAndamento, rodadaAtual, RODADAS as NOITE_RODADAS } from
 
 const JOGOS = [
   { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
-  { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '15 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
+  { id: 'golpe', nome: 'O Grande Golpe', desc: 'Escape room: um assalto numa festa de gala, um cofre secreto e alguém jogando contra vocês.', tags: ['Escape room', 'Difícil', '50 a 70 min'], icon: 'gem', cor: '#e5b85c', tela: golpeHome, retomar: golpeJogo, tema: 'golpe' },
+  { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '20 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
   { id: 'mente', nome: 'Mente Gêmea', desc: 'Pensem a mesma palavra antes das 8 tentativas.', tags: ['Cooperativo', '5 min'], icon: 'mind', cor: '#c7a4ff', tela: menteHome, tema: 'mente' },
   { id: 'arq', nome: 'Arquipélago', desc: 'Batalha naval entre ilhas, com tesouro, armadilhas, espião e cartas.', tags: ['Competitivo', '15 a 30 min'], icon: 'ship', cor: '#3fc1ff', tela: arqHome, tema: 'mar' },
   { id: 'qvmc2', nome: 'Quanto Você Me Conhece', desc: 'Responda sobre você, adivinhe o seu par e acompanhe a sintonia.', tags: ['Casal', '200 perguntas', 'Apostas'], icon: 'heart', cor: 'var(--me)', tela: qvmcHome, tema: 'qvmc' },
@@ -25,16 +26,15 @@ const JOGOS = [
   { id: 'noite', nome: 'Noite de Jogos', desc: 'Três jogos sorteados numa noite só, com placar e Vale no fim.', tags: ['Duelo ou Parceria', '3 jogos'], icon: 'night', cor: '#a78bfa', tela: noiteHome, tema: 'noite' }
 ];
 
-const EM_BREVE = [
-  ['O Grande Golpe', 'O segundo escape room: um assalto, um cofre e alarmes.', 'lock']
-];
+const EM_BREVE = [];
+const ESCAPES = [['voo404', 'voo'], ['golpe', 'golpe']];
 
 export function home() {
   const c = S.current;
-  const esc = S.escape && S.escape.voo404;
+  const esc = ESCAPES.find(([id]) => { const e = S.escape && S.escape[id]; return e && e.role && !e.fim; });
   const emCurso = c && !c.done && c.phase !== 'end' && c.phase !== 'fim' && c.fase !== 'fim';
   const atual = emCurso ? JOGOS.find(j => j.id === c.game)
-    : esc && esc.role && !esc.fim ? JOGOS.find(j => j.id === 'voo') : null;
+    : esc ? JOGOS.find(j => j.id === esc[1]) : null;
   const noite = noiteAndamento();
   return h('div', { class: 'screen tabs-pad' },
     h('div', { class: 'brand' },
@@ -50,8 +50,8 @@ export function home() {
     h('div', { class: 'game-list' }, JOGOS.map(j => h('button', { class: 'game', style: `--gc:${j.cor}`, onclick: () => go(j.tela, { theme: j.tema }) },
       h('span', { class: 'gi' }, ico(j.icon)),
       h('span', null, h('h3', null, j.nome), h('p', null, j.desc), h('span', { class: 'tags' }, j.tags.map(t => h('span', null, t))))))),
-    h('h2', { class: 'kicker', style: 'margin-top:8px' }, 'Em breve'),
-    h('div', { class: 'game-list' }, EM_BREVE.map(([n, d, i]) => h('div', { class: 'game soon', 'aria-disabled': 'true' },
+    EM_BREVE.length > 0 && h('h2', { class: 'kicker', style: 'margin-top:8px' }, 'Em breve'),
+    EM_BREVE.length > 0 && h('div', { class: 'game-list' }, EM_BREVE.map(([n, d, i]) => h('div', { class: 'game soon', 'aria-disabled': 'true' },
       h('span', { class: 'gi' }, ico(i)), h('span', null, h('h3', null, n), h('p', null, d))))),
     tabbar('home'));
 }

@@ -10,6 +10,7 @@ const ALF = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 /* ---------- Documentos ---------- */
 export function item(it, ctx) {
   const t = ctx.t;
+  if (ctx.itens && ctx.itens[it.tipo]) return ctx.itens[it.tipo](it, ctx);
   switch (it.tipo) {
     case 'tela': return h('div', { class: 'doc-tela' }, it.linhas.map(l => h('div', null, t(l) || ' ')));
     case 'bilhete': return h('div', { class: 'doc-bilhete' }, h('b', null, t(it.texto)), it.sub && h('span', null, t(it.sub)), it.assina && h('i', null, it.assina));
@@ -33,6 +34,22 @@ function tabela(it, t) {
       h('thead', null, h('tr', null, it.colunas.map(c => h('th', null, c)))),
       h('tbody', null, it.linhas.map(l => h('tr', null, l.map(c => h('td', null, t(c)))))))),
     it.nota && h('p', { class: 'mao' }, it.nota));
+}
+
+/* ---------- Cena com objetos para examinar ---------- */
+export function objetos(cena, ctx) {
+  const t = ctx.t;
+  return h('div', { class: 'stack' },
+    cena.titulo && h('span', { class: 'kicker' }, cena.titulo),
+    h('div', { class: 'objetos' }, cena.objetos.map(o => h('button', {
+      class: 'objeto' + (o.ganha && o.ganha.every(id => ctx.estado.ganhos.includes(id)) ? ' visto' : ''),
+      onclick: async () => {
+        sfx.click();
+        await dialog({ title: t(o.nome), text: t(o.texto) });
+        if (o.ganha) ctx.ganhar(o.ganha);
+      }
+    }, ico(o.icone || 'eye'), h('span', null, h('b', null, t(o.nome)), o.sub && h('small', null, t(o.sub)))))),
+    h('p', { class: 'hint' }, cena.dica || 'Toque em cada coisa para examinar de perto.'));
 }
 
 /* ---------- Disco decodificador ---------- */
