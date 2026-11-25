@@ -34,6 +34,7 @@ export function secaoOnline() {
     catch (e) { err.textContent = e.message; }
   };
   const partes = [h('h3', null, 'Modo online')];
+  if (online.naPrevia()) partes.push(h('p', { class: 'hint aviso-previa' }, 'Nesta prévia o modo online não funciona: ela bloqueia conexões com outros sites. Para jogar online, abram o app pelo endereço dele (GitHub Pages).'));
   if (!online.configurado()) {
     partes.push(
       h('p', { class: 'small' }, `Com o modo online, os convites chegam sozinhos no celular de ${par()} e as respostas passam de um celular para o outro. Dá até para jogar cada um num lugar.`),
@@ -145,7 +146,7 @@ function comoConfigurar() {
       'No menu, abra Realtime Database e crie o banco de dados. Escolha um local (qualquer um serve) e o modo bloqueado.',
       'Abra a aba Regras, apague o que estiver lá, cole as regras abaixo e publique.',
       'Na aba Dados, copie o endereço que aparece no topo. Ele termina em firebaseio.com ou firebasedatabase.app.',
-      'Cole o endereço em Ajustes > Modo online, nos dois celulares, e toque em Salvar e testar.',
+      'Com o app aberto pelo endereço dele (não na prévia do claude.ai), cole o endereço em Ajustes > Modo online, nos dois celulares, e toque em Salvar e testar.',
       `Num celular, toque em Conectar com ${par()} e gere o código. No outro, digite o código.`
     ].map(t => h('li', null, h('p', null, t)))),
     h('div', { class: 'panel' },

@@ -47,12 +47,22 @@ export const estadoAtual = () => estado;
 export const selo = () => h('span', { class: 'online-selo ' + estado, role: 'status' }, TXT[estado]);
 
 /* ---------- REST ---------- */
+// A prévia do claude.ai roda o app dentro de outra página, que bloqueia conexões com outros sites.
+export function naPrevia() {
+  if (typeof window === 'undefined') return false;
+  try { return window.self !== window.top; } catch (e) { return true; }
+}
+function semConexao() {
+  if (naPrevia()) return 'A prévia do claude.ai bloqueia conexões com outros sites. O modo online funciona com o app aberto pelo endereço dele (GitHub Pages).';
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'Sem internet neste aparelho.';
+  return 'Sem conexão com o servidor.';
+}
 const url = p => `${servidor()}/${p}.json`;
 async function pedir(metodo, p, corpo) {
   let r;
   try {
     r = await fetch(url(p), { method: metodo, body: corpo === undefined ? undefined : JSON.stringify(corpo), cache: 'no-store' });
-  } catch (e) { throw new Error('Sem conexão com o servidor.'); }
+  } catch (e) { throw new Error(semConexao()); }
   if (!r.ok) {
     const e = new Error(r.status === 401 || r.status === 403 ? 'O servidor recusou. Confiram as regras do Firebase (docs/ONLINE.md).' : r.status === 404 ? 'Endereço não encontrado. Confiram o endereço do Firebase.' : `O servidor respondeu ${r.status}.`);
     e.status = r.status;

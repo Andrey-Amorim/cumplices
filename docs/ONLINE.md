@@ -45,6 +45,18 @@ Há dois jeitos:
 - **Nos dois celulares:** em Ajustes > Modo online, cole o endereço e toque em **Salvar e testar**.
 - **No código:** escreva o endereço em `js/online/config.js` (`FIREBASE_URL`) e publique de novo. Assim, qualquer celular que abrir o app já vem configurado. Mude também a linha `VERSAO` do `sw.js` (qualquer valor novo serve): sem isso, os celulares que já instalaram o app continuam com a versão antiga guardada.
 
+O app precisa estar aberto pelo endereço dele (o link do GitHub Pages ou outra hospedagem). A prévia do claude.ai roda o app dentro de outra página, que bloqueia conexões com outros sites: lá o modo online nunca conecta.
+
+### Se não conectar
+
+| Mensagem | O que fazer |
+|---|---|
+| A prévia do claude.ai bloqueia conexões… | Abrir o app pelo endereço dele e testar de novo. |
+| O servidor recusou | As regras não foram publicadas. Colar as regras acima na aba **Regras** e clicar em **Publicar**. |
+| Endereço não encontrado | Copiar de novo o endereço da aba **Dados**. |
+| Sem internet neste aparelho | Ligar o Wi-Fi ou os dados móveis. |
+| Sem conexão com o servidor | Conferir o endereço e a internet. Bloqueadores de anúncio e redes de empresa às vezes barram o `firebaseio.com`. |
+
 ## 3. Conectar os dois celulares (uma vez só)
 
 1. Num celular: Ajustes > Modo online > **Conectar com …** > **Gerar um código**.
