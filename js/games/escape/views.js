@@ -1,6 +1,6 @@
 import { h, ico } from '../../core/util.js';
 import { sfx, vibrate } from '../../core/sfx.js';
-import { dialog } from '../../core/ui.js';
+import { dialog, onCleanup } from '../../core/ui.js';
 
 // Cenas e documentos do escape room. Todo o conteúdo vem do caso (embaralhado);
 // aqui só fica o jeito de desenhar e de interagir.
@@ -266,14 +266,27 @@ export function escuro(cena, ctx) {
   }
   const luz = h('div', { class: 'luz' });
   box.append(luz);
+  // No toque, a luz fica acima do dedo, para o dedo não tapar o que ela ilumina.
   const mover = e => {
     const r = box.getBoundingClientRect();
+    const acima = e.pointerType === 'mouse' ? 0 : 95;
     luz.style.setProperty('--x', (e.clientX - r.left) + 'px');
-    luz.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    luz.style.setProperty('--y', (e.clientY - r.top - acima) + 'px');
   };
-  box.addEventListener('pointerdown', mover);
-  box.addEventListener('pointermove', mover);
-  return h('div', null, box, h('p', { class: 'hint' }, 'Arraste o dedo pela cena para iluminar. Toque nos objetos para mexer neles.'));
+  // O dedo pode sair da cena (para iluminar a parte de baixo) e a luz continua acompanhando.
+  let seguindo = false;
+  const soltar = () => { seguindo = false; window.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', soltar); window.removeEventListener('pointercancel', soltar); };
+  box.addEventListener('pointerdown', e => {
+    mover(e);
+    if (seguindo) return;
+    seguindo = true;
+    window.addEventListener('pointermove', mover);
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+  });
+  box.addEventListener('pointermove', e => { if (!seguindo) mover(e); });
+  onCleanup(soltar);
+  return h('div', null, box, h('p', { class: 'hint' }, 'Arraste o dedo pela cena: a luz fica um pouco acima do dedo. Toque nos objetos para mexer neles.'));
 }
 
 /* ---------- Batidas na porta ---------- */

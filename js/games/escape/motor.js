@@ -12,7 +12,7 @@ const CUSTO = [0, 0.5, 1.5, 3.5];          // custo acumulado de 0, 1, 2 e 3 dic
 const NOMES_DICA = ['Empurrãozinho', 'Dica forte', 'Resposta'];
 const PEDIR = ['Pedir um empurrãozinho', 'Pedir uma dica forte', 'Ver a resposta'];
 const PRECO = ['meia estrela', '1 estrela', '2 estrelas'];
-const ESPERA = 5 * 60 * 1000;
+const ESPERA = 3 * 60 * 1000;
 const RELAY = ['senha-par', 'pouso'];
 const comparar = v => norm(v).replace(/ /g, '');
 
@@ -102,6 +102,14 @@ export function criarCaso(def) {
     E();
     return h('div', { class: 'screen' },
       header(def.nome),
+      h('div', { class: 'panel como-comecar' },
+        h('h3', null, 'Como começar'),
+        h('ol', null,
+          h('li', null, `Sentem perto, cada um com o seu celular, e abram ${def.nome} nos dois.`),
+          h('li', null, 'Leiam a história abaixo e as regras.'),
+          h('li', null, 'Cada um escolhe um papel diferente lá embaixo. Combinem antes quem fica com qual.'),
+          h('li', null, 'Toquem em Começar juntos e, a partir daí, contem um ao outro tudo o que aparece na tela.'))),
+      h('span', { class: 'kicker' }, 'A história'),
       h('div', { class: 'narr' }, c.prologo.map(p => h('p', null, t(p)))),
       h('div', { class: 'panel' }, h('h3', null, 'Antes de começar'), h('ul', { class: 'regras' }, c.regras.map(r => h('li', null, r)))),
       h('div', { class: 'field' }, h('span', { class: 'lab' }, def.pergunta),
@@ -242,6 +250,15 @@ export function criarCaso(def) {
     const partes = [topo(), kick, titulo];
     if (n.contagem && !e.ok && !e.falhou) partes.push(relogio(n));
     partes.push(narr);
+    if (e.idx === 0 && !e.leuPrimeiro) {
+      partes.push(h('div', { class: 'panel primeiro-passo' },
+        h('h3', null, 'Primeiro passo'),
+        h('ol', null,
+          h('li', null, `Leia em voz alta o que apareceu na sua tela e peça para ${par()} fazer o mesmo.`),
+          h('li', null, 'Explore a cena: toque no que der para abrir ou mexer. O que vocês acharem vai para Anotações.'),
+          h('li', null, `A resposta da sua trava quase sempre depende de algo que só ${par()} vê. Juntem as pistas e testem na trava.`)),
+        h('button', { class: 'btn soft small', onclick: () => { e.leuPrimeiro = true; save(); repaint(); } }, 'Entendi')));
+    }
     if (n.ganha && n.ganha.length) partes.push(h('div', { class: 'stack' }, h('span', { class: 'kicker' }, 'Encontrado aqui'), n.ganha.map(cartaoItem)));
 
     if (e.falhou) {

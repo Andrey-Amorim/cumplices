@@ -941,3 +941,8 @@ body[data-theme="golpe"]{--bg:#0a0c11;--bg2:#141821;--bg3:#1d2230;--line:#2b3243
   #kit-print{display:block}
   @page{size:A4;margin:0}
 }
+/* Escape: passo a passo do começo */
+.como-comecar ol,.primeiro-passo ol{margin:.4rem 0 .2rem;padding-left:1.25rem;display:grid;gap:.45rem}
+.como-comecar li,.primeiro-passo li{line-height:1.45}
+.primeiro-passo{border:1px solid var(--accent)}
+.primeiro-passo .btn{margin-top:.6rem}

@@ -32,7 +32,7 @@ Decisões combinadas antes de começar. As histórias e as respostas do escape r
 
 - Voo 404 primeiro e O Grande Golpe depois. Tom de suspense e ação, sem terror.
 - Os dois casos rodam no mesmo motor (`motor.js`): cada caso traz os dados embaralhados e só o que é dele (cenas, travas, itens desenhados e kit).
-- Difícil, para quem já é experiente: enigmas de várias etapas, sem dizer o que serve para quê, com algumas pistas falsas e contagens mais curtas. Dicas em 3 níveis, que liberam depois de 5 minutos no mesmo enigma e custam estrelas. Se a contagem estourar, volta ao começo do trecho.
+- Difícil, para quem já é experiente: enigmas de várias etapas, sem dizer o que serve para quê, com algumas pistas falsas e contagens mais curtas. Dicas em 3 níveis, que liberam depois de 3 minutos no mesmo enigma e custam estrelas. Se a contagem estourar, volta ao começo do trecho.
 - Caso de 45 a 60 minutos, em 3 ou 4 atos, salvando sozinho. Mais de um final.
 - Sem spoiler para o criador: conteúdo direto nos arquivos, com as respostas embaralhadas.
 - Primeira versão em texto com efeitos sonoros; narração (Voice Studio) depois.

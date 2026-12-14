@@ -19,7 +19,7 @@ const VOO = criarCaso({
     'Um de vocês fica na cabine de comando; o outro, no porão de carga. Cada celular mostra só o que aquela pessoa vê.',
     'Conversem o tempo todo, mas não mostrem a tela um para o outro, a não ser quando o jogo pedir.',
     'Quase toda trava precisa de uma informação que está no celular do outro. Tudo o que vocês encontram fica em Anotações.',
-    'As dicas liberam depois de 5 minutos no mesmo enigma: um empurrãozinho, uma dica forte e a resposta. Elas custam estrelas.',
+    'As dicas liberam depois de 3 minutos no mesmo enigma: um empurrãozinho, uma dica forte e a resposta. Elas custam estrelas.',
     'Nas contagens regressivas, se o tempo acabar, vocês voltam ao começo daquele trecho. O progresso fica salvo: dá para parar e continuar outro dia.'
   ],
   cenas: {
@@ -76,7 +76,7 @@ const GOLPE = criarCaso({
     'Um de vocês entra no museu com o uniforme do bufê; o outro fica na van, com as câmeras, a planta e o rádio. Cada celular mostra só o que aquela pessoa vê.',
     'Conversem o tempo todo, mas não mostrem a tela um para o outro, a não ser quando o jogo pedir.',
     'Quase toda trava precisa de uma informação que está no celular do outro. Tudo o que vocês encontram fica em Anotações, e nem tudo ajuda.',
-    'As dicas liberam depois de 5 minutos no mesmo enigma: um empurrãozinho, uma dica forte e a resposta. Elas custam estrelas.',
+    'As dicas liberam depois de 3 minutos no mesmo enigma: um empurrãozinho, uma dica forte e a resposta. Elas custam estrelas.',
     'Nas contagens regressivas, se o tempo acabar, vocês voltam ao ponto de encontro. O progresso fica salvo: dá para parar e continuar outro dia.'
   ],
   cenas: {
