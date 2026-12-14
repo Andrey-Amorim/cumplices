@@ -4,7 +4,7 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 5)
+## Jogos desta versão (fase 6)
 
 - **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
 - **O Grande Golpe** (escape room cooperativo, difícil): o segundo caso, de 50 a 70 minutos em 4 atos. Um de vocês entra numa festa de gala com o uniforme do bufê; o outro comanda tudo de uma van, com as câmeras, a planta e o rádio. Tem enigmas que só se resolvem juntando os dois celulares, três contagens regressivas, três finais e um kit opcional com 4 envelopes.
@@ -16,6 +16,8 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 - **Duelo de Palavras** (competitivo): cada um esconde uma palavra de 5 letras e adivinha a do outro em até 6 tentativas, com cores no estilo Wordle. Acento não conta. No online, o empate é decidido pelo tempo.
 - **Leilão do Blefe** (competitivo): 100 moedas, 7 lotes que são mimos de verdade (ex.: café da manhã na cama) e 2 caixas misteriosas. Os lances são secretos e simultâneos, e cada um sabe o valor de uma caixa só. Quem vence leva o melhor lote como Vale.
 - **Caça ao Tesouro em Casa** (pela casa): quem esconde escolhe de 3 a 10 esconderijos, o app escreve as charadas (dá para trocar ou escrever a sua) e mostra onde esconder cada papel. As tiras saem prontas para imprimir em folha pautada. O tesouro pode ser um Vale, que vai como código no último papel, ou algo seu.
+- **Tabuleiro a Dois** (competitivo): Lig 4, Damas (regra brasileira: captura obrigatória pela maioria e dama que voa) e Velha Turbinada (9 velhas numa só, em que cada lance escolhe o quadro do outro). Dá para jogar num celular só, passando a vez, ou online, cada um no seu.
+- **Jogos de Festa** (rápidos, sem código): **Rabisco às Cegas** (um descreve uma figura, o outro desenha sem ver, em 3 dificuldades), **Duas Verdades e uma Mentira** (num celular só, com sugestões de frases) e **Filme em Emojis** (154 desafios de filmes, séries, desenhos e games; quem falar primeiro leva o ponto).
 - **Noite de Jogos**: o app sorteia 3 jogos. No Duelo, quem vencer mais rodadas leva um Vale (com desempate no pedra, papel e tesoura). Na Parceria, cada jogo tem uma meta, e bater 2 das 3 vale um Vale do casal.
 
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.
@@ -27,7 +29,7 @@ Sem spoiler: o texto e as respostas dos escape rooms ficam embaralhados dentro d
 Precisa de um Firebase gratuito, criado uma vez só. O passo a passo, as regras do banco e o que fica guardado estão em [docs/ONLINE.md](docs/ONLINE.md). Depois de colar o endereço em Ajustes (ou em `js/online/config.js`), os dois celulares se conectam com um código. Daí em diante:
 
 - **Convites:** o convite de cada partida chega sozinho no celular do par.
-- **Quanto Você Me Conhece, Arquipélago, Mente Gêmea, Mesma Onda, Duelo de Palavras e Leilão do Blefe:** as jogadas passam sozinhas entre os celulares.
+- **Quanto Você Me Conhece, Arquipélago, Mente Gêmea, Mesma Onda, Duelo de Palavras, Leilão do Blefe e Tabuleiro a Dois:** as jogadas passam sozinhas entre os celulares.
 - **Noite de Jogos:** o placar da noite fica igual nos dois celulares.
 - **Desarme a Bomba:** o manual abre sozinho no celular de quem vai ler.
 - **Escape rooms:** continuam por voz, de propósito: conversar faz parte do caso.

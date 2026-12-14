@@ -40,7 +40,15 @@ const P = {
   eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/>',
   gem: '<path d="M6 4.5h12l3.5 5L12 20.5 2.5 9.5z"/><path d="M2.5 9.5h19M9 4.5l-1.5 5L12 20.5l4.5-11-1.5-5"/>',
-  download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>'
+  download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>',
+  lig4: '<rect x="3" y="4" width="18" height="15" rx="2.5"/><circle cx="8" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="14" r="1.6"/><circle cx="12" cy="14" r="1.6"/><circle cx="16" cy="14" r="1.6"/><path d="M5 19v2M19 19v2"/>',
+  damas: '<ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v3c0 1.7 3.1 3 7 3s7-1.3 7-3V9"/><path d="M5 15.5c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  velha: '<path d="M9 3.5v17M15 3.5v17M3.5 9h17M3.5 15h17"/>',
+  board: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>',
+  party: '<path d="M4 20l4.5-12 7.5 7.5z"/><path d="M14 4.5c.6 1.2.4 2.4-.6 3.3M18.5 9.5c1.2-.4 2.3 0 3 .9M16 6.5l2-2M10 6.5l.5-2.5M18 13.5l2.5.5"/>',
+  smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.9 1.4 2.1 2 3.5 2s2.6-.6 3.5-2"/><path d="M9 9.5v.5M15 9.5v.5"/>',
+  mask: '<path d="M3.5 6.5c3 1.2 5.8 1.2 8.5 0 2.7 1.2 5.5 1.2 8.5 0v5c0 4.2-3.8 7.5-8.5 7.5S3.5 15.7 3.5 11.5z"/><path d="M7.5 11c.8-.7 1.8-.7 2.6 0M13.9 11c.8-.7 1.8-.7 2.6 0"/>',
+  timer: '<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9.5 2.5h5M18.5 6.5l1.5-1.5"/>'
 };
 
 export function icon(name, cls = '') {

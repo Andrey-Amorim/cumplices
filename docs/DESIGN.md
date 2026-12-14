@@ -89,6 +89,13 @@ Como ficou no Voo 404 (mecânica, sem história):
 - Kit: 4 envelopes em tamanho real. Duas peças têm escala fixa (casas de 11 mm) para encaixar uma sobre a outra; por isso o kit precisa sair a 100%.
 - Teste automático com dois celulares passa pelo caso inteiro e pelos três finais.
 
+## Fase 6 (como ficou)
+
+- **Tabuleiro a Dois:** as regras ficam em `js/games/tab/regras.js`, sem tela (dá para testar no Node). Num celular só, quem começa alterna a cada partida. Online, o código usa o número de jogo 0 (Noite de Jogos) com o bit 128 de opções marcando "tabuleiro" e os bits 1 e 2 dizendo qual (1 Lig 4, 2 Damas, 3 Velha); a semente decide quem começa. Cada lance vai pela rede com o número do lance, e o outro celular só aplica se o lance for válido naquela posição.
+- **Damas:** regra brasileira. Captura obrigatória, inclusive para trás; lei da maioria (só valem as sequências que levam mais peças); dama voadora; peças capturadas saem no fim do lance e não podem ser puladas duas vezes; pedra que passa pela última fileira no meio de uma captura não vira dama. Vinte lances seguidos só de damas, sem captura, dão empate.
+- **Velha Turbinada:** se todos os quadros se decidirem sem 3 em linha, ganha quem tiver mais quadros.
+- **Jogos de Festa:** nenhum usa código. Rabisco às Cegas roda em dois celulares sem sincronizar (cada um toca em Valendo); Duas Verdades e Filme em Emojis usam um celular só. O banco de emojis só cresce no fim da lista, porque a posição marca o que já saiu.
+
 ## Fases
 
 1. Base do app, Desarme a Bomba completo, Mente Gêmea e o Quanto Você Me Conhece atual. **(pronta)**
@@ -96,7 +103,8 @@ Como ficou no Voo 404 (mecânica, sem história):
 3. Quanto Você Me Conhece 2.0 e Arquipélago. **(pronta)**
 3½. Modo online. **(pronta)**
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(pronta)**
-5. O Grande Golpe e os módulos novos da bomba. **(esta versão)**
+5. O Grande Golpe e os módulos novos da bomba. **(pronta)**
+6. Tabuleiro a Dois (Lig 4, Damas e Velha Turbinada) e Jogos de Festa (Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis). **(esta versão)**
 
 ## Modo online (como ficou)
 

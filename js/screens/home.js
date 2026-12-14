@@ -11,6 +11,10 @@ import { dueloHome, dueloJogo } from '../games/duelo/duelo.js';
 import { leilaoHome, leilaoJogo } from '../games/leilao/leilao.js';
 import { cacaHome, abrirCaca } from '../games/caca/caca.js';
 import { noiteHome, noiteAndamento, rodadaAtual, RODADAS as NOITE_RODADAS } from '../games/noite/noite.js';
+import { tabHome, tabJogo } from '../games/tab/tab.js';
+import { festaHome } from '../games/festa/festa.js';
+import { verdadesJogo } from '../games/festa/verdades.js';
+import { emojisJogo } from '../games/festa/emojis.js';
 
 const JOGOS = [
   { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
@@ -23,17 +27,24 @@ const JOGOS = [
   { id: 'duelo', nome: 'Duelo de Palavras', desc: 'Cada um esconde uma palavra de 5 letras para o outro adivinhar.', tags: ['Competitivo', '5 min'], icon: 'words', cor: '#ff9b71', tela: dueloHome, retomar: dueloJogo, tema: 'duelo' },
   { id: 'leilao', nome: 'Leilão do Blefe', desc: '100 moedas, lances secretos e duas caixas misteriosas.', tags: ['Competitivo', 'Blefe', '10 min'], icon: 'coins', cor: '#f2c14e', tela: leilaoHome, retomar: leilaoJogo, tema: 'leilao' },
   { id: 'caca', nome: 'Caça ao Tesouro em Casa', desc: 'Charadas em folha de caderno pela casa, com um tesouro no fim.', tags: ['Pela casa', 'Para imprimir', '30 min'], icon: 'map', cor: '#e8c15a', tela: cacaHome, abrir: abrirCaca, tema: 'caca' },
+  { id: 'tab', nome: 'Tabuleiro a Dois', desc: 'Lig 4, Damas e Velha Turbinada, num celular só ou cada um no seu.', tags: ['Competitivo', '3 jogos', 'Online'], icon: 'board', cor: '#f2c14e', tela: tabHome, retomar: tabJogo, tema: 'tab' },
+  { id: 'festa', nome: 'Jogos de Festa', desc: 'Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis.', tags: ['Rápidos', '3 jogos', 'Sem código'], icon: 'party', cor: '#ff7ab6', tela: festaHome, tema: 'festa' },
   { id: 'noite', nome: 'Noite de Jogos', desc: 'Três jogos sorteados numa noite só, com placar e Vale no fim.', tags: ['Duelo ou Parceria', '3 jogos'], icon: 'night', cor: '#a78bfa', tela: noiteHome, tema: 'noite' }
 ];
 
 const EM_BREVE = [];
 const ESCAPES = [['voo404', 'voo'], ['golpe', 'golpe']];
+// Jogos que moram dentro de outro cartão do menu: a partida em andamento volta direto para eles.
+const DENTRO = {
+  verdades: { nome: 'Duas Verdades e uma Mentira', retomar: verdadesJogo, tema: 'festa' },
+  emojis: { nome: 'Filme em Emojis', retomar: emojisJogo, tema: 'festa' }
+};
 
 export function home() {
   const c = S.current;
   const esc = ESCAPES.find(([id]) => { const e = S.escape && S.escape[id]; return e && e.role && !e.fim; });
   const emCurso = c && !c.done && c.phase !== 'end' && c.phase !== 'fim' && c.fase !== 'fim';
-  const atual = emCurso ? JOGOS.find(j => j.id === c.game)
+  const atual = emCurso ? JOGOS.find(j => j.id === c.game) || DENTRO[c.game]
     : esc ? JOGOS.find(j => j.id === esc[1]) : null;
   const noite = noiteAndamento();
   return h('div', { class: 'screen tabs-pad' },
