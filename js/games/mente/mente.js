@@ -8,6 +8,7 @@ import { NIVEIS, temasMente, ensureConsent, refuseText } from '../../core/spice.
 import { award, valeCard } from '../../core/vales.js';
 import { norm } from '../../core/util.js';
 import * as online from '../../online/rede.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'mente' };
 const MAX = 8;
@@ -249,6 +250,7 @@ function acertou(c) {
 }
 
 function registrar(c) {
+  anotarResultado('mente', { venceu: !!c.won, tentativas: c.round });
   const M = S.mente;
   M.played++;
   if (c.won) {

@@ -8,6 +8,7 @@ import { NIVEIS, ensureConsent, refuseText, ondaQuente } from '../../core/spice.
 import { award, valeCard } from '../../core/vales.js';
 import * as online from '../../online/rede.js';
 import { CARTAS, PICANTES } from './onda-data.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'onda' };
 export const RODADAS = 8;
@@ -136,6 +137,7 @@ function proxima(c) {
     O.played++;
     if (c.pts > O.best) O.best = c.pts;
     if (c.pts >= META) c.vale = award('couple', 'onda-' + c.code, c.spice);
+    anotarResultado('onda', { pontos: c.pts });
     save(); sfx.win(); repaint();
     return;
   }

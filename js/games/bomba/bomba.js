@@ -10,6 +10,7 @@ import { buildBomb, starsFor } from './gen.js';
 import { CAMPANHA, MODS, DIFF, cfgFor, trainingValue, ULTIMO_NIVEL, MARCOS } from './levels.js';
 import { MODULES, RULES } from './mods/index.js';
 import * as online from '../../online/rede.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 // Online: a série vai sozinha para o celular do par.
 let avisada = null;
@@ -297,6 +298,7 @@ function finish(b, r) {
 function record(p, ok, st) {
   const B = S.bomba;
   if (p.type === 2) return null;
+  anotarResultado('bomba', { venceu: ok, estrelas: ok ? st || 1 : 0, tipo: p.type });
   let vale = null;
   if (ok) B.defused++; else B.exploded++;
   if (p.type === 0 && ok) {

@@ -8,6 +8,7 @@ import { ensureConsent, refuseText } from '../../core/spice.js';
 import { award, valeCard } from '../../core/vales.js';
 import * as online from '../../online/rede.js';
 import { PALAVRAS } from './palavras.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'duelo' };
 export const MAXT = 6;
@@ -341,6 +342,7 @@ function decidir(c, parN, parMs) {
   c.desempate = pelaHora;
   c.resultado = meu < parN ? 'eu' : meu > parN ? 'par'
     : pelaHora ? (c.ms < parMs ? 'eu' : c.ms > parMs ? 'par' : 'empate') : 'empate';
+  anotarResultado('duelo', { vencedor: c.resultado });
   const D = S.duelo;
   D.played++;
   const id = 'duelo-' + (c.code || [c.minhaCode, c.deleCode].sort().join(''));

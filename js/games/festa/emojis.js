@@ -5,6 +5,7 @@ import { S, save, me, par } from '../../core/store.js';
 import { sfx, vibrate } from '../../core/sfx.js';
 import { Rand, randomSeed } from '../../core/rng.js';
 import { EMOJIS, CATS } from './emojis-data.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'festa' };
 const RODADA = 12;
@@ -75,7 +76,7 @@ function jogo() {
     if (quem != null) { c.pts[quem]++; sfx.good(); vibrate(40); } else sfx.wrong();
     const s = st(); s.vistos.push(c.lista[c.i]);
     c.i++; c.dica = false; c.fase = 'ver'; c.ate = Date.now() + SEGUNDOS * 1000;
-    if (c.i >= c.lista.length) { c.fase = 'fim'; s.partidas++; sfx.win(); }
+    if (c.i >= c.lista.length) { c.fase = 'fim'; s.partidas++; sfx.win(); anotarResultado('emojis', { vencedor: c.pts[0] === c.pts[1] ? 'empate' : c.pts[0] > c.pts[1] ? 'eu' : 'par' }); }
     save(); repaint();
   };
   const palavras = resp.replace(/[:!?.,()]/g, ' ').split(/\s+/).filter(Boolean).length;

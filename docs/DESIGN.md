@@ -89,6 +89,11 @@ Como ficou no Voo 404 (mecânica, sem história):
 - Kit: 4 envelopes em tamanho real. Duas peças têm escala fixa (casas de 11 mm) para encaixar uma sobre a outra; por isso o kit precisa sair a 100%.
 - Teste automático com dois celulares passa pelo caso inteiro e pelos três finais.
 
+## Fase 7 (como ficou)
+
+- **A Ilha:** as metas ficam em `js/games/ilha/ilha.js` e a história em `ilha-dados.js`, embaralhada como nos escape rooms. Cada jogo usado pela ilha chama `anotarResultado()` (em `js/core/resultado.js`) quando termina; ao voltar para a fase, a ilha confere se o resultado é do jogo certo e mais novo que o toque em "Jogar agora". Se não registrar (por exemplo, quando jogaram só no outro celular), dá para marcar na mão.
+- O progresso mora num celular só, o do mapa. Fases cooperativas dão de 1 a 3 estrelas (a média das etapas, nos chefes); duelos dão uma concha a quem vencer, e empate pede outra partida.
+
 ## Fase 6 (como ficou)
 
 - **Tabuleiro a Dois:** as regras ficam em `js/games/tab/regras.js`, sem tela (dá para testar no Node). Num celular só, quem começa alterna a cada partida. Online, o código usa o número de jogo 0 (Noite de Jogos) com o bit 128 de opções marcando "tabuleiro" e os bits 1 e 2 dizendo qual (1 Lig 4, 2 Damas, 3 Velha); a semente decide quem começa. Cada lance vai pela rede com o número do lance, e o outro celular só aplica se o lance for válido naquela posição.
@@ -104,7 +109,8 @@ Como ficou no Voo 404 (mecânica, sem história):
 3½. Modo online. **(pronta)**
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(pronta)**
 5. O Grande Golpe e os módulos novos da bomba. **(pronta)**
-6. Tabuleiro a Dois (Lig 4, Damas e Velha Turbinada) e Jogos de Festa (Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis). **(esta versão)**
+6. Tabuleiro a Dois (Lig 4, Damas e Velha Turbinada) e Jogos de Festa (Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis). **(pronta)**
+7. A Ilha, modo aventura com 15 fases que usam os outros jogos. **(esta versão)**
 
 ## Modo online (como ficou)
 

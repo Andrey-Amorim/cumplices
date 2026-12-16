@@ -4,6 +4,7 @@ import { go, header, howTo, repaint, dialog } from '../../core/ui.js';
 import { S, save, me, par } from '../../core/store.js';
 import { sfx, vibrate } from '../../core/sfx.js';
 import { Rand, randomSeed } from '../../core/rng.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'festa' };
 const IDEIAS = [
@@ -145,7 +146,7 @@ function jogo() {
       h('div', { class: 'grow' }),
       h('button', { class: 'btn big', onclick: () => {
         c.r++;
-        if (c.r >= RODADAS * 2) { c.fase = 'fim'; st().partidas++; sfx.win(); }
+        if (c.r >= RODADAS * 2) { c.fase = 'fim'; st().partidas++; sfx.win(); anotarResultado('verdades', { vencedor: c.pts[0] === c.pts[1] ? 'empate' : (c.pts[0] > c.pts[1] ? c.nomes[0] : c.nomes[1]) === me() ? 'eu' : 'par' }); }
         else { c.autor = 1 - c.autor; c.frases = ['', '', '']; c.mentira = null; c.palpite = null; c.fase = 'escrever'; }
         save(); repaint();
       } }, c.r + 1 >= RODADAS * 2 ? 'Ver o resultado' : `Agora ${leitor} escreve`));

@@ -4,8 +4,9 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 6)
+## Jogos desta versão (fase 7)
 
+- **A Ilha** (modo aventura): 15 fases num mapa de uma ilha misteriosa. Cada fase conta um pedaço da história e pede um jogo do app com uma meta; as fases 5, 10 e 15 são chefes, com dois ou três jogos seguidos. As cooperativas dão estrelas à dupla e os duelos dão conchas para quem ganhar. O progresso fica no celular do mapa, e a história vem embaralhada no código, sem spoiler.
 - **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
 - **O Grande Golpe** (escape room cooperativo, difícil): o segundo caso, de 50 a 70 minutos em 4 atos. Um de vocês entra numa festa de gala com o uniforme do bufê; o outro comanda tudo de uma van, com as câmeras, a planta e o rádio. Tem enigmas que só se resolvem juntando os dois celulares, três contagens regressivas, três finais e um kit opcional com 4 envelopes.
 - **Desarme a Bomba** (cooperativo): um segura a bomba, o outro lê o manual. São 8 minijogos (Fios, Símbolos Malucos, Palavras Gêmeas, Senha de 5 Chances, Labirinto às Cegas, Pulso, Cores Mentirosas e Coração), mais o Apagão, 20 níveis com Modo Caos do 13 ao 15 e no 20, Modo Infinito e treino. No Coração, quem lê o manual só pode bater palmas.

@@ -8,6 +8,7 @@ import { NIVEIS, ensureConsent, refuseText, qvmcQuente } from '../../core/spice.
 import { award, valeCard } from '../../core/vales.js';
 import { CATS, BASICOS, TIPO_NOME, Q, DESAFIOS, IDEIAS } from './qvmc-data.js';
 import * as online from '../../online/rede.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'qvmc' };
 const SIZES = [6, 10, 15];
@@ -436,6 +437,7 @@ function decidir(c, valor) {
   const s = sintonia(c);
   c.parPts = valor;
   c.result = c.pts > valor ? 'eu' : c.pts < valor ? 'par' : 'empate';
+  anotarResultado('qvmc', { sintonia: s, vencedor: c.result });
   q.played++;
   if (c.result === 'eu') { q.won++; c.vale = award('personal', 'qvmc-' + c.code, c.spice, 'qvmc-' + c.code + S.profile.me); }
   if (c.result === 'empate') q.tied++;

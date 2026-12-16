@@ -8,6 +8,7 @@ import { sessionCode, fmtCode, GAME } from '../../core/code.js';
 import { randomSeed } from '../../core/rng.js';
 import * as online from '../../online/rede.js';
 import { JOGOS_TAB, TIPOS_TAB } from './regras.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'tab' };
 const ONLINE = 256, MARCA = 128; // bits de "opções" no código da Noite de Jogos (número 0)
@@ -169,6 +170,7 @@ function terminar(c, r) {
   s.j++;
   const euGanhei = c.online ? r.vencedor === c.eu : r.vencedor != null && c.nomes[r.vencedor] === me();
   if (euGanhei) s.v++;
+  anotarResultado('tab-' + c.tipo, { vencedor: r.vencedor == null ? 'empate' : euGanhei ? 'eu' : 'par' });
   if (r.vencedor == null) sfx.beep(); else if (!c.online || euGanhei) { sfx.win(); vibrate([40, 40, 40]); } else sfx.wrong();
   save();
 }
@@ -288,3 +290,4 @@ function damas(c) {
 }
 
 export { partida as tabJogo };
+export const tabMenu = tipo => menuJogo(tipo);

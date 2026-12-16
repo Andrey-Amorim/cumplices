@@ -1,1 +1,1 @@
-export const VERSAO = '1.6.0 · fase 6';
+export const VERSAO = '1.7.0 · fase 7';

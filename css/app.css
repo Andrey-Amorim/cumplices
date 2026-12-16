@@ -1037,3 +1037,43 @@ body[data-theme="festa"]{--bg:#150c1c;--bg2:#21132b;--bg3:#2d1b3a;--line:#43294f
 .em-grande{font-size:clamp(3.2rem,17vw,5.2rem);text-align:center;line-height:1.2;padding:26px 8px;background:var(--bg2);border-radius:22px;letter-spacing:.06em;word-break:break-word}
 .em-grande.pequeno{font-size:2.6rem;padding:12px}
 .em-dica{text-align:center;font-weight:700;color:var(--accent)}
+
+/* ---------- A Ilha ---------- */
+body[data-theme="ilha"]{--bg:#06202a;--bg2:#0c2f3b;--bg3:#123e4c;--line:#1d5566;--muted:#9cc7cf;--accent:#ffd66b}
+.dlg-btns{flex-wrap:wrap}
+.dlg-btns .btn{flex:1 1 40%}
+.ilha-capa{background:radial-gradient(circle at 85% 10%,#ffd66b44 0,transparent 35%),linear-gradient(160deg,#0f5a5f,#083241);border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
+.ilha-capa.chefe{background:radial-gradient(circle at 85% 10%,#ff7a5944 0,transparent 40%),linear-gradient(160deg,#5a2f1f,#2a1410)}
+.ilha-capa.feita{background:radial-gradient(circle at 85% 10%,#ffd66b66 0,transparent 40%),linear-gradient(160deg,#18705a,#0a3a33)}
+.ilha-premio{font-size:1.3rem;color:var(--accent);letter-spacing:.08em}
+.ilha-placa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ilha-placa span{background:var(--bg2);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.ilha-placa b{font-size:1.15rem;color:var(--accent)}
+.ilha-placa small{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ilha-mapa{border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ilha-svg{display:block;width:100%;height:auto}
+.ilha-svg .trilha{stroke:#fff6d8;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round;opacity:.8}
+.ilha-svg .no{cursor:pointer}
+.ilha-svg .no .halo{fill:transparent}
+.ilha-svg .no .bola{fill:#0c2f3b;stroke:#fff6d8;stroke-width:3}
+.ilha-svg .no text{fill:#fff6d8;font:800 15px var(--font-display, sans-serif)}
+.ilha-svg .no.feita .bola{fill:#2f9e6a}
+.ilha-svg .no.atual .bola{fill:#ffd66b;stroke:#fff}
+.ilha-svg .no.atual text{fill:#2a1a00}
+.ilha-svg .no.atual .halo{fill:#ffd66b55;animation:ilPulso 1.4s ease-in-out infinite;transform-origin:center}
+.ilha-svg .no.trancada{opacity:.55}
+.ilha-svg .no.chefe .bola{stroke:#ff7a59;stroke-width:4}
+.ilha-svg .luz-farol{animation:ilFarol 2.4s ease-in-out infinite}
+@keyframes ilPulso{50%{transform:scale(1.25);opacity:.4}}
+@keyframes ilFarol{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ilha-svg .no.atual .halo,.ilha-svg .luz-farol{animation:none}}
+.ilha-meta h3{margin:2px 0 4px}
+.ilha-etapas{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.ilha-etapas li{background:var(--bg2);border-radius:999px;padding:6px 12px;font-size:.88rem;color:var(--muted)}
+.ilha-etapas li.agora{color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.ilha-etapas li.ok{color:#7fe0b0}
+.ilha-pagina{background:#f3e7cb;color:#3a2a17;border-radius:6px 18px 18px 6px;padding:14px 16px;box-shadow:inset 6px 0 0 #2f5d8a;font-family:Georgia,serif}
+.ilha-pagina .kicker{color:#2f5d8a}
+.ilha-pagina p{margin:.3rem 0 0;line-height:1.5}
+.ilha-pagina.nova{animation:ilPagina .6s ease-out}
+@keyframes ilPagina{from{transform:translateY(12px) rotate(-1deg);opacity:0}}

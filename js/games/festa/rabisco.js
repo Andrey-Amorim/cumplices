@@ -4,6 +4,7 @@ import { go, header, howTo, repaint, onCleanup, stars, back } from '../../core/u
 import { S, save, par } from '../../core/store.js';
 import { sfx, vibrate, keepAwake } from '../../core/sfx.js';
 import { Rand, randomSeed } from '../../core/rng.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'festa' };
 const TEMPO = [90, 90, 120];
@@ -160,6 +161,7 @@ function avaliar(r) {
   const fig = gerarFigura(r.seed, r.nivel);
   const marcar = n => {
     const s = st(); s.rodadas++; s.estrelas += n; save();
+    anotarResultado('rabisco', { nota: n });
     if (n === 3) { sfx.win(); vibrate([40, 40, 40]); } else if (n) sfx.good(); else sfx.wrong();
     rodada = { ...r, nota: n };
     repaint();

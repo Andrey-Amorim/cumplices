@@ -12,11 +12,13 @@ import { leilaoHome, leilaoJogo } from '../games/leilao/leilao.js';
 import { cacaHome, abrirCaca } from '../games/caca/caca.js';
 import { noiteHome, noiteAndamento, rodadaAtual, RODADAS as NOITE_RODADAS } from '../games/noite/noite.js';
 import { tabHome, tabJogo } from '../games/tab/tab.js';
+import { ilhaHome, ilhaProgresso, NFASES } from '../games/ilha/ilha.js';
 import { festaHome } from '../games/festa/festa.js';
 import { verdadesJogo } from '../games/festa/verdades.js';
 import { emojisJogo } from '../games/festa/emojis.js';
 
 const JOGOS = [
+  { id: 'ilha', nome: 'A Ilha', desc: 'Modo aventura: 15 fases numa ilha misteriosa, cada uma com um jogo do app e um pedaço da história.', tags: ['Aventura', '15 fases', 'Chefes'], icon: 'island', cor: '#3fbf8f', tela: ilhaHome, tema: 'ilha' },
   { id: 'voo', nome: 'Voo 404', desc: 'Escape room: vocês acordam num avião em pleno voo, sem tripulação.', tags: ['Escape room', 'Difícil', '45 a 60 min'], icon: 'plane', cor: '#ffb020', tela: vooHome, retomar: vooJogo, tema: 'voo' },
   { id: 'golpe', nome: 'O Grande Golpe', desc: 'Escape room: um assalto numa festa de gala, um cofre secreto e alguém jogando contra vocês.', tags: ['Escape room', 'Difícil', '50 a 70 min'], icon: 'gem', cor: '#e5b85c', tela: golpeHome, retomar: golpeJogo, tema: 'golpe' },
   { id: 'bomba', nome: 'Desarme a Bomba', desc: 'Um segura a bomba, o outro lê o manual. Mímica, desenho e nervos.', tags: ['Cooperativo', '20 níveis', 'Infinito'], icon: 'bomb', cor: '#ff5a47', tela: bombaHome, tema: 'bomba' },
@@ -60,7 +62,7 @@ export function home() {
       ico('hash'), h('span', null, h('b', null, 'Tenho um código'), h('small', null, 'Série da bomba, código de partida ou do tesouro'))),
     h('div', { class: 'game-list' }, JOGOS.map(j => h('button', { class: 'game', style: `--gc:${j.cor}`, onclick: () => go(j.tela, { theme: j.tema }) },
       h('span', { class: 'gi' }, ico(j.icon)),
-      h('span', null, h('h3', null, j.nome), h('p', null, j.desc), h('span', { class: 'tags' }, j.tags.map(t => h('span', null, t))))))),
+      h('span', null, h('h3', null, j.nome), h('p', null, j.desc), h('span', { class: 'tags' }, (j.id === 'ilha' && ilhaProgresso() ? [`Fase ${ilhaProgresso().fase} de ${NFASES}`, ...j.tags.slice(0, 1)] : j.tags).map(t => h('span', null, t))))))),
     EM_BREVE.length > 0 && h('h2', { class: 'kicker', style: 'margin-top:8px' }, 'Em breve'),
     EM_BREVE.length > 0 && h('div', { class: 'game-list' }, EM_BREVE.map(([n, d, i]) => h('div', { class: 'game soon', 'aria-disabled': 'true' },
       h('span', { class: 'gi' }, ico(i)), h('span', null, h('h3', null, n), h('p', null, d))))),

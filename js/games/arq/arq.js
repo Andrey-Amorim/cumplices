@@ -8,6 +8,7 @@ import { NIVEIS, ensureConsent, refuseText, castigoFor } from '../../core/spice.
 import { award, valeCard } from '../../core/vales.js';
 import * as R from './regras.js';
 import * as online from '../../online/rede.js';
+import { anotarResultado } from '../../core/resultado.js';
 
 const T = { theme: 'mar' };
 let nivel = null;
@@ -217,6 +218,7 @@ function terminar(c, ganhei, frase) {
   c.phase = 'fim'; c.fim = ganhei ? 'ganhei' : 'perdi'; c.frase = frase || null;
   if (!c.contado) {
     c.contado = true;
+    anotarResultado('arq', { vencedor: ganhei ? 'eu' : 'par' });
     S.arq.played++;
     if (ganhei) { S.arq.won++; c.vale = award('personal', 'arq-' + c.code, c.spice, 'arq-' + c.code + S.profile.me); }
     else c.castigo = castigoFor('arq-' + c.code, c.spice);
