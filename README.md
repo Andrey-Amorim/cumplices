@@ -4,7 +4,7 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 
 **Link do app:** https://andrey-amorim.github.io/cumplices/
 
-## Jogos desta versão (fase 7)
+## Jogos desta versão (fase 8)
 
 - **A Ilha** (modo aventura): 15 fases num mapa de uma ilha misteriosa. Cada fase conta um pedaço da história e pede um jogo do app com uma meta; as fases 5, 10 e 15 são chefes, com dois ou três jogos seguidos. As cooperativas dão estrelas à dupla e os duelos dão conchas para quem ganhar. O progresso fica no celular do mapa, e a história vem embaralhada no código, sem spoiler.
 - **Voo 404** (escape room cooperativo, difícil): um caso de 45 a 60 minutos em 4 atos. Cada um começa num lugar diferente do avião e só vê a própria parte, então tudo depende de conversar. Tem contagens regressivas, dicas que custam estrelas, mais de um final e um kit opcional para imprimir (envelopes e disco decodificador).
@@ -18,7 +18,8 @@ Jogos para casal, cada um no seu celular. Sem internet, o casal conversa, faz m�
 - **Leilão do Blefe** (competitivo): 100 moedas, 7 lotes que são mimos de verdade (ex.: café da manhã na cama) e 2 caixas misteriosas. Os lances são secretos e simultâneos, e cada um sabe o valor de uma caixa só. Quem vence leva o melhor lote como Vale.
 - **Caça ao Tesouro em Casa** (pela casa): quem esconde escolhe de 3 a 10 esconderijos, o app escreve as charadas (dá para trocar ou escrever a sua) e mostra onde esconder cada papel. As tiras saem prontas para imprimir em folha pautada. O tesouro pode ser um Vale, que vai como código no último papel, ou algo seu.
 - **Tabuleiro a Dois** (competitivo): Lig 4, Damas (regra brasileira: captura obrigatória pela maioria e dama que voa) e Velha Turbinada (9 velhas numa só, em que cada lance escolhe o quadro do outro). Dá para jogar num celular só, passando a vez, ou online, cada um no seu.
-- **Jogos de Festa** (rápidos, sem código): **Rabisco às Cegas** (um descreve uma figura, o outro desenha sem ver, em 3 dificuldades), **Duas Verdades e uma Mentira** (num celular só, com sugestões de frases) e **Filme em Emojis** (154 desafios de filmes, séries, desenhos e games; quem falar primeiro leva o ponto).
+- **Dupla em Ação** (cooperativo, cada um no seu celular): **Código a Dois** (estilo Codenames Duet: as mesmas 25 palavras, mas cada celular mostra um mapa diferente de agentes e armadilhas), **Labirinto Cego** (um vê o labirinto, o outro anda sem ver, pela voz) e **Cozinha Maluca** (um vê os pedidos e as receitas, o outro monta os pratos contra o relógio). Um cria a partida e passa o código; no modo online, o convite chega sozinho e os lances passam de um celular para o outro.
+- **Jogos de Festa** (rápidos, sem código): **Verdade ou Desafio** (Leve, Picante ou Quente, com as cartas Quentes embaralhadas no código), **Rabisco às Cegas** (um descreve uma figura, o outro desenha sem ver, em 3 dificuldades), **Duas Verdades e uma Mentira** (num celular só, com sugestões de frases) e **Filme em Emojis** (154 desafios de filmes, séries, desenhos e games; quem falar primeiro leva o ponto).
 - **Noite de Jogos**: o app sorteia 3 jogos. No Duelo, quem vencer mais rodadas leva um Vale (com desempate no pedra, papel e tesoura). Na Parceria, cada jogo tem uma meta, e bater 2 das 3 vale um Vale do casal.
 
 O app também tem placar do casal, Vales (prêmios combinados entre vocês) e Modo Apimentado com consentimento por partida.

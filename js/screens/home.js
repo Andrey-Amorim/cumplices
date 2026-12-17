@@ -14,6 +14,8 @@ import { noiteHome, noiteAndamento, rodadaAtual, RODADAS as NOITE_RODADAS } from
 import { tabHome, tabJogo } from '../games/tab/tab.js';
 import { ilhaHome, ilhaProgresso, NFASES } from '../games/ilha/ilha.js';
 import { festaHome } from '../games/festa/festa.js';
+import { duplaHome, duplaJogo } from '../games/dupla/dupla.js';
+import { verdadeJogo } from '../games/festa/verdade.js';
 import { verdadesJogo } from '../games/festa/verdades.js';
 import { emojisJogo } from '../games/festa/emojis.js';
 
@@ -30,7 +32,8 @@ const JOGOS = [
   { id: 'leilao', nome: 'Leilão do Blefe', desc: '100 moedas, lances secretos e duas caixas misteriosas.', tags: ['Competitivo', 'Blefe', '10 min'], icon: 'coins', cor: '#f2c14e', tela: leilaoHome, retomar: leilaoJogo, tema: 'leilao' },
   { id: 'caca', nome: 'Caça ao Tesouro em Casa', desc: 'Charadas em folha de caderno pela casa, com um tesouro no fim.', tags: ['Pela casa', 'Para imprimir', '30 min'], icon: 'map', cor: '#e8c15a', tela: cacaHome, abrir: abrirCaca, tema: 'caca' },
   { id: 'tab', nome: 'Tabuleiro a Dois', desc: 'Lig 4, Damas e Velha Turbinada, num celular só ou cada um no seu.', tags: ['Competitivo', '3 jogos', 'Online'], icon: 'board', cor: '#f2c14e', tela: tabHome, retomar: tabJogo, tema: 'tab' },
-  { id: 'festa', nome: 'Jogos de Festa', desc: 'Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis.', tags: ['Rápidos', '3 jogos', 'Sem código'], icon: 'party', cor: '#ff7ab6', tela: festaHome, tema: 'festa' },
+  { id: 'dupla', nome: 'Dupla em Ação', desc: 'Código a Dois, Labirinto Cego e Cozinha Maluca: cada celular mostra uma parte.', tags: ['Cooperativo', '3 jogos', 'Cada um no seu'], icon: 'key', cor: '#7c9cff', tela: duplaHome, retomar: duplaJogo, tema: 'dupla' },
+  { id: 'festa', nome: 'Jogos de Festa', desc: 'Rabisco às Cegas, Duas Verdades e uma Mentira, Filme em Emojis e Verdade ou Desafio.', tags: ['Rápidos', '4 jogos', 'Sem código'], icon: 'party', cor: '#ff7ab6', tela: festaHome, tema: 'festa' },
   { id: 'noite', nome: 'Noite de Jogos', desc: 'Três jogos sorteados numa noite só, com placar e Vale no fim.', tags: ['Duelo ou Parceria', '3 jogos'], icon: 'night', cor: '#a78bfa', tela: noiteHome, tema: 'noite' }
 ];
 
@@ -39,7 +42,8 @@ const ESCAPES = [['voo404', 'voo'], ['golpe', 'golpe']];
 // Jogos que moram dentro de outro cartão do menu: a partida em andamento volta direto para eles.
 const DENTRO = {
   verdades: { nome: 'Duas Verdades e uma Mentira', retomar: verdadesJogo, tema: 'festa' },
-  emojis: { nome: 'Filme em Emojis', retomar: emojisJogo, tema: 'festa' }
+  emojis: { nome: 'Filme em Emojis', retomar: emojisJogo, tema: 'festa' },
+  verdade: { nome: 'Verdade ou Desafio', retomar: verdadeJogo, tema: 'festa' }
 };
 
 export function home() {

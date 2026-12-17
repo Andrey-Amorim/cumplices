@@ -4,12 +4,14 @@ import { go, header } from '../../core/ui.js';
 import { rabiscoHome } from './rabisco.js';
 import { verdadesHome } from './verdades.js';
 import { emojisHome } from './emojis.js';
+import { verdadeHome } from './verdade.js';
 
 const T = { theme: 'festa' };
 const JOGOS = [
   { nome: 'Rabisco às Cegas', desc: 'Um descreve uma figura, o outro desenha sem ver.', tags: ['Cooperativo', 'Cada um no seu'], icon: 'pencil', tela: rabiscoHome },
   { nome: 'Duas Verdades e uma Mentira', desc: 'Três frases sobre você. Seu par acha a mentira?', tags: ['Competitivo', 'Um celular'], icon: 'mask', tela: verdadesHome },
-  { nome: 'Filme em Emojis', desc: 'Filmes, séries e games em emojis. Quem falar primeiro leva.', tags: ['Competitivo', 'Um celular'], icon: 'smile', tela: emojisHome }
+  { nome: 'Filme em Emojis', desc: 'Filmes, séries e games em emojis. Quem falar primeiro leva.', tags: ['Competitivo', 'Um celular'], icon: 'smile', tela: emojisHome },
+  { nome: 'Verdade ou Desafio', desc: 'Leve, Picante ou Quente: perguntas e desafios do casal.', tags: ['Do casal', 'Um celular'], icon: 'flame', tela: verdadeHome }
 ];
 
 export function festaHome() {

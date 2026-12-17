@@ -89,6 +89,14 @@ Como ficou no Voo 404 (mecânica, sem história):
 - Kit: 4 envelopes em tamanho real. Duas peças têm escala fixa (casas de 11 mm) para encaixar uma sobre a outra; por isso o kit precisa sair a 100%.
 - Teste automático com dois celulares passa pelo caso inteiro e pelos três finais.
 
+## Fase 8 (como ficou)
+
+- **Dupla em Ação:** os três jogos usam o código de sessão da Noite de Jogos (número 0) com os bits 128 e 64 de opções; o tipo vai nos bits 3 a 5, o papel de quem cria no bit 0, o online no bit 256 e a dificuldade no campo de picância. Versões antigas leem esses códigos como um tabuleiro desconhecido e pedem para atualizar. Os dois celulares geram o mesmo conteúdo a partir da semente.
+- **Código a Dois:** distribuição do Codenames Duet (9 agentes e 3 armadilhas de cada lado, 15 agentes no total). Quem adivinha toca e confirma; o resultado sai do mapa de quem deu a dica, que o celular conhece pela semente. Sem o online, quem deu a dica marca os próprios agentes achados e os dois tocam em "próxima vez"; com o online, isso vai sozinho.
+- **Labirinto Cego:** labirinto perfeito gerado pela semente; chaves nos becos mais longe do caminho principal e armadilhas fora de qualquer caminho necessário. Online, quem guia vê o par no mapa.
+- **Cozinha Maluca:** pedidos com horário fixo a partir do Valendo; o celular de quem cozinha confere o prato contra os pedidos abertos e dá uma dica de quantos itens estão diferentes do mais parecido.
+- **Verdade ou Desafio:** num celular só; as cartas Quentes estão em `content/quente.js`, embaralhadas, e o nível pede o mesmo consentimento dos outros jogos picantes.
+
 ## Fase 7 (como ficou)
 
 - **A Ilha:** as metas ficam em `js/games/ilha/ilha.js` e a história em `ilha-dados.js`, embaralhada como nos escape rooms. Cada jogo usado pela ilha chama `anotarResultado()` (em `js/core/resultado.js`) quando termina; ao voltar para a fase, a ilha confere se o resultado é do jogo certo e mais novo que o toque em "Jogar agora". Se não registrar (por exemplo, quando jogaram só no outro celular), dá para marcar na mão.
@@ -110,7 +118,8 @@ Como ficou no Voo 404 (mecânica, sem história):
 4. Mesma Onda, Duelo de Palavras, Leilão do Blefe, Caça ao Tesouro e Noite de Jogos. **(pronta)**
 5. O Grande Golpe e os módulos novos da bomba. **(pronta)**
 6. Tabuleiro a Dois (Lig 4, Damas e Velha Turbinada) e Jogos de Festa (Rabisco às Cegas, Duas Verdades e uma Mentira e Filme em Emojis). **(pronta)**
-7. A Ilha, modo aventura com 15 fases que usam os outros jogos. **(esta versão)**
+7. A Ilha, modo aventura com 15 fases que usam os outros jogos. **(pronta)**
+8. Dupla em Ação (Código a Dois, Labirinto Cego e Cozinha Maluca) e Verdade ou Desafio. **(esta versão)**
 
 ## Modo online (como ficou)
 

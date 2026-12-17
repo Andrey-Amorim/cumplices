@@ -12,12 +12,13 @@ import { joinLeilao } from '../games/leilao/leilao.js';
 import { joinNoite } from '../games/noite/noite.js';
 import { openManual, conviteBomba } from '../games/bomba/bomba.js';
 import { joinTab } from '../games/tab/tab.js';
+import { joinDupla } from '../games/dupla/dupla.js';
 
 const NOMES = {
   qvmc: 'Quanto Você Me Conhece', arq: 'Arquipélago', mente: 'Mente Gêmea', onda: 'Mesma Onda',
-  duelo: 'Duelo de Palavras', leilao: 'Leilão do Blefe', noite: 'Noite de Jogos', tab: 'Tabuleiro a Dois'
+  duelo: 'Duelo de Palavras', leilao: 'Leilão do Blefe', noite: 'Noite de Jogos', tab: 'Tabuleiro a Dois', dupla: 'Dupla em Ação'
 };
-const ENTRAR = { qvmc: joinQvmc, arq: joinArq, mente: joinMente, onda: joinOnda, duelo: joinDuelo, leilao: joinLeilao, noite: joinNoite, tab: joinTab };
+const ENTRAR = { qvmc: joinQvmc, arq: joinArq, mente: joinMente, onda: joinOnda, duelo: joinDuelo, leilao: joinLeilao, noite: joinNoite, tab: joinTab, dupla: joinDupla };
 let aberto = false;
 
 export function iniciarOnline() {

@@ -70,3 +70,6 @@ export async function ensureConsent(level) {
 export function refuseText(level) {
   return `Sem problema. Peça para ${par()} criar de novo com o nível ${NIVEIS[Math.min(level, S.settings.spiceMax)]}.`;
 }
+
+// Cartas Quentes do Verdade ou Desafio.
+export const verdadeQuente = () => ({ verdades: quente().verdades || [], desafios: quente().desafios || [] });

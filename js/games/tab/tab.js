@@ -102,7 +102,7 @@ function criarOnline(tipo) {
   comecarOnline({ code, seed, opts }, 'host');
 }
 
-export const ehTabuleiro = p => p && p.kind === 'sessao' && p.game === GAME.NOITE && !!(p.opts & MARCA);
+export const ehTabuleiro = p => p && p.kind === 'sessao' && p.game === GAME.NOITE && !!(p.opts & MARCA) && !(p.opts & 64);
 
 export async function joinTab(p, opts = {}) {
   const tipo = TIPOS_TAB[((p.opts >> 1) & 3) - 1];

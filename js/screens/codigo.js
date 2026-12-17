@@ -13,10 +13,11 @@ import { joinLeilao } from '../games/leilao/leilao.js';
 import { abrirTesouro } from '../games/caca/caca.js';
 import { joinNoite } from '../games/noite/noite.js';
 import { joinTab, ehTabuleiro } from '../games/tab/tab.js';
+import { joinDupla, ehDupla } from '../games/dupla/dupla.js';
 
 const NOMES = {
   mente: 'Mente Gêmea', qvmc: 'Quanto Você Me Conhece', arq: 'Arquipélago', onda: 'Mesma Onda', duelo: 'Duelo de Palavras',
-  leilao: 'Leilão do Blefe', caca: 'Código do tesouro', noite: 'Noite de Jogos', tab: 'Tabuleiro a Dois'
+  leilao: 'Leilão do Blefe', caca: 'Código do tesouro', noite: 'Noite de Jogos', tab: 'Tabuleiro a Dois', dupla: 'Dupla em Ação'
 };
 
 // Uma porta só para qualquer código: o app descobre de qual jogo ele é.
@@ -43,6 +44,7 @@ export function codigoScreen(esperado) {
       if (p.game === GAME.ONDA) return joinOnda(p, opts);
       if (p.game === GAME.DUELO) return joinDuelo(p, opts);
       if (p.game === GAME.LEILAO) return joinLeilao(p, opts);
+      if (ehDupla(p)) return joinDupla(p, opts);
       if (ehTabuleiro(p)) return joinTab(p, opts);
       if (p.game === GAME.NOITE) return joinNoite(p, opts);
       if (p.game === GAME.QVMC) { err.textContent = 'Esse código é da versão antiga do Quanto Você Me Conhece. Atualizem o app nos dois celulares e criem uma partida nova.'; return; }
