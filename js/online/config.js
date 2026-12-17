@@ -1,4 +1,4 @@
 // Endereço do Firebase Realtime Database do casal (veja docs/ONLINE.md).
-// Exemplo: 'https://cumplices-1234-default-rtdb.firebaseio.com'
-// Vazio: o modo online fica desligado até alguém colar o endereço em Ajustes.
-export const FIREBASE_URL = '';
+// Já vem preenchido: os dois celulares só precisam se conectar em Ajustes > Modo online.
+// Dá para trocar em Ajustes, em "Trocar o endereço do Firebase".
+export const FIREBASE_URL = 'https://cumplices-duo-default-rtdb.firebaseio.com';

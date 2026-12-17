@@ -45,6 +45,8 @@ Há dois jeitos:
 - **Nos dois celulares:** em Ajustes > Modo online, cole o endereço e toque em **Salvar e testar**.
 - **No código:** escreva o endereço em `js/online/config.js` (`FIREBASE_URL`) e publique de novo. Assim, qualquer celular que abrir o app já vem configurado. Mude também a linha `VERSAO` do `sw.js` (qualquer valor novo serve): sem isso, os celulares que já instalaram o app continuam com a versão antiga guardada.
 
+Esta cópia do app já vem com o endereço do Firebase do casal em `js/online/config.js`: nos celulares, basta ir em Ajustes > Modo online e conectar. Quem montar outro Firebase troca o endereço ali ou em Ajustes.
+
 O app precisa estar aberto pelo endereço dele (o link do GitHub Pages ou outra hospedagem). A prévia do claude.ai roda o app dentro de outra página, que bloqueia conexões com outros sites: lá o modo online nunca conecta.
 
 ### Se não conectar
